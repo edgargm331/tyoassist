@@ -11,12 +11,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TyO Assist" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bgm' x1='0' y1='0' x2='0.35' y2='1'%3E%3Cstop offset='0' stop-color='%2327231c'/%3E%3Cstop offset='0.55' stop-color='%23141311'/%3E%3Cstop offset='1' stop-color='%230b0b0c'/%3E%3C/linearGradient%3E%3CradialGradient id='glm' cx='0.5' cy='0.36' r='0.62'%3E%3Cstop offset='0' stop-color='%23d6a540' stop-opacity='0.18'/%3E%3Cstop offset='1' stop-color='%23d6a540' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='crm' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6f1e6'/%3E%3Cstop offset='1' stop-color='%23e4d9c4'/%3E%3C/linearGradient%3E%3ClinearGradient id='aum' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ebc672'/%3E%3Cstop offset='1' stop-color='%23b98a2e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='0' fill='url(%23bgm)'/%3E%3Crect width='512' height='512' fill='url(%23glm)'/%3E%3Cg transform='translate(256 256) rotate(-38) scale(1.62)'%3E%3Cg fill='url(%23crm)'%3E%3Cpath d='M -15.0 -78.0 C -9.5 -28.666666666666668, -9.5 28.666666666666668, -15.0 78.0 L 15.0 78.0 C 9.5 28.666666666666668, 9.5 -28.666666666666668, 15.0 -78.0 Z'/%3E%3Ccircle cx='-15' cy='-86.0' r='27.5'/%3E%3Ccircle cx='17.5' cy='-82.0' r='23.5'/%3E%3Ccircle cx='-16' cy='86.0' r='25.0'/%3E%3Ccircle cx='16' cy='86.0' r='25.0'/%3E%3C/g%3E%3Crect x='-22.0' y='-10' width='44' height='20' rx='5' fill='url(%23aum)'/%3E%3Crect x='-22.0' y='-10' width='44' height='5' rx='2.5' fill='%23fff' opacity='0.22'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v57 · Tema "Base44" (oscuro + claro)
+       TyO Assist v58 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -840,7 +840,7 @@
     .btn-outline-gold { min-height: 40px; }
     .preset-btn { min-height: 40px; }
     /* Números con ancho fijo (no «brincan» al cambiar) */
-    .metric-val, .kpi-num, .tile-val, .nr-count, .stepper input { font-variant-numeric: tabular-nums; }
+    .metric-val, .kpi-num, .tile-val, .nr-count, .stepper-wrap input { font-variant-numeric: tabular-nums; }
     /* Recetas: protocolos en 2 columnas */
     #rx-proto-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     #rx-proto-grid .tile { grid-template-columns: 1fr; gap: 10px; padding: 14px; border-radius: 18px; }
@@ -1182,6 +1182,24 @@
     .lx-est, .lx-pulso { margin-top: 8px; }
     #lx-prompt { margin-top: 10px; }
 
+    /* ---------- v58: optimización y pulido ---------- */
+    /* Logo en el encabezado (teléfono) y en la barra lateral (PC) */
+    .brand-mark { flex: none; display: block; width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(214, 165, 64, 0.22), 0 6px 16px rgba(0, 0, 0, 0.28); }
+    body:not(.dark) .brand-mark { box-shadow: 0 0 0 1px rgba(27, 24, 20, 0.08), 0 6px 14px rgba(27, 24, 20, 0.16); }
+    .nav-brand { display: none; }
+    @media (max-width: 400px) { .brand-mark { width: 34px; height: 34px; border-radius: 9px; } }
+    @media (max-width: 499px) { .greet-x { display: none; } }
+    @media (min-width: 1100px) {
+      .brand-mark { display: none; }
+      .nav-brand { display: block; position: absolute; top: calc(env(safe-area-inset-top) + 22px); left: 50%; width: 48px; height: 48px; margin-left: -24px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(214, 165, 64, 0.22), 0 8px 20px rgba(0, 0, 0, 0.22); }
+    }
+    /* Toques rápidos sin zoom accidental (doble toque en − / + y botones) */
+    button, a, label, input, select, textarea, summary, .tile, .nav-btn, .check-pill, .quick-chip { touch-action: manipulation; }
+    /* Botones en pareja: «Copiar a Nota», «Borrar datos» caben en un renglón */
+    .btn-duo .btn { padding-left: 10px; padding-right: 10px; gap: 6px; }
+    @media (max-width: 400px) { .btn-duo .btn { font-size: 15px; } .btn-duo .btn .ic { width: 17px; height: 17px; } }
+    @media (max-width: 380px) { .btn-duo .btn { padding-left: 8px; padding-right: 8px; font-size: 14.5px; gap: 5px; } }
+
     /* ---------- Impresión ---------- */
     #print-sheet { display: none; }
     @media print {
@@ -1219,6 +1237,8 @@
 <body class="dark">
   <!-- Iconos (estilo Lucide, trazo 2). Uso: <svg class="ic"><use href="#i-mic"/></svg> -->
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs><linearGradient id="tyoMkBg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#27231c"/><stop offset="0.55" stop-color="#141311"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient><radialGradient id="tyoMkGl" cx="0.5" cy="0.36" r="0.62"><stop offset="0" stop-color="#d6a540" stop-opacity="0.18"/><stop offset="1" stop-color="#d6a540" stop-opacity="0"/></radialGradient><linearGradient id="tyoMkCr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f1e6"/><stop offset="1" stop-color="#e4d9c4"/></linearGradient><linearGradient id="tyoMkAu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebc672"/><stop offset="1" stop-color="#b98a2e"/></linearGradient></defs>
+    <symbol id="i-brand" viewBox="0 0 512 512"><g stroke="none"><rect width="512" height="512" rx="116" fill="url(#tyoMkBg)"/><rect width="512" height="512" rx="116" fill="url(#tyoMkGl)"/><g transform="translate(256 256) rotate(-38) scale(1.62)"><g fill="url(#tyoMkCr)"><path d="M -15.0 -78.0 C -9.5 -28.666666666666668, -9.5 28.666666666666668, -15.0 78.0 L 15.0 78.0 C 9.5 28.666666666666668, 9.5 -28.666666666666668, 15.0 -78.0 Z"/><circle cx="-15" cy="-86.0" r="27.5"/><circle cx="17.5" cy="-82.0" r="23.5"/><circle cx="-16" cy="86.0" r="25.0"/><circle cx="16" cy="86.0" r="25.0"/></g><rect x="-22.0" y="-10" width="44" height="20" rx="5" fill="url(#tyoMkAu)"/><rect x="-22.0" y="-10" width="44" height="5" rx="2.5" fill="#fff" opacity="0.22"/></g></g></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
@@ -1278,8 +1298,9 @@
   </svg>
   <header class="app-header no-print">
     <div class="app-header-in">
+      <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-brand"/></svg>
       <div class="brand-copy">
-        <span class="greet" id="header-greeting">Buenos días · Guardia TyO</span>
+        <span class="greet" id="header-greeting">Buenos días<span class="greet-x"> · Guardia TyO</span></span>
         <h1>TyO Assist</h1>
       </div>
       <div class="header-actions">
@@ -2887,7 +2908,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v57 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v58 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -2905,6 +2926,7 @@
 
   <!-- NAVEGACIÓN INFERIOR -->
   <nav class="bottom-nav no-print">
+    <svg class="nav-brand" aria-hidden="true" focusable="false"><use href="#i-brand"/></svg>
     <div class="bottom-nav-in">
       <button type="button" class="nav-btn active" data-tab="tab-calc"><span class="ico"><svg class="ic"><use href="#i-calc"/></svg></span><span>Inicio</span></button>
       <button type="button" class="nav-btn" data-tab="tab-urg" data-mod="tab-urg" data-mod-any="calc-compart calc-cadera calc-infx calc-mess calc-ottawa calc-cervical calc-supra calc-lux rx-expuesta"><span class="ico"><svg class="ic"><use href="#i-siren"/></svg><span class="nav-dot hidden" id="urg-nav-dot"></span></span><span>Urgencias</span></button>
@@ -2920,7 +2942,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v57</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v58</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3042,9 +3064,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (72 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (73 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (72)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (73)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3219,15 +3241,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v57 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v58 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "57",
-      versionLabel: "v57 Intuitiva",
+      version: "58",
+      versionLabel: "v58 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist
       defaultTab: "tab-calc",
@@ -3288,6 +3310,11 @@
          UTILIDADES GENERALES
       ======================================================= */
       const $ = (id) => document.getElementById(id);
+
+      // v58: concordancia de número en puntajes («1 punto», «3 puntos»; «1 pt», «3 pts»)
+      function nPts(n, largo) {
+        return n + (largo ? (n === 1 ? " punto" : " puntos") : (n === 1 ? " pt" : " pts"));
+      }
 
       function showToast(msg) {
         const el = $("toast");
@@ -3979,14 +4006,14 @@
         }
 
         const badge = $("cap-badge");
-        badge.textContent = pts + " pts · " + risk;
+        badge.textContent = nPts(pts) + " · " + risk;
         badge.className = "badge " + cls;
 
         const res = $("cap-result");
         res.className = "alert " + cls;
-        res.innerHTML = "<strong>Caprini: " + pts + " puntos — Riesgo " + risk + " de ETV</strong><br>" + rec;
+        res.innerHTML = "<strong>Caprini: " + nPts(pts, true) + " — Riesgo " + risk + " de ETV</strong><br>" + rec;
 
-        if ($("tile-cap-val")) $("tile-cap-val").textContent = pts + " pts";
+        if ($("tile-cap-val")) $("tile-cap-val").textContent = nPts(pts);
         if ($("dot-cap")) $("dot-cap").className = "tile-dot " + cls;
         lastCaprini = { pts, risk, rec, factors };
       }
@@ -4009,7 +4036,7 @@
 
       $("btn-cap-note").addEventListener("click", () => {
         const fac = lastCaprini.factors.length ? " Factores: " + lastCaprini.factors.join(", ") + "." : "";
-        appendToNota("Escala de Caprini: " + lastCaprini.pts + " pts (Riesgo " + lastCaprini.risk + " de ETV)." + fac + " Conducta: " + lastCaprini.rec);
+        appendToNota("Escala de Caprini: " + nPts(lastCaprini.pts) + " (Riesgo " + lastCaprini.risk + " de ETV)." + fac + " Conducta: " + lastCaprini.rec);
       });
 
       /* =======================================================
@@ -4165,7 +4192,6 @@
          Solo funciones y «var» (sin zona muerta temporal: renderProtocol corre al arrancar).
       ======================================================= */
       var RX_CATALOG_CACHE = null;
-      var RX_CATALOG_CACHE = null;
       function rxCatalog() {
         if (RX_CATALOG_CACHE) return RX_CATALOG_CACHE;
         const tab = (conc, mg) => ({ forma: "tabletas", conc, mg, unidad: "tableta" });
@@ -4197,7 +4223,6 @@
         return RX_CATALOG_CACHE;
       }
 
-      var RX_RECETA_STATE = null;
       var RX_RECETA_STATE = null;
       function recetaState() {
         if (!RX_RECETA_STATE) RX_RECETA_STATE = { items: [], indic: "", diag: "", diagEdited: false, edited: false, sig: "", stale: false, blocked: false, reason: "datos", open: new Set(), afeccion: "", lastProto: null };
@@ -7766,10 +7791,10 @@
         const clk = cadClock(r.ingreso, nowMs);
         if (clk) lines.push("- Ingreso: " + cadFmtFull(r.ingreso) + " h; " + clk.h + " horas" + (clk.m ? " " + clk.m + " minutos" : "") + " desde el ingreso (metas de cirugía: NICE, el día del ingreso o el siguiente; AAOS, en 24 a 48 horas).");
         if (c.nh) {
-          if (c.nh.completo) lines.push("- Escala de Nottingham: " + c.nh.pts + " puntos; mortalidad estimada a 30 días " + c.nh.mort + "%.");
+          if (c.nh.completo) lines.push("- Escala de Nottingham: " + nPts(c.nh.pts, true) + "; mortalidad estimada a 30 días " + c.nh.mort + "%.");
           else lines.push("- Escala de Nottingham: incompleta (falta " + c.nh.falta.join(", ") + ").");
         }
-        if (c.at && c.at.pts !== null) lines.push("- Tamizaje de delirium (4AT): " + c.at.pts + " puntos, " + c.at.txt + ".");
+        if (c.at && c.at.pts !== null) lines.push("- Tamizaje de delirium (4AT): " + nPts(c.at.pts, true) + ", " + c.at.txt + ".");
         const ac = defs.ac.find((a) => a[0] === (r.ac && r.ac.tipo));
         if (ac) {
           let t = "- Anticoagulación: " + ac[2];
@@ -7942,15 +7967,15 @@
         if ($("cx-nh-res")) {
           $("cx-nh-res").className = "alert " + (!nh.completo ? "warn" : nh.mort >= 10 ? "danger" : nh.mort >= 5 ? "warn" : "ok");
           $("cx-nh-res").innerHTML = nh.completo
-            ? "<strong>" + nh.pts + " puntos: mortalidad estimada a 30 días de " + nh.mort + " %</strong>" + cadLinesHtml([{ lvl: "info", txt: "Sirve para platicar con la familia y planear el nivel de cuidado; no decide por sí sola el tratamiento." }])
+            ? "<strong>" + nPts(nh.pts, true) + ": mortalidad estimada a 30 días de " + nh.mort + " %</strong>" + cadLinesHtml([{ lvl: "info", txt: "Sirve para platicar con la familia y planear el nivel de cuidado; no decide por sí sola el tratamiento." }])
             : "<strong>Faltan datos: " + escapeHtml(nh.falta.join(", ")) + "</strong>";
         }
         // 4AT
         const at = cad4at(r.at);
-        if ($("cx-4at-sum")) $("cx-4at-sum").textContent = at.pts === null ? "Sin completar" : at.pts + " pts · " + at.txt;
+        if ($("cx-4at-sum")) $("cx-4at-sum").textContent = at.pts === null ? "Sin completar" : nPts(at.pts) + " · " + at.txt;
         if ($("cx-4at-res")) {
           $("cx-4at-res").className = "alert" + (at.pts === null ? "" : " " + at.level);
-          $("cx-4at-res").innerHTML = at.pts === null ? "" : "<strong>4AT: " + at.pts + " puntos, " + escapeHtml(at.txt) + "</strong>" +
+          $("cx-4at-res").innerHTML = at.pts === null ? "" : "<strong>4AT: " + nPts(at.pts, true) + ", " + escapeHtml(at.txt) + "</strong>" +
             cadLinesHtml([{ lvl: "info", txt: at.pts >= 4 ? "Es tamizaje, no diagnóstico: valorar clínicamente y buscar la causa (dolor, retención urinaria, infección, fármacos, deshidratación)." : at.pts === 0 ? "El delirium aún es posible si falta información del cambio agudo." : "Repetir si cambia el estado mental." }]);
         }
         // Anticoagulantes
@@ -8465,11 +8490,6 @@
         };
       }
 
-      function infState() {
-        if (!infState.s) infState.s = {};
-        return infState.s;
-      }
-
       // Pura: CDC/NHSN 2026. Ventana: superficial 30 días; profunda u órgano 30 o 90.
       function infSsiEval(d) {
         const x = d || {};
@@ -8583,7 +8603,6 @@
       // Pura: interpreta los valores del panel.
       function infEvaluate(v, ctx) {
         const d = infDefs();
-        const c = ctx || {};
         const tipo = v["ix-tipo"] || "";
         const out = { tipo, level: "", head: "", lines: [], tile: "--", resumen: "" };
         if (tipo === "herida") {
@@ -8619,7 +8638,7 @@
             out.level = s.preLvl === "infectada" ? "danger" : s.preLvl === "posible" ? "warn" : "ok";
             out.tile = "ICM " + s.pre;
             out.resumen = "puntuación ICM 2018 preoperatoria de " + s.pre;
-            if (s.intra !== null) { out.lines.push("Con hallazgos de la cirugía: " + s.intra + " puntos, " + s.intraLvl + "."); if (s.intraLvl === "infectada") out.level = "danger"; }
+            if (s.intra !== null) { out.lines.push("Con hallazgos de la cirugía: " + nPts(s.intra, true) + ", " + s.intraLvl + "."); if (s.intraLvl === "infectada") out.level = "danger"; }
             else if (s.preLvl === "posible") out.lines.push("Entre 2 y 5: considerar los hallazgos de la cirugía (histología, pus, un cultivo positivo).");
           }
           out.lines.push("Umbrales validados para infección crónica; en las primeras semanas tras la cirugía son más altos (PCR mayor de 100 mg/L, leucocitos sinoviales mayor de 10,000/µL).");
@@ -8672,8 +8691,8 @@
           const my = infChecked(v, d.pjiMayor).map((x) => x[2]);
           if (my.length) lines.push("- Criterio mayor: " + my.join("; ") + ".");
           else {
-            lines.push("- Puntuación ICM 2018 preoperatoria: " + ev.ev.pre + " puntos" + (ev.ev.items.length ? " (" + ev.ev.items.join(", ") + ")" : "") + ".");
-            if (ev.ev.intra !== null) lines.push("- Con hallazgos de la cirugía: " + ev.ev.intra + " puntos.");
+            lines.push("- Puntuación ICM 2018 preoperatoria: " + nPts(ev.ev.pre, true) + (ev.ev.items.length ? " (" + ev.ev.items.join(", ") + ")" : "") + ".");
+            if (ev.ev.intra !== null) lines.push("- Con hallazgos de la cirugía: " + nPts(ev.ev.intra, true) + ".");
           }
           lines.push("- Interpretación: " + (ev.ev.mayor || ev.ev.preLvl === "infectada" || ev.ev.intraLvl === "infectada" ? "infectada" : ev.ev.intraLvl || (ev.ev.preLvl === "posible" ? "posiblemente infectada" : "no infectada")) + " (ICM 2018).");
         } else if (ev.tipo === "kocher") {
@@ -10066,7 +10085,6 @@
       // Pura: texto para la nota (encabezado + renglones «- »). "" si no hay nada evaluado.
       function cvNoteText(v, edad) {
         const ev = cvEvaluate(v, edad);
-        const x = v || {};
         const lines = ["COLUMNA CERVICAL"];
         if (ev.noAplica) {
           lines.push("- " + ev.noAplica);
@@ -11059,6 +11077,44 @@
         document.addEventListener("tyo-patient-change", () => { try { lxRender(); } catch (_) {} });
         lxRender();
       }
+      /* =======================================================
+         v58: DETALLES — iPhone sin zoom al escribir y aviso de memoria llena
+         Puras: detViewportContent, detIsQuotaError. Sin cambios en la lógica clínica.
+      ======================================================= */
+      // En iPhone, «maximum-scale=1» evita que Safari agrande la pantalla al tocar un campo
+      // (iOS sigue permitiendo el zoom con dos dedos). En otros equipos no se toca.
+      function detViewportContent(content, isIOS) {
+        const c = String(content || "");
+        if (!isIOS || /maximum-scale/i.test(c)) return c;
+        return c + ", maximum-scale=1";
+      }
+
+      function detIsIOS() {
+        const ua = navigator.userAgent || "";
+        return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      }
+
+      function detIsQuotaError(err) {
+        if (!err) return false;
+        return err.name === "QuotaExceededError" || err.name === "NS_ERROR_DOM_QUOTA_REACHED" || err.code === 22 || err.code === 1014;
+      }
+
+      function initDetallesV58() {
+        const meta = document.querySelector('meta[name="viewport"]');
+        if (meta) meta.setAttribute("content", detViewportContent(meta.getAttribute("content"), detIsIOS()));
+        // Si el teléfono se queda sin espacio para guardar, avisa en lugar de fallar en silencio.
+        let lastWarn = 0;
+        const warn = (err) => {
+          if (!detIsQuotaError(err)) return;
+          const now = Date.now();
+          if (now - lastWarn < 10000) return;
+          lastWarn = now;
+          showToast("No se pudo guardar: la memoria de la app en este teléfono está llena. Borra registros viejos del Historial.");
+        };
+        window.addEventListener("error", (e) => warn(e && e.error));
+        window.addEventListener("unhandledrejection", (e) => warn(e && e.reason));
+      }
+
       function renderProtocol() {
         const proto = $("rx-protocol").value;
         const peso = parseFloat($("rx-peso").value);
@@ -13202,12 +13258,6 @@
               locksApplied.push("Ficha de identificación [6.1.1] armada en el teléfono, sin enviarse a la IA");
             } catch (_) {}
           }
-
-          const assembledBlocks = sectionsForAI.map((sec) => {
-            const val = valOrNR(parsed.secciones[secKey(sec.code)]);
-            return renderSection(sec.code, sec.title, val);
-          });
-          const aiBody = assembledBlocks.join("\n\n");
 
           const aiExpanded = Array.isArray(parsed.abreviaturas_expandidas)
             ? parsed.abreviaturas_expandidas.filter((x) => typeof x === "string" && x.trim())
@@ -15814,7 +15864,7 @@
           const rec60 = cadSanitizeRec({ ingreso: ing, fx: "it-inestable", ac: { tipo: "xaban", ult: t0, dep: "ge30" }, pend: ["analgesia", "bloqueo"] });
           const nota60 = cadNoteText(rec60, { nh: n1, at: cad4at({ a: 0, m: 1, t: 0, c: 0 }) }, new Date(2026, 10, 27, 12, 30).getTime());
           const notaOk60 = /^FRACTURA DE CADERA DEL ADULTO MAYOR\n- Tipo de fractura: fractura intertrocantérica inestable\.\n- Ingreso: 26\/11\/2026 22:10 h; 14 horas 20 minutos/.test(nota60) && /Escala de Nottingham: 8 puntos; mortalidad estimada a 30 días 23\.8%/.test(nota60) &&
-            /4AT\): 1 puntos, posible deterioro cognitivo/.test(nota60) && /última dosis 26\/11\/2026 08:00 h/.test(nota60) && /Pendientes por cumplir: .*tromboprofilaxis indicada/.test(nota60) && pdfSafeText(nota60) === nota60;
+            /4AT\): 1 punto, posible deterioro cognitivo/.test(nota60) && /última dosis 26\/11\/2026 08:00 h/.test(nota60) && /Pendientes por cumplir: .*tromboprofilaxis indicada/.test(nota60) && pdfSafeText(nota60) === nota60;
           const mv = pxMoveSin({ v: 1, byId: { _sin: { a: 1 }, p1: { b: 2 } } }, "p2");
           const mv2 = pxMoveSin({ v: 1, byId: { _sin: { a: 1 }, p1: { b: 2 } } }, "p1");
           const px60 = !mv.byId._sin && mv.byId.p2.a === 1 && mv2.byId.p1.b === 2 && !mv2.byId._sin;
@@ -16228,6 +16278,21 @@
           det72 = "hombro " + hom72 + " · rodilla " + rod72 + " · cadera " + cad72 + " · codo, rótula, tobillo y cambios " + otros72 + " · nota " + nota72 + " · reparto en la nota " + rep72 + " · pendientes de Urgencias " + urg72 + " · registro, respaldo, fuentes y Urgencias " + reg72;
         } catch (e) { det72 = "Error: " + e.message; }
         addTest("72. v57: luxaciones", ok72, det72);
+
+        // 73. v58: optimización, concordancia y logo
+        try {
+          const a = nPts(1, true) === "1 punto" && nPts(0, true) === "0 puntos" && nPts(3, true) === "3 puntos" && nPts(1) === "1 pt" && nPts(5) === "5 pts";
+          const sym = document.getElementById("i-brand");
+          const marks = document.querySelectorAll("svg.brand-mark use, svg.nav-brand use");
+          const logo = !!sym && marks.length === 2 && Array.from(marks).every((u) => u.getAttribute("href") === "#i-brand") && Array.from(document.querySelectorAll("svg.brand-mark, svg.nav-brand")).every((s) => s.getAttribute("aria-hidden") === "true");
+          const fav = /^data:image\/svg\+xml,/.test((document.querySelector('link[rel="icon"]') || {}).getAttribute ? document.querySelector('link[rel="icon"]').getAttribute("href") : "");
+          const ids = Array.from(document.querySelectorAll("[id]")).map((e) => e.id);
+          const sinDup = new Set(ids).size === ids.length;
+          const vp = detViewportContent("width=device-width, initial-scale=1.0, viewport-fit=cover", true) === "width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" && detViewportContent("width=device-width, initial-scale=1.0, viewport-fit=cover", false) === "width=device-width, initial-scale=1.0, viewport-fit=cover" && detViewportContent("width=device-width, maximum-scale=1", true) === "width=device-width, maximum-scale=1";
+          const q = detIsQuotaError({ name: "QuotaExceededError" }) && detIsQuotaError({ code: 22 }) && !detIsQuotaError(new Error("x")) && !detIsQuotaError(null);
+          const ok73 = a && logo && fav && sinDup && vp && q;
+          addTest("73. v58: optimización, concordancia y logo", ok73, ok73 ? "Puntos en singular, logo en encabezado y barra, ícono de pestaña, sin IDs repetidos, iPhone sin zoom y aviso de memoria llena" : JSON.stringify({ a, logo, fav, sinDup, vp, q }));
+        } catch (e) { addTest("73. v58: optimización, concordancia y logo", false, String(e && e.message || e)); }
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
@@ -16848,7 +16913,7 @@
       }
 
       function initBase44UI() {
-        $("header-greeting").textContent = greetingForHour(new Date().getHours()) + " · Guardia TyO";
+        $("header-greeting").innerHTML = escapeHtml(greetingForHour(new Date().getHours())) + '<span class="greet-x"> · Guardia TyO</span>';
         if ($("foot-version") && TYO_CFG.versionLabel) $("foot-version").textContent = TYO_CFG.versionLabel;
 
         $("rec-mic").addEventListener("click", onRecorderMic);
@@ -16876,6 +16941,7 @@
         let lastOutput = null;
         let lastTipo = null;
         const tick = () => {
+          if (document.hidden) return; // v58: sin trabajo mientras la app está en segundo plano
           syncRecorderUI();
           if ($("nota-input").value !== lastMetaInput) updateNotaInputMeta();
           const out = $("nota-output").value;
@@ -16892,7 +16958,7 @@
       function updateHeaderGreetingLater() {
         // Actualiza el saludo cada 10 min (guardias largas)
         setInterval(() => {
-          $("header-greeting").textContent = greetingForHour(new Date().getHours()) + " · Guardia TyO";
+          $("header-greeting").innerHTML = escapeHtml(greetingForHour(new Date().getHours())) + '<span class="greet-x"> · Guardia TyO</span>';
         }, 600000);
       }
       /* =======================================================
@@ -16952,7 +17018,7 @@
         ["Inicio v18", initDashboardHubv18],
         ["Escalas extra v19", initCleanGuardiaUXv19],
         ["Inicio limpio v20", initStreamlinedUXv20],
-        ["Resumen de paciente", () => { setInterval(updateNotaPacienteSummary, 800); updateNotaPacienteSummary(); }],
+        ["Resumen de paciente", () => { setInterval(() => { if (!document.hidden) updateNotaPacienteSummary(); }, 800); updateNotaPacienteSummary(); }],
         ["Barra flotante", initNotaDockAutoHide],
         ["Presets renales", initIntuitivePresetsv22],
         ["Interfaz Base44 v27", initBase44UI],
@@ -16971,6 +17037,7 @@
         ["Columna cervical v55", initCervicalV55],
         ["Supracondílea v56", initSupraV56],
         ["Luxaciones v57", initLuxV57],
+        ["Detalles v58", initDetallesV58],
         ["Registros por paciente v45", initPxStoresV45],
         ["Respaldo cifrado v46", initRespaldoV46],
         ["Urgencias v48", initUrgenciasV48],
