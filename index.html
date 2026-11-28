@@ -16,7 +16,7 @@
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v59 · Tema "Base44" (oscuro + claro)
+       TyO Assist v60 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -1207,6 +1207,132 @@
     .cap-sang small { color: var(--muted); font-weight: 500; }
     #cap-orto p + p { margin-top: 8px; }
 
+    /* ---------- v60: rol de guardias ---------- */
+    @media (max-width: 400px) { .nav-btn { font-size: 10.5px; } .nav-btn .ico { width: 38px; } }
+    @media (max-width: 360px) { .nav-btn { font-size: 10px; } .nav-btn .ico { width: 34px; } }
+    .seg.seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .rol-panel .card + .card, .rol-panel .card + .rol-dia, .rol-panel .rol-dia + .rol-opts, .rol-panel .card + .rol-opts { margin-top: 14px; }
+    .rol-help { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .rol-vacio { color: var(--muted); font-size: 14px; margin: 8px 0; }
+    .rol-h { font-size: 17px; font-weight: 750; margin: 4px 0 10px; }
+    #rol-wiz .rol-help + .field, #rol-wiz .ix-radios + .grid-2, #rol-wiz .ix-radios + .mini-label { margin-top: 16px; }
+    #rol-wiz .ix-radios + .rol-help { margin-top: 10px; }
+    .rol-proxima { display: flex; align-items: center; gap: 12px; padding: 14px; margin-bottom: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--gold-line); }
+    .rol-proxima.ahora { background: var(--warn-bg); }
+    .rol-px-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .rol-px-txt strong { font-size: 15.5px; }
+    .rol-px-txt span { font-size: 13.5px; color: var(--muted); }
+    .rol-proxima .badge { flex: none; white-space: nowrap; }
+    .rol-av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-content: center; background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
+    .rol-av.big { width: 44px; height: 44px; }
+    .rol-av .ic { width: 18px; height: 18px; }
+    .rol-av.big .ic { width: 22px; height: 22px; }
+    .rol-dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 6px; vertical-align: middle; }
+    .rol-dot.vacd { background: var(--ok-bg, rgba(63, 168, 116, 0.25)); border: 1px solid rgba(63, 168, 116, 0.6); }
+    .rol-dot.libred { background: rgba(79, 143, 214, 0.18); border: 1px solid rgba(79, 143, 214, 0.55); }
+    .rol-views { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--inset); border: 1px solid var(--line); }
+    .rol-views button { width: 40px; height: 40px; border-radius: 999px; border: none; background: none; color: var(--muted); display: grid; place-content: center; }
+    .rol-views button .ic { width: 18px; height: 18px; }
+    .rol-views button.active { background: var(--gold-soft); color: var(--gold-text); }
+    .rol-sums { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .rol-sum { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--inset); }
+    .rol-sum > div { min-width: 0; display: flex; flex-direction: column; }
+    .rol-sum-n { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rol-sum strong { font-size: 17px; }
+    .rol-day + .rol-day { margin-top: 12px; }
+    .rol-day-h { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .rol-day-h.hoy { color: var(--gold-text); }
+    .rol-its { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .rol-it { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--inset); border: 1px solid var(--line); font-size: 14px; line-height: 1.35; }
+    .rol-it .ic { width: 16px; height: 16px; flex: none; color: var(--muted); }
+    .rol-it.vac { background: rgba(63, 168, 116, 0.12); border-color: rgba(63, 168, 116, 0.35); }
+    .rol-it.vac .ic { color: #3fa874; }
+    .rol-tag { font-style: normal; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--tint-1); border: 1px solid var(--line-2); color: var(--text-2); margin-left: 4px; white-space: nowrap; }
+    .rol-mes-h { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .rol-mes-h .rol-h { flex: 1; text-align: center; margin: 0; }
+    .ic.rot-l { transform: rotate(90deg); }
+    .ic.rot-r { transform: rotate(-90deg); }
+    .rol-grid { display: flex; flex-direction: column; gap: 4px; }
+    .rol-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .rol-grid.ns .rol-row { grid-template-columns: 26px repeat(7, minmax(0, 1fr)); }
+    .rol-wk span { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 2px 0; }
+    .rol-sn { font-size: 11px; color: var(--muted-2); display: grid; place-content: center; }
+    .rol-d { position: relative; width: 100%; min-height: 48px; padding: 6px 2px 8px; border-radius: 12px; border: 1px solid transparent; background: var(--inset); color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 4px; font: inherit; }
+    .rol-num { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .rol-bars { display: flex; gap: 2px; width: 70%; }
+    .rol-bar { flex: 1; height: 5px; border-radius: 3px; background: var(--c); }
+    .rol-d.con { background: color-mix(in srgb, var(--inset) 82%, var(--gold) 0%); }
+    .rol-d.libre { background: rgba(79, 143, 214, 0.14); }
+    .rol-d.vac { background: rgba(63, 168, 116, 0.16); }
+    .rol-d.hoy { border-color: var(--gold-line); }
+    .rol-d.hoy .rol-num { color: var(--gold-text); font-weight: 800; }
+    .rol-d.sel { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
+    .rol-nd { position: absolute; top: 5px; right: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+    .rol-x { min-height: 48px; }
+    .rol-cuenta { margin: 12px 0 6px; font-size: 14px; color: var(--text-2); }
+    .rol-leyenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+    .rol-leyenda > span { display: inline-flex; align-items: center; }
+    .rol-dia .card-head h3 { font-size: 16px; }
+    .rol-drow { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .rol-drow:first-of-type { border-top: 0; }
+    .rol-drow.off strong s, .rol-it.off s { text-decoration-thickness: 2px; }
+    .rol-dtxt { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13.5px; color: var(--muted); }
+    .rol-dtxt strong { font-size: 15px; color: var(--text); }
+    .rol-add { display: flex; gap: 8px; align-items: flex-end; margin-top: 10px; }
+    .rol-add .field { flex: 1; }
+    .rol-add .btn { min-height: 48px; }
+    .rol-dnotas { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 10px; }
+    .rol-nrow { display: flex; align-items: center; gap: 8px; min-height: 40px; background: none; border: none; color: var(--text); font: inherit; font-size: 14px; padding: 0; text-align: left; }
+    .rol-nrow .ic { width: 16px; height: 16px; color: var(--muted); }
+    .rol-anio-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 560px) { .rol-anio-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .rol-mini-h { display: block; width: 100%; min-height: 40px; text-align: left; background: none; border: none; color: var(--gold-text); font: inherit; font-size: 14px; font-weight: 700; text-transform: capitalize; padding: 0 2px; }
+    .rol-mini-g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+    .rol-mini-g .rol-d { min-height: 0; padding: 2px 0; border-radius: 5px; font-size: 10px; color: var(--muted); background: transparent; display: block; text-align: center; border-width: 1px; }
+    .rol-mini-g .rol-d.con { background: var(--c); color: #111; font-weight: 700; }
+    .rol-mini-g .rol-d.vac { background: rgba(63, 168, 116, 0.35); color: var(--text); }
+    .rol-mini-g .rol-d.libre { background: rgba(79, 143, 214, 0.16); }
+    .rol-gcard { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; margin-bottom: 10px; border-radius: 18px; border: 1px solid var(--line); background: var(--inset); color: var(--text); font: inherit; text-align: left; }
+    .rol-gtxt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; color: var(--muted); }
+    .rol-gtxt strong { font-size: 16px; color: var(--text); }
+    .rol-gcard > .ic { width: 18px; height: 18px; color: var(--muted); flex: none; }
+    .rol-vrow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .rol-vrow > span { flex: 1; min-width: 0; }
+    .rol-vrow > .ic { width: 18px; height: 18px; color: #3fa874; flex: none; }
+    .rol-vbtn { margin-top: 12px; }
+    .rol-steps { display: flex; gap: 6px; margin: 2px 0 12px; }
+    .rol-steps span { flex: 1; height: 5px; border-radius: 3px; background: var(--tint-2, var(--line-2)); }
+    .rol-steps span.on { background: var(--gold); }
+    .rol-paso { font-size: 16px; font-weight: 750; margin: 0 0 6px; }
+    .rol-tipos .check-pill { min-width: calc(50% - 4px); }
+    .rol-sw { width: 18px; height: 18px; border-radius: 50%; background: var(--c); flex: none; }
+    .rol-iconos .check-pill .ic { width: 18px; height: 18px; }
+    .rol-res { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--inset); border: 1px solid var(--line); }
+    .rol-res > div { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; color: var(--muted); }
+    .rol-res strong { font-size: 16px; color: var(--text); }
+    .rol-err { margin: 10px 0 0; color: var(--danger-ink); font-size: 14px; font-weight: 600; }
+    .rol-nav { margin-top: 16px; }
+    .rol-del { margin-top: 10px; color: var(--danger-ink); }
+    .rol-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .rol-tags:empty { display: none; }
+    .rol-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--text-2); font: inherit; font-size: 13.5px; font-weight: 600; }
+    .rol-chip .ic { width: 14px; height: 14px; }
+    .rol-chip.on { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); }
+    .rol-ncard { width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 12px 16px; margin-top: 10px; border-radius: 16px; border: 1px solid var(--line); border-left: 5px solid var(--c); background: var(--inset); color: var(--text); font: inherit; text-align: left; }
+    .rol-nh { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .rol-nh strong { font-size: 15px; }
+    .rol-nh span { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .rol-nmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; color: var(--text-2); }
+    .rol-nsnip { font-size: 13.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    #tab-rol input[type="time"] {
+      width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--inset);
+      color: var(--text); font-size: 16px; font-weight: 500; font-family: inherit; -webkit-appearance: none; appearance: none; outline: none;
+    }
+    body.dark #tab-rol input[type="time"] { color-scheme: dark; }
+    #tab-rol .empty-box div { margin-top: 14px; }
+    #tab-rol .empty-box > .ic { display: block; margin: 0 auto 8px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
     /* ---------- Impresión ---------- */
     #print-sheet { display: none; }
     @media print {
@@ -1301,6 +1427,10 @@
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24"><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
     <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
   </svg>
   <header class="app-header no-print">
@@ -2927,10 +3057,91 @@
       </div>
     </section>
 
+
+    <!-- PESTAÑA ROL DE GUARDIAS (v60) -->
+    <section id="tab-rol" class="tab-panel" data-mod="tab-rol">
+      <div class="band band-hero">
+        <span class="tag tag-gold tag-badge"><svg class="ic"><use href="#i-shield"/></svg>Solo en este teléfono</span>
+        <h2 class="page-title">Rol <span class="gold-text">de guardias</span></h2>
+        <p class="page-sub">Tus guardias, vacaciones, cambios y notas de guardia en un calendario.</p>
+      </div>
+
+      <div class="band band-alt">
+        <div id="rol-proxima" class="rol-proxima hidden" aria-live="polite"></div>
+        <div class="seg seg-3 no-print" id="rol-subnav" role="group" aria-label="Secciones del rol">
+          <button type="button" class="active" data-rol="agenda" aria-pressed="true"><svg class="ic"><use href="#i-calendar"/></svg>Agenda</button>
+          <button type="button" data-rol="guardias" aria-pressed="false"><svg class="ic"><use href="#i-user"/></svg>Guardias</button>
+          <button type="button" data-rol="notas" aria-pressed="false"><svg class="ic"><use href="#i-file"/></svg>Notas</button>
+        </div>
+
+        <div id="rol-panel-agenda" class="rol-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="ic gold"><use href="#i-calendar"/></svg>Agenda</h3>
+              <div class="rol-views" id="rol-views" role="group" aria-label="Vista de la agenda">
+                <button type="button" class="active" data-vista="lista" aria-pressed="true" aria-label="Lista de los próximos 30 días"><svg class="ic"><use href="#i-rows"/></svg></button>
+                <button type="button" data-vista="mes" aria-pressed="false" aria-label="Mes"><svg class="ic"><use href="#i-calendar"/></svg></button>
+                <button type="button" data-vista="anio" aria-pressed="false" aria-label="Año"><svg class="ic"><use href="#i-grid"/></svg></button>
+              </div>
+            </div>
+            <div id="rol-empty" class="empty-box hidden"><svg class="ic"><use href="#i-calendar"/></svg><strong>Aún no tienes guardias</strong><br>Crea tu rol: eliges cada cuánto te toca (A-D = una guardia cada 4 días), el día de tu primera guardia y el horario.
+              <div><button type="button" class="btn btn-primary" id="rol-empty-btn"><svg class="ic"><use href="#i-plus"/></svg>Crear mi primera guardia</button></div>
+            </div>
+            <div id="rol-lista"></div>
+            <div id="rol-mes" class="hidden"></div>
+            <div id="rol-anio" class="hidden"></div>
+          </div>
+          <div id="rol-dia" class="card rol-dia hidden" aria-live="polite"></div>
+          <details class="acc rol-opts" id="rol-opts">
+            <summary><span>Opciones del calendario</span><svg class="ic chev"><use href="#i-chevron"/></svg></summary>
+            <label class="field">Primer día de la semana
+              <span class="select-wrap"><select id="rol-pd"><option value="1">Lunes</option><option value="0">Domingo</option></select><svg class="ic"><use href="#i-updown"/></svg></span>
+            </label>
+            <div class="checks">
+              <label class="check-pill"><input type="checkbox" id="rol-ns" /> Número de semana</label>
+              <label class="check-pill"><input type="checkbox" id="rol-fl" /> Fines de semana libres en color</label>
+            </div>
+            <p class="rol-help">«Fines de semana libres» marca los sábados y domingos sin guardia ni vacaciones.</p>
+          </details>
+        </div>
+
+        <div id="rol-panel-guardias" class="rol-panel hidden">
+          <div id="rol-glist">
+            <div class="card">
+              <div class="card-head"><h3><svg class="ic gold"><use href="#i-user"/></svg>Mis guardias</h3></div>
+              <div id="rol-gcards"></div>
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="rol-gnew"><svg class="ic"><use href="#i-plus"/></svg>Nueva guardia</button>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3><svg class="ic gold"><use href="#i-sun"/></svg>Vacaciones</h3></div>
+              <div id="rol-vlist"></div>
+              <div class="grid-2"><label class="field">Desde<input type="date" id="rol-vd" /></label><label class="field">Hasta<input type="date" id="rol-vh" /></label></div>
+              <label class="field">Nota (opcional)<input type="text" id="rol-vn" maxlength="80" placeholder="Ej. Vacaciones de diciembre" /></label>
+              <button type="button" class="btn btn-secondary btn-lg btn-block rol-vbtn" id="rol-vadd"><svg class="ic"><use href="#i-plus"/></svg>Agregar vacaciones</button>
+              <p class="rol-help">Las vacaciones suspenden tus guardias esos días; el rol sigue su cuenta.</p>
+            </div>
+          </div>
+          <div id="rol-wiz" class="hidden"></div>
+        </div>
+
+        <div id="rol-panel-notas" class="rol-panel hidden">
+          <div id="rol-nlist">
+            <div class="card">
+              <div class="card-head"><h3><svg class="ic gold"><use href="#i-file"/></svg>Notas de guardia</h3><button type="button" class="btn btn-primary btn-sm" id="rol-nnew"><svg class="ic"><use href="#i-plus"/></svg>Nueva</button></div>
+              <label class="field"><span class="sr-only">Buscar en notas</span><span class="input-ico"><svg class="ic"><use href="#i-search"/></svg><input type="text" id="rol-nq" placeholder="Buscar en notas" aria-label="Buscar en notas" /></span></label>
+              <div class="rol-tags" id="rol-tags"></div>
+              <div id="rol-ncards"></div>
+            </div>
+          </div>
+          <div id="rol-ned" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v59 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v60 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -2956,6 +3167,7 @@
       <button type="button" class="nav-btn" data-tab="tab-notas" data-mod="tab-notas"><span class="ico"><svg class="ic"><use href="#i-file"/></svg></span><span>Notas</span></button>
       <button type="button" class="nav-btn" data-tab="tab-estudios" data-mod="tab-estudios"><span class="ico"><svg class="ic"><use href="#i-scan"/></svg></span><span>Estudios</span></button>
       <button type="button" class="nav-btn" data-tab="tab-hist" data-mod="tab-hist"><span class="ico"><svg class="ic"><use href="#i-clock"/></svg></span><span>Historial</span></button>
+      <button type="button" class="nav-btn" data-tab="tab-rol" data-mod="tab-rol"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span><span>Rol</span></button>
     </div>
   </nav>
 
@@ -2964,7 +3176,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v59</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v60</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3086,9 +3298,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (74 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (75 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (75)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3263,17 +3475,17 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v59 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v60 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "59",
-      versionLabel: "v59 Intuitiva",
+      version: "60",
+      versionLabel: "v60 Intuitiva",
 
-      // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist
+      // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
 
       // Módulos visibles por defecto (true = visible). El catálogo con nombres está en js/core/modulos.js
@@ -3284,6 +3496,7 @@
         "tab-estudios": true,
         "tab-hist": true,
         "tab-urg": true,
+        "tab-rol": true,
         // Calculadoras (compartimental, cadera, infección y MESS viven en Urgencias desde v48)
         "calc-renal": true,
         "calc-caprini": true,
@@ -3477,6 +3690,7 @@
         { id: "tab-notas", group: "Pestañas", label: "Notas NOM-004" },
         { id: "tab-estudios", group: "Pestañas", label: "Estudios (Labs / Vision)" },
         { id: "tab-hist", group: "Pestañas", label: "Historial local" },
+        { id: "tab-rol", group: "Pestañas", label: "Rol de guardias" },
         { id: "calc-renal", group: "Calculadoras", label: "Función Renal" },
         { id: "calc-caprini", group: "Calculadoras", label: "Caprini (ETV)" },
         { id: "calc-compart", group: "Urgencias", label: "Síndrome compartimental" },
@@ -3504,7 +3718,7 @@
         { id: "quick-strip", group: "Pantalla de inicio", label: "Barra de atajos de guardia" }
       ];
       const MODULE_IDS = MODULE_CATALOG.map((m) => m.id);
-      const TAB_LABELS = { "tab-calc": "Inicio y calculadoras", "tab-urg": "Urgencias", "tab-rx": "Recetas", "tab-notas": "Notas", "tab-estudios": "Estudios", "tab-hist": "Historial" };
+      const TAB_LABELS = { "tab-calc": "Inicio y calculadoras", "tab-urg": "Urgencias", "tab-rx": "Recetas", "tab-notas": "Notas", "tab-estudios": "Estudios", "tab-hist": "Historial", "tab-rol": "Rol de guardias" };
 
       function loadModuleOverrides() {
         try {
@@ -11193,6 +11407,532 @@
         return "Escala de Caprini: " + nPts(c.pts) + " (Riesgo " + c.risk + " de ETV)." + fac + sang + " Conducta: " + c.rec + orto;
       }
 
+      /* =======================================================
+         v60: ROL DE GUARDIAS (pestaña propia, como la app Guardians)
+         Guardias que se repiten cada N días (A, A-B, A-C … A-G), vacaciones,
+         cambios de un día, notas de guardia con etiquetas y agenda (lista, mes, año).
+         Todo en este teléfono (tyo_rol_v60); sin datos de pacientes.
+         Puras: rolTipo, rolTipoLargo, rolYmd, rolAddDays, rolDow, rolDayNum, rolIsoWeek,
+         rolDurMin, rolEnRotacion, rolDia, rolConteo, rolProxima, rolMes, rolNormalize.
+      ======================================================= */
+      function rolDefs() {
+        return {
+          key: "tyo_rol_v60",
+          maxN: 7,
+          colores: [["oro", "#d6a540", "Dorado"], ["azul", "#4f8fd6", "Azul"], ["verde", "#3fa874", "Verde"], ["violeta", "#9a7ad8", "Violeta"], ["coral", "#e0705a", "Coral"], ["turquesa", "#2fb0ac", "Turquesa"]],
+          iconos: [["joint", "Articulación"], ["bone", "Hueso"], ["siren", "Urgencias"], ["stetho", "Consulta"], ["building", "Hospital"], ["moon", "Noche"]],
+          horarios: [["24", "24 h", "07:00", "07:00"], ["dia", "Matutina", "07:00", "15:00"], ["tarde", "Vespertina", "14:00", "21:00"], ["noche", "Nocturna", "19:00", "07:00"]],
+          dias: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+          diasCortos: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"],
+          iniciales: ["D", "L", "M", "M", "J", "V", "S"],
+          meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+          mesesCortos: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+          pasos: ["Tipo de rol", "Primera guardia", "Horario", "Color e ícono", "Resumen"]
+        };
+      }
+
+      // ---------- fechas (días de calendario, sin husos: aritmética en UTC) ----------
+      function rolYmd(y, m, d) { return new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10); }
+      function rolParts(ymd) { const a = String(ymd).split("-").map(Number); return { y: a[0], m: a[1] - 1, d: a[2] }; }
+      function rolDayNum(ymd) { const p = rolParts(ymd); return Math.round(Date.UTC(p.y, p.m, p.d) / 86400000); }
+      function rolAddDays(ymd, n) { const p = rolParts(ymd); return rolYmd(p.y, p.m, p.d + n); }
+      function rolDow(ymd) { const p = rolParts(ymd); return new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay(); }
+      function rolToday(nowMs) { const t = new Date(nowMs); return rolYmd(t.getFullYear(), t.getMonth(), t.getDate()); }
+      function rolIsYmd(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && rolYmd(rolParts(s).y, rolParts(s).m, rolParts(s).d) === s; }
+      function rolIsHm(s) { return typeof s === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(s); }
+      function rolIsoWeek(ymd) {
+        const p = rolParts(ymd);
+        const d = new Date(Date.UTC(p.y, p.m, p.d));
+        const day = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - day);
+        const y0 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        return Math.ceil(((d - y0) / 86400000 + 1) / 7);
+      }
+      function rolMin(hm) { const a = String(hm).split(":").map(Number); return a[0] * 60 + a[1]; }
+      function rolDurMin(g) { let d = rolMin(g.sal) - rolMin(g.ent); if (d <= 0) d += 1440; return d; }
+      function rolMs(ymd, hm) { const p = rolParts(ymd); const a = String(hm).split(":").map(Number); return new Date(p.y, p.m, p.d, a[0], a[1]).getTime(); }
+
+      // ---------- textos ----------
+      function rolTipo(n) { return n === 1 ? "A" : "A-" + String.fromCharCode(64 + n); }
+      function rolTipoLargo(n) { return rolTipo(n) + " (" + n + (n === 1 ? " día" : " días") + ")"; }
+      function rolNombreAuto(n) { return "Guardia " + rolTipo(n); }
+      function rolHora(hm) { const a = String(hm).split(":"); return Number(a[0]) + ":" + a[1]; }
+      function rolHorario(g) { return rolHora(g.ent) + " a " + rolHora(g.sal) + (rolMin(g.sal) <= rolMin(g.ent) ? " del día siguiente" : ""); }
+      function rolDuracionTxt(g) { const m = rolDurMin(g); const h = Math.floor(m / 60), r = m % 60; return h + " h" + (r ? " " + r + " min" : ""); }
+      function rolFechaCorta(ymd) { const d = rolDefs(), p = rolParts(ymd); return p.d + " " + d.mesesCortos[p.m]; }
+      function rolFechaLarga(ymd) { const d = rolDefs(), p = rolParts(ymd); return d.dias[rolDow(ymd)] + " " + p.d + " de " + d.meses[p.m]; }
+      function rolRelativa(ymd, hoy) {
+        const k = rolDayNum(ymd) - rolDayNum(hoy);
+        const d = rolDefs();
+        const base = d.diasCortos[rolDow(ymd)] + " " + rolFechaCorta(ymd);
+        if (k === 0) return "Hoy · " + base;
+        if (k === 1) return "Mañana · " + base;
+        return base.charAt(0).toUpperCase() + base.slice(1);
+      }
+      function rolColor(id) { const c = rolDefs().colores.find((x) => x[0] === id); return c ? c[1] : rolDefs().colores[0][1]; }
+
+      // ---------- datos ----------
+      function rolEmpty() { return { v: 1, guardias: [], vacaciones: [], cambios: [], notas: [], ajustes: { primerDia: 1, numSemana: false, finesLibres: true } }; }
+      function rolId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+      function rolTxt(s, max) { return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, max); }
+      // Pura: limpia lo que venga (también de un respaldo).
+      function rolNormalize(raw) {
+        const d = rolDefs();
+        const out = rolEmpty();
+        if (!raw || typeof raw !== "object") return out;
+        const colIds = d.colores.map((c) => c[0]), icoIds = d.iconos.map((c) => c[0]);
+        (Array.isArray(raw.guardias) ? raw.guardias : []).forEach((g) => {
+          if (!g || typeof g !== "object") return;
+          const n = Number(g.n);
+          if (!(n >= 1 && n <= d.maxN && Math.round(n) === n) || !rolIsYmd(g.inicio)) return;
+          out.guardias.push({
+            id: rolTxt(g.id, 24) || rolId(), nombre: rolTxt(g.nombre, 60).trim() || rolNombreAuto(n), nombreAuto: g.nombreAuto !== false,
+            n, inicio: g.inicio, ent: rolIsHm(g.ent) ? g.ent : "07:00", sal: rolIsHm(g.sal) ? g.sal : "07:00",
+            color: colIds.includes(g.color) ? g.color : colIds[0], icono: icoIds.includes(g.icono) ? g.icono : icoIds[0]
+          });
+        });
+        const gids = out.guardias.map((g) => g.id);
+        (Array.isArray(raw.vacaciones) ? raw.vacaciones : []).forEach((v) => {
+          if (!v || !rolIsYmd(v.desde) || !rolIsYmd(v.hasta) || v.hasta < v.desde) return;
+          out.vacaciones.push({ id: rolTxt(v.id, 24) || rolId(), desde: v.desde, hasta: v.hasta, nota: rolTxt(v.nota, 80) });
+        });
+        (Array.isArray(raw.cambios) ? raw.cambios : []).forEach((c) => {
+          if (!c || !rolIsYmd(c.fecha) || !gids.includes(c.gid) || (c.tipo !== "quitar" && c.tipo !== "agregar")) return;
+          if (out.cambios.some((x) => x.fecha === c.fecha && x.gid === c.gid)) return;
+          out.cambios.push({ id: rolTxt(c.id, 24) || rolId(), fecha: c.fecha, gid: c.gid, tipo: c.tipo });
+        });
+        (Array.isArray(raw.notas) ? raw.notas : []).forEach((n) => {
+          if (!n || !rolIsYmd(n.fecha)) return;
+          const tags = (Array.isArray(n.etiquetas) ? n.etiquetas : []).map((t) => rolTxt(t, 24).trim()).filter(Boolean);
+          out.notas.push({ id: rolTxt(n.id, 24) || rolId(), titulo: rolTxt(n.titulo, 80), fecha: n.fecha, gid: gids.includes(n.gid) ? n.gid : "", etiquetas: Array.from(new Set(tags)).slice(0, 8), texto: rolTxt(n.texto, 4000), upd: Number(n.upd) || 0 });
+        });
+        const a = raw.ajustes || {};
+        out.ajustes = { primerDia: a.primerDia === 0 ? 0 : 1, numSemana: a.numSemana === true, finesLibres: a.finesLibres !== false };
+        return out;
+      }
+      function rolState() { if (!rolState.s) rolState.s = { vista: "agenda", agenda: "lista", y: null, m: null, anio: null, sel: null, edit: null, paso: 1, bor: null, nota: null, tag: "", q: "" }; return rolState.s; }
+      function rolLoad() { try { return rolNormalize(JSON.parse(localStorage.getItem(rolDefs().key) || "null")); } catch (_) { return rolEmpty(); } }
+      function rolSave(d) {
+        try { localStorage.setItem(rolDefs().key, JSON.stringify(d)); return true; }
+        catch (e) { showToast(detIsQuotaError(e) ? "No se pudo guardar: la memoria de la app en este teléfono está llena." : "No se pudo guardar el rol."); return false; }
+      }
+
+      // ---------- cálculo del rol (puras) ----------
+      function rolEnRotacion(g, ymd) {
+        if (!g || !rolIsYmd(g.inicio) || ymd < g.inicio) return false;
+        return (rolDayNum(ymd) - rolDayNum(g.inicio)) % g.n === 0;
+      }
+      function rolVacacion(d, ymd) { return d.vacaciones.find((v) => ymd >= v.desde && ymd <= v.hasta) || null; }
+      // Lo que pasa un día: guardias (del rol o agregadas), quitadas (cambio o vacaciones), vacación y notas.
+      function rolDia(d, ymd) {
+        const vac = rolVacacion(d, ymd);
+        const out = { fecha: ymd, vac, guardias: [], quitadas: [], notas: d.notas.filter((n) => n.fecha === ymd) };
+        d.guardias.forEach((g) => {
+          const c = d.cambios.find((x) => x.fecha === ymd && x.gid === g.id);
+          const rot = rolEnRotacion(g, ymd);
+          if (c && c.tipo === "agregar" && !rot) { out.guardias.push({ g, origen: "agregada" }); return; }
+          if (!rot) return;
+          if (c && c.tipo === "quitar") out.quitadas.push({ g, por: "cambio" });
+          else if (vac) out.quitadas.push({ g, por: "vacaciones" });
+          else out.guardias.push({ g, origen: "rol" });
+        });
+        out.guardias.sort((a, b) => rolMin(a.g.ent) - rolMin(b.g.ent));
+        return out;
+      }
+      function rolConteo(d, desde, dias, gid) {
+        let n = 0, min = 0;
+        for (let i = 0; i < dias; i++) {
+          rolDia(d, rolAddDays(desde, i)).guardias.forEach((it) => { if (!gid || it.g.id === gid) { n++; min += rolDurMin(it.g); } });
+        }
+        return { n, horas: Math.round(min / 60) };
+      }
+      // Próxima guardia (o la que está en curso) desde el momento nowMs.
+      function rolProxima(d, nowMs, gid) {
+        const hoy = rolToday(nowMs);
+        for (let i = -1; i <= 400; i++) {
+          const f = rolAddDays(hoy, i);
+          const its = rolDia(d, f).guardias.filter((it) => !gid || it.g.id === gid);
+          for (const it of its) {
+            const ini = rolMs(f, it.g.ent), fin = ini + rolDurMin(it.g) * 60000;
+            if (fin > nowMs) return { g: it.g, fecha: f, ini, fin, ahora: ini <= nowMs, origen: it.origen };
+          }
+        }
+        return null;
+      }
+      function rolMes(y, m, primerDia) {
+        const first = rolYmd(y, m, 1);
+        const lead = (rolDow(first) - primerDia + 7) % 7;
+        const total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        const cells = [];
+        for (let i = 0; i < lead; i++) cells.push(null);
+        for (let k = 1; k <= total; k++) cells.push(rolYmd(y, m, k));
+        while (cells.length % 7) cells.push(null);
+        const semanas = [];
+        for (let i = 0; i < cells.length; i += 7) semanas.push(cells.slice(i, i + 7));
+        return semanas;
+      }
+      function rolFinLibre(d, ymd) { const w = rolDow(ymd); if (w !== 0 && w !== 6) return false; const di = rolDia(d, ymd); return !di.guardias.length && !di.vac; }
+      // Pura: texto de la próxima guardia para la tarjeta de arriba.
+      function rolProximaTxt(p, nowMs) {
+        if (!p) return null;
+        const hoy = rolToday(nowMs);
+        if (p.ahora) {
+          const finF = rolToday(p.fin);
+          return { titulo: "Estás de guardia", sub: p.g.nombre + " · sales " + (finF === hoy ? "hoy" : finF === rolAddDays(hoy, 1) ? "mañana" : "el " + rolFechaCorta(finF)) + " a las " + rolHora(p.g.sal), badge: "Ahora" };
+        }
+        const k = rolDayNum(p.fecha) - rolDayNum(hoy);
+        const cuando = k === 0 ? "hoy" : k === 1 ? "mañana" : rolDefs().dias[rolDow(p.fecha)] + " " + rolFechaCorta(p.fecha);
+        const horas = Math.max(0, Math.round((p.ini - nowMs) / 3600000));
+        return { titulo: "Próxima guardia: " + cuando, sub: p.g.nombre + " · " + rolHorario(p.g), badge: k <= 1 ? (horas <= 1 ? "En menos de 1 h" : "En " + horas + " h") : "En " + k + " días" };
+      }
+
+      // ---------- interfaz ----------
+      function rolIco(name, cls) { return '<svg class="ic' + (cls ? " " + cls : "") + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+      function rolDot(g) { return '<span class="rol-dot" style="--c:' + rolColor(g.color) + '" aria-hidden="true"></span>'; }
+      function rolAvatar(g, big) { return '<span class="rol-av' + (big ? " big" : "") + '" style="--c:' + rolColor(g.color) + '">' + rolIco(g.icono) + "</span>"; }
+
+      function rolRender() {
+        if (!$("tab-rol")) return;
+        const d = rolLoad(), s = rolState(), now = Date.now();
+        const hoy = rolToday(now);
+        if (s.y === null) { const p = rolParts(hoy); s.y = p.y; s.m = p.m; s.anio = p.y; }
+        // tarjeta de próxima guardia
+        const prox = rolProximaTxt(rolProxima(d, now), now);
+        const card = $("rol-proxima");
+        if (card) {
+          card.classList.toggle("hidden", !prox);
+          if (prox) {
+            const p = rolProxima(d, now);
+            card.className = "rol-proxima" + (p.ahora ? " ahora" : "");
+            card.innerHTML = rolAvatar(p.g, true) + '<div class="rol-px-txt"><strong>' + escapeHtml(prox.titulo) + "</strong><span>" + escapeHtml(prox.sub) + '</span></div><span class="badge' + (p.ahora ? " warn" : "") + '">' + escapeHtml(prox.badge) + "</span>";
+          }
+        }
+        document.querySelectorAll("#rol-subnav button").forEach((b) => { const on = b.dataset.rol === s.vista; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+        ["agenda", "guardias", "notas"].forEach((k) => { const el = $("rol-panel-" + k); if (el) el.classList.toggle("hidden", s.vista !== k); });
+        if (s.vista === "agenda") rolRenderAgenda(d, s, hoy);
+        else if (s.vista === "guardias") rolRenderGuardias(d, s, now);
+        else rolRenderNotas(d, s, hoy);
+      }
+
+      function rolRenderAgenda(d, s, hoy) {
+        const sinRol = !d.guardias.length;
+        $("rol-empty").classList.toggle("hidden", !sinRol);
+        document.querySelectorAll("#rol-views button").forEach((b) => { const on = b.dataset.vista === s.agenda; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+        ["lista", "mes", "anio"].forEach((k) => $("rol-" + k).classList.toggle("hidden", sinRol || s.agenda !== k));
+        $("rol-dia").classList.toggle("hidden", sinRol || s.agenda !== "mes" || !s.sel);
+        $("rol-pd").value = String(d.ajustes.primerDia);
+        $("rol-ns").checked = d.ajustes.numSemana;
+        $("rol-fl").checked = d.ajustes.finesLibres;
+        if (sinRol) return;
+        if (s.agenda === "lista") rolRenderLista(d, hoy);
+        else if (s.agenda === "mes") { rolRenderMes(d, s, hoy); if (s.sel) rolRenderDia(d, s.sel, hoy); }
+        else rolRenderAnio(d, s, hoy);
+      }
+
+      function rolRenderLista(d, hoy) {
+        const resumen = d.guardias.map((g) => { const c = rolConteo(d, hoy, 30, g.id); return '<div class="rol-sum">' + rolAvatar(g) + '<div><span class="rol-sum-n">' + escapeHtml(g.nombre) + '</span><strong>' + c.n + (c.n === 1 ? " guardia" : " guardias") + "</strong></div></div>"; }).join("");
+        const rows = [];
+        for (let i = 0; i < 30; i++) {
+          const f = rolAddDays(hoy, i);
+          const di = rolDia(d, f);
+          const items = [];
+          if (di.vac && (di.vac.desde === f || i === 0)) items.push('<li class="rol-it vac">' + rolIco("sun") + '<span><strong>Vacaciones</strong> del ' + rolFechaCorta(di.vac.desde) + " al " + rolFechaCorta(di.vac.hasta) + (di.vac.nota ? " · " + escapeHtml(di.vac.nota) : "") + "</span></li>");
+          di.guardias.forEach((it) => items.push('<li class="rol-it">' + rolDot(it.g) + "<span><strong>" + escapeHtml(it.g.nombre) + "</strong> · " + rolHorario(it.g) + (it.origen === "agregada" ? ' <em class="rol-tag">Cubres</em>' : "") + "</span></li>"));
+          di.quitadas.filter((q) => q.por === "cambio").forEach((q) => items.push('<li class="rol-it off">' + rolDot(q.g) + "<span><s>" + escapeHtml(q.g.nombre) + '</s> <em class="rol-tag">Cambio</em></span></li>'));
+          di.notas.forEach((n) => items.push('<li class="rol-it nota">' + rolIco("file") + "<span>" + escapeHtml(n.titulo || "Nota sin título") + "</span></li>"));
+          if (items.length) rows.push('<div class="rol-day"><div class="rol-day-h' + (i === 0 ? " hoy" : "") + '">' + escapeHtml(rolRelativa(f, hoy)) + '</div><ul class="rol-its">' + items.join("") + "</ul></div>");
+        }
+        $("rol-lista").innerHTML = '<h3 class="rol-h">Próximos 30 días</h3><div class="rol-sums">' + resumen + "</div>" +
+          (rows.length ? rows.join("") : '<p class="rol-vacio">Sin guardias ni vacaciones en los próximos 30 días.</p>');
+      }
+
+      function rolCellHtml(d, f, hoy, sel, mini) {
+        const di = rolDia(d, f);
+        const p = rolParts(f);
+        const cls = ["rol-d"];
+        if (f === hoy) cls.push("hoy");
+        if (f === sel) cls.push("sel");
+        if (di.vac) cls.push("vac");
+        if (d.ajustes.finesLibres && rolFinLibre(d, f)) cls.push("libre");
+        if (di.guardias.length) cls.push("con");
+        const bars = di.guardias.slice(0, 3).map((it) => '<span class="rol-bar" style="--c:' + rolColor(it.g.color) + '"></span>').join("");
+        const desc = rolFechaLarga(f) + ": " + (di.guardias.length ? di.guardias.map((it) => it.g.nombre + (it.origen === "agregada" ? " (cubres)" : "")).join(", ") : di.vac ? "vacaciones" : "sin guardia") + (di.notas.length ? ", " + di.notas.length + (di.notas.length === 1 ? " nota" : " notas") : "");
+        if (mini) return '<span class="' + cls.join(" ") + '" title="' + escapeHtml(desc) + '"' + (di.guardias.length ? ' style="--c:' + rolColor(di.guardias[0].g.color) + '"' : "") + ">" + p.d + "</span>";
+        return '<button type="button" class="' + cls.join(" ") + '" data-f="' + f + '" aria-label="' + escapeHtml(desc) + '"' + (f === sel ? ' aria-current="date"' : "") + '><span class="rol-num">' + p.d + '</span><span class="rol-bars">' + bars + "</span>" + (di.notas.length ? '<span class="rol-nd" aria-hidden="true"></span>' : "") + "</button>";
+      }
+
+      function rolRenderMes(d, s, hoy) {
+        const def = rolDefs();
+        const sem = rolMes(s.y, s.m, d.ajustes.primerDia);
+        const ini = [];
+        for (let i = 0; i < 7; i++) ini.push(def.iniciales[(d.ajustes.primerDia + i) % 7]);
+        const ns = d.ajustes.numSemana;
+        let h = '<div class="rol-mes-h"><button type="button" class="icon-round" id="rol-prev" aria-label="Mes anterior">' + rolIco("chevron", "rot-l") + '</button><h3 class="rol-h">' + def.meses[s.m].replace(/^./, (c) => c.toUpperCase()) + " " + s.y + '</h3><button type="button" class="icon-round" id="rol-next" aria-label="Mes siguiente">' + rolIco("chevron", "rot-r") + '</button><button type="button" class="btn btn-secondary btn-sm" id="rol-hoy">Hoy</button></div>';
+        h += '<div class="rol-grid' + (ns ? " ns" : "") + '" role="grid" aria-label="' + def.meses[s.m] + " " + s.y + '">';
+        h += '<div class="rol-row rol-wk" role="row">' + (ns ? '<span class="rol-sn" role="columnheader">Sem</span>' : "") + ini.map((x, i) => '<span role="columnheader" aria-label="' + def.dias[(d.ajustes.primerDia + i) % 7] + '">' + x + "</span>").join("") + "</div>";
+        sem.forEach((w) => {
+          const ref = w.find(Boolean);
+          h += '<div class="rol-row" role="row">' + (ns ? '<span class="rol-sn" role="rowheader">' + rolIsoWeek(ref) + "</span>" : "") + w.map((f) => (f ? '<span role="gridcell">' + rolCellHtml(d, f, hoy, s.sel, false) + "</span>" : '<span role="gridcell" class="rol-x"></span>')).join("") + "</div>";
+        });
+        h += "</div>";
+        const first = rolYmd(s.y, s.m, 1);
+        const total = new Date(Date.UTC(s.y, s.m + 1, 0)).getUTCDate();
+        const c = rolConteo(d, first, total);
+        h += '<p class="rol-cuenta">En ' + def.meses[s.m] + ": <strong>" + c.n + (c.n === 1 ? " guardia" : " guardias") + "</strong> · " + c.horas + " h</p>";
+        h += '<div class="rol-leyenda">' + d.guardias.map((g) => "<span>" + rolDot(g) + escapeHtml(g.nombre) + "</span>").join("") + (d.vacaciones.length ? '<span><span class="rol-dot vacd" aria-hidden="true"></span>Vacaciones</span>' : "") + (d.ajustes.finesLibres ? '<span><span class="rol-dot libred" aria-hidden="true"></span>Fin de semana libre</span>' : "") + "</div>";
+        $("rol-mes").innerHTML = h;
+      }
+
+      function rolRenderDia(d, f, hoy) {
+        const di = rolDia(d, f);
+        let h = '<div class="card-head"><h3>' + escapeHtml(rolFechaLarga(f).replace(/^./, (c) => c.toUpperCase())) + '</h3><button type="button" class="icon-round" id="rol-dia-x" aria-label="Cerrar el día">' + rolIco("x") + "</button></div>";
+        if (di.vac) h += '<p class="rol-it vac">' + rolIco("sun") + "<span>Vacaciones del " + rolFechaCorta(di.vac.desde) + " al " + rolFechaCorta(di.vac.hasta) + (di.vac.nota ? " · " + escapeHtml(di.vac.nota) : "") + "</span></p>";
+        if (!di.guardias.length && !di.quitadas.length && !di.vac) h += '<p class="rol-vacio">Sin guardia este día.</p>';
+        h += di.guardias.map((it) => '<div class="rol-drow">' + rolAvatar(it.g) + '<div class="rol-dtxt"><strong>' + escapeHtml(it.g.nombre) + "</strong><span>" + rolHorario(it.g) + (it.origen === "agregada" ? " · cubres este día" : "") + '</span></div><button type="button" class="btn btn-secondary btn-sm" data-act="' + (it.origen === "agregada" ? "deshacer" : "quitar") + '" data-gid="' + escapeHtml(it.g.id) + '">' + (it.origen === "agregada" ? "Quitar" : "Cambié esta guardia") + "</button></div>").join("");
+        h += di.quitadas.map((q) => '<div class="rol-drow off">' + rolAvatar(q.g) + '<div class="rol-dtxt"><strong><s>' + escapeHtml(q.g.nombre) + "</s></strong><span>" + (q.por === "cambio" ? "La cambiaste" : "Suspendida por vacaciones") + "</span></div>" + (q.por === "cambio" ? '<button type="button" class="btn btn-secondary btn-sm" data-act="deshacer" data-gid="' + escapeHtml(q.g.id) + '">Deshacer</button>' : "") + "</div>").join("");
+        const libres = d.guardias.filter((g) => !di.guardias.some((it) => it.g.id === g.id) && !di.quitadas.some((q) => q.g.id === g.id));
+        if (libres.length) {
+          h += '<div class="rol-add"><label class="field">Cubro otra guardia este día<span class="select-wrap"><select id="rol-add-g">' + libres.map((g) => '<option value="' + escapeHtml(g.id) + '">' + escapeHtml(g.nombre) + "</option>").join("") + '</select><svg class="ic"><use href="#i-updown"/></svg></span></label><button type="button" class="btn btn-secondary" data-act="agregar">' + rolIco("plus") + "Agregar</button></div>";
+        }
+        h += '<div class="rol-dnotas">' + di.notas.map((n) => '<button type="button" class="rol-nrow" data-nota="' + escapeHtml(n.id) + '">' + rolIco("file") + "<span>" + escapeHtml(n.titulo || "Nota sin título") + "</span></button>").join("") + '<button type="button" class="link-gold" data-act="nota-dia">' + rolIco("plus") + "Nota de este día</button></div>";
+        $("rol-dia").innerHTML = h;
+      }
+
+      function rolRenderAnio(d, s, hoy) {
+        const def = rolDefs();
+        let h = '<div class="rol-mes-h"><button type="button" class="icon-round" id="rol-aprev" aria-label="Año anterior">' + rolIco("chevron", "rot-l") + '</button><h3 class="rol-h">' + s.anio + '</h3><button type="button" class="icon-round" id="rol-anext" aria-label="Año siguiente">' + rolIco("chevron", "rot-r") + "</button></div>";
+        h += '<div class="rol-anio-g">';
+        for (let m = 0; m < 12; m++) {
+          const sem = rolMes(s.anio, m, d.ajustes.primerDia);
+          h += '<div class="rol-mini"><button type="button" class="rol-mini-h" data-mes="' + m + '">' + def.meses[m] + '</button><div class="rol-mini-g" aria-hidden="true">' + sem.map((w) => w.map((f) => (f ? rolCellHtml(d, f, hoy, null, true) : "<span></span>")).join("")).join("") + "</div></div>";
+        }
+        h += "</div>";
+        const c = rolConteo(d, rolYmd(s.anio, 0, 1), rolDayNum(rolYmd(s.anio + 1, 0, 1)) - rolDayNum(rolYmd(s.anio, 0, 1)));
+        h += '<p class="rol-cuenta">En ' + s.anio + ": <strong>" + c.n + (c.n === 1 ? " guardia" : " guardias") + "</strong> · " + c.horas + " h</p>";
+        $("rol-anio").innerHTML = h;
+      }
+
+      // ---------- guardias y vacaciones ----------
+      function rolRenderGuardias(d, s, now) {
+        const lista = $("rol-glist"), wiz = $("rol-wiz");
+        const editing = !!s.edit;
+        lista.classList.toggle("hidden", editing);
+        wiz.classList.toggle("hidden", !editing);
+        if (editing) { rolRenderWizard(d, s); return; }
+        const cards = d.guardias.map((g) => {
+          const p = rolProxima(d, now, g.id);
+          return '<button type="button" class="rol-gcard" data-edit="' + escapeHtml(g.id) + '">' + rolAvatar(g, true) + '<span class="rol-gtxt"><strong>' + escapeHtml(g.nombre) + "</strong><span>" + rolTipoLargo(g.n) + " · " + rolHorario(g) + "</span>" + (p ? '<span class="gold-text">' + (p.ahora ? "En guardia ahora" : "Próxima: " + rolFechaCorta(p.fecha)) + "</span>" : "") + "</span>" + rolIco("chevron", "rot-r") + "</button>";
+        }).join("");
+        $("rol-gcards").innerHTML = cards || '<p class="rol-vacio">Aún no tienes guardias. Crea la primera: eliges el tipo (A-D = una cada 4 días), el día de tu primera guardia y el horario.</p>';
+        const vh = d.vacaciones.slice().sort((a, b) => (a.desde < b.desde ? -1 : 1)).map((v) => '<div class="rol-vrow">' + rolIco("sun") + "<span><strong>" + rolFechaCorta(v.desde) + " – " + rolFechaCorta(v.hasta) + " " + rolParts(v.hasta).y + "</strong>" + (v.nota ? " · " + escapeHtml(v.nota) : "") + '</span><button type="button" class="icon-round" data-delvac="' + escapeHtml(v.id) + '" aria-label="Borrar vacaciones del ' + rolFechaCorta(v.desde) + '">' + rolIco("trash") + "</button></div>").join("");
+        $("rol-vlist").innerHTML = vh || '<p class="rol-vacio">Sin vacaciones registradas.</p>';
+      }
+
+      function rolBorrador(g) {
+        return g ? Object.assign({}, g) : { id: "", nombre: rolNombreAuto(4), nombreAuto: true, n: 4, inicio: "", ent: "07:00", sal: "07:00", color: "oro", icono: "joint" };
+      }
+
+      function rolRenderWizard(d, s) {
+        const def = rolDefs(), b = s.bor, k = s.paso;
+        const radio = (name, val, label, on, extra) => '<label class="check-pill' + (extra || "") + '"><input type="radio" name="' + name + '" value="' + escapeHtml(val) + '"' + (on ? " checked" : "") + " /> " + label + "</label>";
+        let body = "";
+        if (k === 1) {
+          body = '<div class="mini-label ix-label">Cada cuánto te toca</div><div class="ix-radios rol-tipos" role="radiogroup" aria-label="Tipo de rol">' +
+            Array.from({ length: def.maxN }, (_, i) => radio("rol-n", String(i + 1), rolTipoLargo(i + 1), b.n === i + 1)).join("") + "</div>" +
+            '<p class="rol-help">A-D = una guardia cada 4 días (como las guardias ABCD); A = todos los días; A-G = una por semana.</p>' +
+            '<label class="field">Nombre de la guardia<input type="text" id="rol-nombre" maxlength="60" value="' + escapeHtml(b.nombre) + '" /></label><p class="rol-help">' + (b.nombreAuto ? "Se actualiza solo con el tipo; si lo cambias, se queda el tuyo." : "Nombre personalizado.") + "</p>";
+        } else if (k === 2) {
+          const hoy = rolToday(Date.now());
+          body = '<label class="field">Fecha de tu primera guardia<input type="date" id="rol-inicio" value="' + escapeHtml(b.inicio) + '" /></label>' +
+            '<div class="checks"><button type="button" class="btn btn-secondary btn-sm" data-ini="' + hoy + '">Hoy</button><button type="button" class="btn btn-secondary btn-sm" data-ini="' + rolAddDays(hoy, 1) + '">Mañana</button></div>' +
+            '<p class="rol-help">Desde ese día la app repite la guardia cada ' + b.n + (b.n === 1 ? " día" : " días") + ". Si ya vas a la mitad del rol, pon la fecha de tu próxima guardia.</p>";
+        } else if (k === 3) {
+          const pre = def.horarios.find((h) => h[2] === b.ent && h[3] === b.sal);
+          body = '<div class="mini-label ix-label">Horario</div><div class="ix-radios" role="radiogroup" aria-label="Horario">' + def.horarios.map((h) => radio("rol-hor", h[0], h[1] + " (" + rolHora(h[2]) + " a " + rolHora(h[3]) + ")", pre && pre[0] === h[0])).join("") + "</div>" +
+            '<div class="grid-2"><label class="field">Entrada<input type="time" id="rol-ent" value="' + b.ent + '" /></label><label class="field">Salida<input type="time" id="rol-sal" value="' + b.sal + '" /></label></div>' +
+            '<p class="rol-help" id="rol-dur">Dura ' + rolDuracionTxt(b) + (rolMin(b.sal) <= rolMin(b.ent) ? "; sales al día siguiente." : ".") + "</p>";
+        } else if (k === 4) {
+          body = '<div class="mini-label ix-label">Color</div><div class="ix-radios rol-colores" role="radiogroup" aria-label="Color">' + def.colores.map((c) => radio("rol-col", c[0], '<span class="rol-sw" style="--c:' + c[1] + '" aria-hidden="true"></span>' + c[2], b.color === c[0])).join("") + "</div>" +
+            '<div class="mini-label ix-label">Ícono</div><div class="ix-radios rol-iconos" role="radiogroup" aria-label="Ícono">' + def.iconos.map((c) => radio("rol-ico", c[0], rolIco(c[0]) + c[1], b.icono === c[0])).join("") + "</div>";
+        } else {
+          const fechas = [];
+          for (let i = 0; i < 5; i++) fechas.push(rolFechaCorta(rolAddDays(b.inicio, i * b.n)));
+          body = '<div class="rol-res">' + rolAvatar(b, true) + '<div><strong>' + escapeHtml(b.nombre) + "</strong><span>" + rolTipoLargo(b.n) + " · " + rolHorario(b) + " (" + rolDuracionTxt(b) + ")</span></div></div>" +
+            '<p class="rol-help">Primeras fechas: ' + fechas.join(", ") + ".</p>" +
+            (b.id ? '<button type="button" class="link-gold rol-del" data-act="del-g">' + rolIco("trash") + "Eliminar esta guardia</button>" : "");
+        }
+        $("rol-wiz").innerHTML = '<div class="card"><div class="card-head"><h3>' + (b.id ? "Editar guardia" : "Nueva guardia") + '</h3><span class="tag">Paso ' + k + " de 5</span></div>" +
+          '<div class="rol-steps" aria-hidden="true">' + def.pasos.map((_, i) => '<span class="' + (i < k ? "on" : "") + '"></span>').join("") + "</div>" +
+          '<h4 class="rol-paso">' + def.pasos[k - 1] + "</h4>" + body +
+          '<p class="rol-err hidden" id="rol-err" role="alert"></p>' +
+          '<div class="btn-duo rol-nav"><button type="button" class="btn btn-secondary btn-lg" data-act="atras">' + (k === 1 ? "Cancelar" : "Atrás") + '</button><button type="button" class="btn btn-primary btn-lg" data-act="sig">' + (k === 5 ? rolIco("check") + "Guardar" : "Continuar") + "</button></div></div>";
+      }
+
+      function rolWizLeer(s) {
+        const b = s.bor, q = (sel) => document.querySelector(sel);
+        if (s.paso === 1) {
+          const n = q('input[name="rol-n"]:checked'); if (n) b.n = Number(n.value);
+          const nom = $("rol-nombre"); if (nom) { const v = nom.value.trim(); if (v && v !== rolNombreAuto(b.n) && !/^Guardia A(-[B-G])?$/.test(v)) { b.nombre = v; b.nombreAuto = false; } else if (!v) { b.nombreAuto = true; } }
+          if (b.nombreAuto) b.nombre = rolNombreAuto(b.n);
+        } else if (s.paso === 2) { const v = $("rol-inicio") && $("rol-inicio").value; b.inicio = rolIsYmd(v) ? v : ""; }
+        else if (s.paso === 3) { const e = $("rol-ent").value, x = $("rol-sal").value; if (rolIsHm(e)) b.ent = e; if (rolIsHm(x)) b.sal = x; }
+        else if (s.paso === 4) { const c = q('input[name="rol-col"]:checked'), i = q('input[name="rol-ico"]:checked'); if (c) b.color = c.value; if (i) b.icono = i.value; }
+      }
+
+      function rolWizErr(msg) { const e = $("rol-err"); if (e) { e.textContent = msg; e.classList.remove("hidden"); } }
+
+      // ---------- notas de guardia ----------
+      function rolRenderNotas(d, s, hoy) {
+        const editing = !!s.nota;
+        $("rol-nlist").classList.toggle("hidden", editing);
+        $("rol-ned").classList.toggle("hidden", !editing);
+        if (editing) { rolRenderNotaEd(d, s); return; }
+        const tags = Array.from(new Set(d.notas.flatMap((n) => n.etiquetas))).sort((a, b) => a.localeCompare(b, "es"));
+        if (s.tag && !tags.includes(s.tag)) s.tag = "";
+        $("rol-tags").innerHTML = tags.length ? ['<button type="button" class="rol-chip' + (!s.tag ? " on" : "") + '" data-tag="" aria-pressed="' + (!s.tag) + '">Todas</button>'].concat(tags.map((t) => '<button type="button" class="rol-chip' + (s.tag === t ? " on" : "") + '" data-tag="' + escapeHtml(t) + '" aria-pressed="' + (s.tag === t) + '">' + rolIco("tag") + escapeHtml(t) + "</button>")).join("") : "";
+        const q = fichaFold(s.q || "");
+        const list = d.notas.filter((n) => (!s.tag || n.etiquetas.includes(s.tag)) && (!q || fichaFold(n.titulo + " " + n.texto + " " + n.etiquetas.join(" ")).includes(q)))
+          .sort((a, b) => (a.fecha === b.fecha ? b.upd - a.upd : a.fecha < b.fecha ? 1 : -1));
+        $("rol-ncards").innerHTML = list.length ? list.map((n) => {
+          const g = d.guardias.find((x) => x.id === n.gid);
+          return '<button type="button" class="rol-ncard" data-nota="' + escapeHtml(n.id) + '" style="--c:' + (g ? rolColor(g.color) : "var(--line-2)") + '"><span class="rol-nh"><strong>' + escapeHtml(n.titulo || "Nota sin título") + "</strong><span>" + escapeHtml(rolRelativa(n.fecha, hoy)) + "</span></span>" +
+            (g || n.etiquetas.length ? '<span class="rol-nmeta">' + (g ? rolDot(g) + escapeHtml(g.nombre) : "") + n.etiquetas.map((t) => '<em class="rol-tag">' + escapeHtml(t) + "</em>").join("") + "</span>" : "") +
+            (n.texto ? '<span class="rol-nsnip">' + escapeHtml(n.texto.slice(0, 160)) + "</span>" : "") + "</button>";
+        }).join("") : (d.notas.length ? '<p class="rol-vacio">Ninguna nota coincide.</p>' : '<div class="empty-box">' + rolIco("file") + "<strong>Sin notas de guardia</strong><br>Pendientes personales, cambios acordados o lo que quieras recordar de cada guardia. No van al expediente.</div>");
+      }
+
+      function rolRenderNotaEd(d, s) {
+        const n = s.nota;
+        $("rol-ned").innerHTML = '<div class="card"><div class="card-head"><h3>' + (n.id ? "Editar nota" : "Nueva nota") + "</h3></div>" +
+          '<label class="field">Título<input type="text" id="rol-nt" maxlength="80" value="' + escapeHtml(n.titulo) + '" placeholder="Ej. Pendientes de piso" /></label>' +
+          '<div class="grid-2"><label class="field">Fecha<input type="date" id="rol-nf" value="' + escapeHtml(n.fecha) + '" /></label>' +
+          '<label class="field">Guardia asociada<span class="select-wrap"><select id="rol-ng"><option value="">Ninguna</option>' + d.guardias.map((g) => '<option value="' + escapeHtml(g.id) + '"' + (n.gid === g.id ? " selected" : "") + ">" + escapeHtml(g.nombre) + "</option>").join("") + '</select><svg class="ic"><use href="#i-updown"/></svg></span></label></div>' +
+          '<p class="rol-help">Si la asocias, la nota toma el color de la guardia.</p>' +
+          '<label class="field">Etiquetas<input type="text" id="rol-ne" maxlength="200" value="' + escapeHtml(n.etiquetas.join(", ")) + '" placeholder="Separadas por comas: piso, cambios, quirófano" /></label>' +
+          '<label class="field">Contenido<textarea id="rol-nx" rows="7" maxlength="4000" placeholder="Escribe lo que quieras recordar…">' + escapeHtml(n.texto) + "</textarea></label>" +
+          '<p class="rol-help">Solo en este teléfono. No escribas nombres ni expedientes de pacientes.</p>' +
+          '<div class="btn-duo"><button type="button" class="btn btn-secondary btn-lg" data-act="n-cancel">Cancelar</button><button type="button" class="btn btn-primary btn-lg" data-act="n-save">' + rolIco("check") + "Guardar</button></div>" +
+          (n.id ? '<button type="button" class="link-gold rol-del" data-act="n-del">' + rolIco("trash") + "Borrar nota</button>" : "") + "</div>";
+      }
+
+      function rolNuevaNota(fecha, gid) { return { id: "", titulo: "", fecha: fecha || rolToday(Date.now()), gid: gid || "", etiquetas: [], texto: "", upd: 0 }; }
+
+      // ---------- eventos ----------
+      function initRolV60() {
+        const tab = $("tab-rol");
+        if (!tab) return;
+        const s = rolState();
+        const go = () => rolRender();
+        $("rol-subnav").addEventListener("click", (e) => { const b = e.target.closest("button[data-rol]"); if (!b) return; s.vista = b.dataset.rol; go(); });
+        $("rol-views").addEventListener("click", (e) => { const b = e.target.closest("button[data-vista]"); if (!b) return; s.agenda = b.dataset.vista; if (s.agenda !== "mes") s.sel = null; go(); });
+        $("rol-empty-btn").addEventListener("click", () => { s.vista = "guardias"; s.edit = "nueva"; s.paso = 1; s.bor = rolBorrador(null); go(); });
+        // opciones del calendario
+        const opt = () => { const d = rolLoad(); d.ajustes.primerDia = $("rol-pd").value === "0" ? 0 : 1; d.ajustes.numSemana = $("rol-ns").checked; d.ajustes.finesLibres = $("rol-fl").checked; rolSave(d); go(); };
+        ["rol-pd", "rol-ns", "rol-fl"].forEach((id) => $(id).addEventListener("change", opt));
+        // mes y año
+        $("rol-mes").addEventListener("click", (e) => {
+          const t = e.target.closest("button");
+          if (!t) return;
+          if (t.id === "rol-prev" || t.id === "rol-next") { const k = t.id === "rol-prev" ? -1 : 1; const p = rolParts(rolYmd(s.y, s.m + k, 1)); s.y = p.y; s.m = p.m; s.sel = null; go(); return; }
+          if (t.id === "rol-hoy") { const p = rolParts(rolToday(Date.now())); s.y = p.y; s.m = p.m; s.sel = rolToday(Date.now()); go(); return; }
+          if (t.dataset.f) { s.sel = s.sel === t.dataset.f ? null : t.dataset.f; go(); if (s.sel && $("rol-dia")) $("rol-dia").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+        });
+        $("rol-anio").addEventListener("click", (e) => {
+          const t = e.target.closest("button");
+          if (!t) return;
+          if (t.id === "rol-aprev" || t.id === "rol-anext") { s.anio += t.id === "rol-aprev" ? -1 : 1; go(); return; }
+          if (t.dataset.mes) { s.y = s.anio; s.m = Number(t.dataset.mes); s.agenda = "mes"; s.sel = null; go(); }
+        });
+        $("rol-dia").addEventListener("click", (e) => {
+          const t = e.target.closest("button");
+          if (!t || !s.sel) return;
+          const d = rolLoad(), f = s.sel;
+          if (t.id === "rol-dia-x") { s.sel = null; go(); return; }
+          if (t.dataset.nota) { s.vista = "notas"; s.nota = Object.assign({}, d.notas.find((n) => n.id === t.dataset.nota)); go(); return; }
+          const act = t.dataset.act, gid = t.dataset.gid;
+          if (act === "nota-dia") { s.vista = "notas"; const di = rolDia(d, f); s.nota = rolNuevaNota(f, di.guardias[0] ? di.guardias[0].g.id : ""); go(); return; }
+          if (act === "quitar") { d.cambios = d.cambios.filter((c) => !(c.fecha === f && c.gid === gid)); d.cambios.push({ id: rolId(), fecha: f, gid, tipo: "quitar" }); if (rolSave(d)) showToast("Guardia marcada como cambiada ese día."); }
+          else if (act === "deshacer") { d.cambios = d.cambios.filter((c) => !(c.fecha === f && c.gid === gid)); rolSave(d); }
+          else if (act === "agregar") { const g = $("rol-add-g") && $("rol-add-g").value; if (!g) return; d.cambios = d.cambios.filter((c) => !(c.fecha === f && c.gid === g)); d.cambios.push({ id: rolId(), fecha: f, gid: g, tipo: "agregar" }); if (rolSave(d)) showToast("Guardia agregada ese día."); }
+          go();
+        });
+        // guardias
+        $("rol-gnew").addEventListener("click", () => { s.edit = "nueva"; s.paso = 1; s.bor = rolBorrador(null); go(); });
+        $("rol-gcards").addEventListener("click", (e) => { const b = e.target.closest("button[data-edit]"); if (!b) return; const g = rolLoad().guardias.find((x) => x.id === b.dataset.edit); if (!g) return; s.edit = g.id; s.paso = 1; s.bor = rolBorrador(g); go(); });
+        $("rol-wiz").addEventListener("change", (e) => {
+          const t = e.target;
+          if (t.name === "rol-n") { rolWizLeer(s); go(); }
+          else if (t.name === "rol-hor") { const h = rolDefs().horarios.find((x) => x[0] === t.value); if (h) { s.bor.ent = h[2]; s.bor.sal = h[3]; go(); } }
+          else if (t.id === "rol-ent" || t.id === "rol-sal") { rolWizLeer(s); const el = $("rol-dur"); if (el) el.textContent = "Dura " + rolDuracionTxt(s.bor) + (rolMin(s.bor.sal) <= rolMin(s.bor.ent) ? "; sales al día siguiente." : "."); document.querySelectorAll('input[name="rol-hor"]').forEach((r) => { const h = rolDefs().horarios.find((x) => x[0] === r.value); r.checked = !!h && h[2] === s.bor.ent && h[3] === s.bor.sal; }); }
+          else if (t.name === "rol-col" || t.name === "rol-ico") rolWizLeer(s);
+        });
+        $("rol-wiz").addEventListener("click", (e) => {
+          const t = e.target.closest("button");
+          if (!t) return;
+          if (t.dataset.ini) { $("rol-inicio").value = t.dataset.ini; return; }
+          const act = t.dataset.act;
+          if (act === "atras") { if (s.paso === 1) { s.edit = null; s.bor = null; } else { rolWizLeer(s); s.paso--; } go(); return; }
+          if (act === "sig") {
+            rolWizLeer(s);
+            if (s.paso === 1 && !s.bor.nombre.trim()) { rolWizErr("Escribe un nombre para la guardia."); return; }
+            if (s.paso === 2 && !s.bor.inicio) { rolWizErr("Elige la fecha de tu primera guardia."); return; }
+            if (s.paso === 3 && rolMin(s.bor.ent) === rolMin(s.bor.sal) && rolDurMin(s.bor) !== 1440) { rolWizErr("Revisa la hora de entrada y de salida."); return; }
+            if (s.paso < 5) { s.paso++; go(); return; }
+            const d = rolLoad();
+            const g = { id: s.bor.id || rolId(), nombre: s.bor.nombre.trim(), nombreAuto: s.bor.nombreAuto, n: s.bor.n, inicio: s.bor.inicio, ent: s.bor.ent, sal: s.bor.sal, color: s.bor.color, icono: s.bor.icono };
+            const i = d.guardias.findIndex((x) => x.id === g.id);
+            if (i >= 0) d.guardias[i] = g; else d.guardias.push(g);
+            if (rolSave(rolNormalize(d))) { showToast(i >= 0 ? "Guardia actualizada." : "Guardia creada: ya aparece en tu agenda."); s.edit = null; s.bor = null; s.vista = "agenda"; }
+            go(); return;
+          }
+          if (act === "del-g") {
+            if (!confirm("¿Eliminar «" + s.bor.nombre + "»? Se borran sus cambios; las notas se quedan sin guardia.")) return;
+            const d = rolLoad();
+            d.guardias = d.guardias.filter((x) => x.id !== s.bor.id);
+            if (rolSave(rolNormalize(d))) showToast("Guardia eliminada.");
+            s.edit = null; s.bor = null; go();
+          }
+        });
+        // vacaciones
+        $("rol-vadd").addEventListener("click", () => {
+          const a = $("rol-vd").value, b = $("rol-vh").value, nota = $("rol-vn").value;
+          if (!rolIsYmd(a) || !rolIsYmd(b) || b < a) { showToast("Revisa las fechas: «hasta» no puede ser antes de «desde»."); return; }
+          const d = rolLoad();
+          d.vacaciones.push({ id: rolId(), desde: a, hasta: b, nota: rolTxt(nota, 80) });
+          if (rolSave(d)) { showToast("Vacaciones agregadas: suspenden las guardias de esos días."); $("rol-vd").value = ""; $("rol-vh").value = ""; $("rol-vn").value = ""; }
+          go();
+        });
+        $("rol-vlist").addEventListener("click", (e) => { const b = e.target.closest("button[data-delvac]"); if (!b) return; const d = rolLoad(); d.vacaciones = d.vacaciones.filter((v) => v.id !== b.dataset.delvac); rolSave(d); go(); });
+        // notas
+        $("rol-nnew").addEventListener("click", () => { s.nota = rolNuevaNota(); go(); });
+        $("rol-nq").addEventListener("input", () => { s.q = $("rol-nq").value; rolRenderNotas(rolLoad(), s, rolToday(Date.now())); });
+        $("rol-tags").addEventListener("click", (e) => { const b = e.target.closest("button[data-tag]"); if (!b) return; s.tag = b.dataset.tag; go(); });
+        $("rol-ncards").addEventListener("click", (e) => { const b = e.target.closest("button[data-nota]"); if (!b) return; const n = rolLoad().notas.find((x) => x.id === b.dataset.nota); if (n) { s.nota = Object.assign({}, n); go(); } });
+        $("rol-ned").addEventListener("click", (e) => {
+          const t = e.target.closest("button");
+          if (!t) return;
+          const act = t.dataset.act;
+          if (act === "n-cancel") { s.nota = null; go(); return; }
+          if (act === "n-del") { if (!confirm("¿Borrar esta nota?")) return; const d = rolLoad(); d.notas = d.notas.filter((n) => n.id !== s.nota.id); rolSave(d); s.nota = null; go(); return; }
+          if (act === "n-save") {
+            const titulo = $("rol-nt").value.trim(), fecha = $("rol-nf").value, texto = $("rol-nx").value;
+            if (!titulo && !texto.trim()) { showToast("Escribe un título o un contenido."); return; }
+            if (!rolIsYmd(fecha)) { showToast("Elige la fecha de la nota."); return; }
+            const d = rolLoad();
+            const n = { id: s.nota.id || rolId(), titulo, fecha, gid: $("rol-ng").value, etiquetas: $("rol-ne").value.split(",").map((x) => x.trim()).filter(Boolean), texto, upd: Date.now() };
+            const i = d.notas.findIndex((x) => x.id === n.id);
+            if (i >= 0) d.notas[i] = n; else d.notas.push(n);
+            if (rolSave(rolNormalize(d))) { showToast("Nota guardada."); s.nota = null; }
+            go();
+          }
+        });
+        // al volver a la app o cambiar de pestaña, la tarjeta de próxima guardia se actualiza
+        const prevSwitch = switchTab;
+        switchTab = function (tabId) { prevSwitch(tabId); if (tabId === "tab-rol") rolRender(); };
+        document.addEventListener("visibilitychange", () => { if (!document.hidden && $("tab-rol").classList.contains("active")) rolRender(); });
+        rolRender();
+      }
+
       function renderProtocol() {
         const proto = $("rx-protocol").value;
         const peso = parseFloat($("rx-peso").value);
@@ -16393,6 +17133,32 @@
         } catch (e) { det74 = "Error: " + e.message; }
         addTest("74. v59: Caprini al día", ok74, det74);
 
+        // 75. v60: rol de guardias
+        let ok75 = false, det75 = "";
+        try {
+          const tipos = rolTipo(1) === "A" && rolTipo(4) === "A-D" && rolTipoLargo(4) === "A-D (4 días)" && rolTipoLargo(1) === "A (1 día)" && rolNombreAuto(3) === "Guardia A-C";
+          const fechas = rolAddDays("2026-12-30", 3) === "2027-01-02" && rolAddDays("2027-03-01", -1) === "2027-02-28" && rolAddDays("2028-03-01", -1) === "2028-02-29" && rolDow("2026-11-28") === 6 && rolIsoWeek("2027-01-01") === 53 && rolIsoWeek("2026-12-28") === 53 && rolIsoWeek("2027-01-04") === 1 && !rolIsYmd("2026-02-30") && rolIsYmd("2026-02-28");
+          const g = { id: "g1", nombre: "Guardia A-D", n: 4, inicio: "2026-12-01", ent: "07:00", sal: "07:00", color: "oro", icono: "joint" };
+          const D = rolNormalize({ guardias: [g, { id: "g2", nombre: "Fines", n: 7, inicio: "2026-12-05", ent: "08:00", sal: "20:00", color: "azul", icono: "moon" }], vacaciones: [{ id: "v1", desde: "2026-12-20", hasta: "2026-12-31", nota: "Navidad" }], cambios: [{ id: "c1", fecha: "2026-12-05", gid: "g1", tipo: "quitar" }, { id: "c2", fecha: "2026-12-06", gid: "g1", tipo: "agregar" }, { fecha: "2026-12-07", gid: "zz", tipo: "quitar" }], notas: [{ id: "n1", titulo: "Pendiente", fecha: "2026-12-09", gid: "g1", etiquetas: ["piso", "piso", " cambios "], texto: "x" }] });
+          const rot = rolEnRotacion(D.guardias[0], "2026-12-01") && rolEnRotacion(D.guardias[0], "2026-12-09") && !rolEnRotacion(D.guardias[0], "2026-12-10") && !rolEnRotacion(D.guardias[0], "2026-11-27");
+          const d5 = rolDia(D, "2026-12-05"), d6 = rolDia(D, "2026-12-06"), d21 = rolDia(D, "2026-12-21"), d9 = rolDia(D, "2026-12-09");
+          const dias = d5.quitadas.length === 1 && d5.quitadas[0].por === "cambio" && d5.guardias.length === 1 && d5.guardias[0].g.id === "g2" && d6.guardias.some((it) => it.g.id === "g1" && it.origen === "agregada") && d21.guardias.length === 0 && d21.quitadas[0].por === "vacaciones" && d21.vac.nota === "Navidad" && d9.notas.length === 1 && D.cambios.length === 2 && D.notas[0].etiquetas.join() === "piso,cambios";
+          const c = rolConteo(D, "2026-12-01", 31, "g1");
+          const cuenta = c.n === 5 && c.horas === 120 && rolDurMin(D.guardias[1]) === 720 && rolDurMin(D.guardias[0]) === 1440 && rolHorario(D.guardias[0]) === "7:00 a 7:00 del día siguiente";
+          const p1 = rolProxima(D, new Date(2026, 11, 1, 10, 0).getTime());
+          const p2 = rolProxima(D, new Date(2026, 11, 2, 8, 0).getTime());
+          const prox = !!p1 && p1.ahora && p1.fecha === "2026-12-01" && !!p2 && !p2.ahora && p2.fecha === "2026-12-05" && p2.g.id === "g2" && /^Estás de guardia/.test(rolProximaTxt(p1, new Date(2026, 11, 1, 10, 0).getTime()).titulo) && /sales mañana a las 7:00/.test(rolProximaTxt(p1, new Date(2026, 11, 1, 10, 0).getTime()).sub);
+          const mes = rolMes(2026, 11, 1), mesD = rolMes(2026, 11, 0);
+          const grid = mes[0][0] === null && mes[0][1] === "2026-12-01" && mes.length === 5 && mesD[0][2] === "2026-12-01" && mes.every((w) => w.length === 7);
+          const fin = rolFinLibre(D, "2026-11-29") && !rolFinLibre(D, "2026-12-05") && !rolFinLibre(D, "2026-12-26");
+          const limpio = rolNormalize({ guardias: [{ n: 9, inicio: "2026-12-01" }, { n: 2, inicio: "mal" }, { n: 3, inicio: "2026-12-01", color: "rojo", ent: "25:00" }] });
+          const norm = limpio.guardias.length === 1 && limpio.guardias[0].color === "oro" && limpio.guardias[0].ent === "07:00" && limpio.guardias[0].nombre === "Guardia A-C" && rolNormalize(null).ajustes.primerDia === 1;
+          const ui = !!$("tab-rol") && !!document.querySelector('.nav-btn[data-tab="tab-rol"]') && TAB_LABELS["tab-rol"] === "Rol de guardias" && MODULE_IDS.includes("tab-rol") && document.querySelectorAll("#rol-subnav button").length === 3 && rolDefs().key === "tyo_rol_v60" && bkEligibleKey("tyo_rol_v60") && !pxStores().some((x) => x.key === "tyo_rol_v60");
+          ok75 = tipos && fechas && rot && dias && cuenta && prox && grid && fin && norm && ui;
+          det75 = "tipos " + tipos + " · fechas " + fechas + " · rotación " + rot + " · días " + dias + " · conteo " + cuenta + " · próxima " + prox + " · mes " + grid + " · fines libres " + fin + " · limpieza " + norm + " · pestaña " + ui;
+        } catch (e) { det75 = "Error: " + e.message; }
+        addTest("75. v60: rol de guardias", ok75, det75);
+
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
         const rows = tests.map((t) => (t.ok ? "✅ " : "❌ ") + "<strong>" + escapeHtml(t.name) + "</strong>: " + escapeHtml(t.detail)).join("<br>");
@@ -16528,7 +17294,8 @@
           { title: "Nota de Referencia / Traslado (NOM-004 · 6.4)", mod: "tab-notas", cat: "Nota", keys: "nota referencia traslado envio otro hospital contrarreferencia resumen clinico 6.4", run: () => { $("nota-tipo").value = "Referencia"; updateNotaUI(); syncNotaTypePills(); switchTab("tab-notas"); } },
           { title: "Laboratorios Críticos Preoperatorios", mod: "tab-estudios", cat: "Estudios", keys: "laboratorios hb plaquetas inr potasio sodio glucosa creatinina", run: () => { switchEstudiosMode("lab"); switchTab("tab-estudios"); } },
           { title: "Analizar Foto de Rx o Lab (Vision IA)", mod: "tab-estudios ia-vision", cat: "Estudios", keys: "radiografia rx vision foto camara placa imagen", run: () => { switchEstudiosMode("vision"); switchTab("tab-estudios"); } },
-          { title: "Historial Local y Fin de Guardia", mod: "tab-hist", cat: "Historial", keys: "historial guardadas borrar fin de guardia purga", run: () => { switchTab("tab-hist"); } }
+          { title: "Historial Local y Fin de Guardia", mod: "tab-hist", cat: "Historial", keys: "historial guardadas borrar fin de guardia purga", run: () => { switchTab("tab-hist"); } },
+          { title: "Rol de guardias (agenda, vacaciones y notas)", mod: "tab-rol", cat: "Rol", keys: "rol guardias guardia agenda calendario vacaciones turno abcd cambio notas", run: () => { switchTab("tab-rol"); } }
         ];
 
         function norm(s) {
@@ -17137,6 +17904,7 @@
         ["Supracondílea v56", initSupraV56],
         ["Luxaciones v57", initLuxV57],
         ["Detalles v58", initDetallesV58],
+        ["Rol de guardias v60", initRolV60],
         ["Registros por paciente v45", initPxStoresV45],
         ["Respaldo cifrado v46", initRespaldoV46],
         ["Urgencias v48", initUrgenciasV48],
