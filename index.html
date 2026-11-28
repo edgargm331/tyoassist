@@ -16,7 +16,7 @@
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v60 · Tema "Base44" (oscuro + claro)
+       TyO Assist v61 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -3141,7 +3141,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v60 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v61 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3176,7 +3176,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v60</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v61</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3252,19 +3252,24 @@
         <div id="cfg-direct-fields" class="hidden">
           <div class="alert warn"><strong>Aviso:</strong> en modo directo la API Key se guarda en este navegador y, con una clave gratuita de Google, tus envíos pueden usarse para mejorar sus productos. Úsalo solo para pruebas sin datos de pacientes; en guardia usa el Puente.</div>
           <label class="field">Google AI Studio API Key (solo pruebas)
-            <input type="password" id="cfg-apikey" placeholder="AIza..." autocomplete="off" />
+            <input type="password" id="cfg-apikey" placeholder="AQ.… o AIza…" autocomplete="off" />
           </label>
+          <p class="cfg-help">Las claves nuevas de Google AI Studio empiezan con «AQ.» y funcionan igual. Una suscripción Google AI Pro no vuelve de pago la clave: eso solo pasa si activas la facturación en AI Studio.</p>
         </div>
         <p class="cfg-help" id="cfg-model-proxy-note">El modelo de IA lo elige tu Puente. Toca «Probar conexión» para ver cuáles usa.</p>
         <label class="field hidden" id="cfg-model-field">Modelo (solo modo directo de pruebas)
           <span class="select-wrap"><select id="cfg-model">
-            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash · recomendado</option>
+            <option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite · el más rápido</option>
+            <option value="gemini-4-argon">Gemini 4 Argon · el más potente (puede pedir facturación)</option>
           </select><svg class="ic"><use href="#i-chevron"/></svg></span>
         </label>
         <div id="cfg-conn-status"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="btn-save-settings"><svg class="ic"><use href="#i-save"/></svg>Guardar</button>
           <button type="button" class="btn btn-secondary" id="btn-test-proxy">Probar conexión</button>
+          <button type="button" class="btn btn-secondary hidden" id="btn-test-direct">Probar clave</button>
           <button type="button" class="btn btn-danger btn-sm" id="btn-clear-key">Limpiar credenciales</button>
         </div>
       </div>
@@ -3298,9 +3303,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (75 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (76 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (75)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (76)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3475,15 +3480,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v60 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v61 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "60",
-      versionLabel: "v60 Intuitiva",
+      version: "61",
+      versionLabel: "v61 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -3987,6 +3992,7 @@
         $("cfg-proxy-fields").classList.toggle("hidden", !isProxy);
         $("cfg-direct-fields").classList.toggle("hidden", isProxy);
         $("btn-test-proxy").classList.toggle("hidden", !isProxy);
+        if ($("btn-test-direct")) $("btn-test-direct").classList.toggle("hidden", isProxy);
         // v30: en modo Puente el modelo lo decide el servidor; el selector solo aplica al modo directo de pruebas
         if ($("cfg-model-field")) $("cfg-model-field").classList.toggle("hidden", isProxy);
         if ($("cfg-model-proxy-note")) $("cfg-model-proxy-note").classList.toggle("hidden", !isProxy);
@@ -4008,7 +4014,7 @@
         $("cfg-proxy-url").value = localStorage.getItem("tyo_proxy_url") || "";
         $("cfg-proxy-token").value = localStorage.getItem("tyo_proxy_token") || "";
         $("cfg-apikey").value = localStorage.getItem("tyo_apikey") || "";
-        $("cfg-model").value = localStorage.getItem("tyo_model") || "gemini-2.5-flash";
+        $("cfg-model").value = gemCurrentModel();
         $("cfg-conn-status").innerHTML = "";
         updateSettingsModeUI();
         $("modal-settings").classList.add("open");
@@ -11933,6 +11939,177 @@
         rolRender();
       }
 
+      /* =======================================================
+         v61: GEMINI AL DÍA (modo directo de pruebas)
+         Google retiró gemini-2.5-flash para cuentas nuevas (sep 2026).
+         Modelos vigentes, cambio automático si Google retira uno y
+         mensajes de error en español.
+      ======================================================= */
+      function gemDefs() {
+        return {
+          def: "gemini-3.8-flash",
+          models: [
+            { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash · recomendado" },
+            { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash" },
+            { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite · el más rápido" },
+            { id: "gemini-4-argon", label: "Gemini 4 Argon · el más potente (puede pedir facturación)" }
+          ],
+          probe: "Responde únicamente con la palabra OK."
+        };
+      }
+
+      function gemIds() {
+        return gemDefs().models.map((m) => m.id);
+      }
+
+      function gemLabel(id) {
+        const m = gemDefs().models.find((x) => x.id === id);
+        return m ? m.label.split(" · ")[0] : String(id || "");
+      }
+
+      function gemModelOk(id) {
+        return gemIds().includes(String(id || ""));
+      }
+
+      function gemCurrentModel() {
+        let saved = "";
+        try { saved = localStorage.getItem("tyo_model") || ""; } catch (_) { saved = ""; }
+        return gemModelOk(saved) ? saved : gemDefs().def;
+      }
+
+      function gemNextModel(tried) {
+        const used = Array.isArray(tried) ? tried : [];
+        return gemIds().find((id) => !used.includes(id)) || "";
+      }
+
+      // Clasifica la respuesta de error de Google: modelo | clave | cuota | otro
+      function gemParseError(status, rawText) {
+        const raw = String(rawText || "");
+        let msg = "";
+        let st = "";
+        try {
+          const j = JSON.parse(raw);
+          const e = j && j.error ? j.error : j;
+          msg = String((e && e.message) || "");
+          st = String((e && e.status) || "");
+        } catch (_) {
+          msg = raw;
+        }
+        const all = msg + " " + st + " " + raw;
+        let kind = "otro";
+        if (status === 404 && /model|no longer available|not found/i.test(all)) kind = "modelo";
+        else if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(st + " " + msg)) kind = "cuota";
+        else if (status === 401 || status === 403 || /API[_ ]?key|API_KEY_INVALID|UNAUTHENTICATED|ACCESS_TOKEN_TYPE_UNSUPPORTED|PERMISSION_DENIED|credential/i.test(all)) kind = "clave";
+        return { kind, status: Number(status) || 0, message: msg.replace(/\s+/g, " ").trim().slice(0, 160) };
+      }
+
+      function gemErrorText(info, model) {
+        const i = info || {};
+        if (i.kind === "modelo") {
+          return "Google ya no ofrece el modelo " + String(model || "") + " a cuentas nuevas. Elige otro en ⚙️ Ajustes → Modelo.";
+        }
+        if (i.kind === "clave") {
+          return "Google rechazó tu API Key (" + i.status + "). Revisa que esté completa y sin espacios, o crea una nueva en Google AI Studio. Las claves que empiezan con «AQ.» también sirven.";
+        }
+        if (i.kind === "cuota") {
+          return "Se agotó la cuota de tu API Key de Google (límite por minuto o por día). Espera un momento o usa el Puente.";
+        }
+        return "Error de Google (" + (i.status || "?") + ")" + (i.message ? ": " + i.message : ".");
+      }
+
+      function gemDirectError(status, rawText, model) {
+        const info = gemParseError(status, rawText);
+        const err = new Error(gemErrorText(info, model));
+        err.gemKind = info.kind;
+        err.gemModel = model;
+        return err;
+      }
+
+      // Modo directo: si Google retiró el modelo elegido, prueba los demás y recuerda el que funcione.
+      async function callGemini(parts, options) {
+        const opts = options || {};
+        if (getSavedConnectionMode() !== "direct") return callGeminiOnce(parts, opts);
+        const first = gemCurrentModel();
+        const tried = [];
+        let model = first;
+        while (model) {
+          tried.push(model);
+          try {
+            const text = await callGeminiOnce(parts, Object.assign({}, opts, { _model: model }));
+            if (model !== first) {
+              try { localStorage.setItem("tyo_model", model); } catch (_) {}
+              try { showToast("Google retiró " + first + " para cuentas nuevas; TyO cambió a " + gemLabel(model) + "."); } catch (_) {}
+            }
+            return text;
+          } catch (e) {
+            if (!e || e.gemKind !== "modelo") throw e;
+            model = gemNextModel(tried);
+          }
+        }
+        throw new Error("Google no aceptó con tu clave ninguno de los modelos de TyO (" + tried.join(", ") + "). Usa el Puente o actualiza la app.");
+      }
+
+      // «Probar clave»: manda solo la palabra de prueba, sin datos clínicos.
+      async function gemTestDirectKey(key, startModel, fetchImpl) {
+        const f = fetchImpl || fetch;
+        const k = String(key || "").trim();
+        if (!k) return { ok: false, text: "Escribe primero tu API Key." };
+        const first = gemModelOk(startModel) ? startModel : gemDefs().def;
+        const tried = [];
+        let model = first;
+        while (model) {
+          tried.push(model);
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 20000);
+          try {
+            const resp = await f("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-goog-api-key": k },
+              body: JSON.stringify({ contents: [{ parts: [{ text: gemDefs().probe }] }], generationConfig: { temperature: 0 } }),
+              signal: controller.signal
+            });
+            if (resp.ok) return { ok: true, model, changed: model !== first, tried };
+            const info = gemParseError(resp.status, await resp.text());
+            if (info.kind !== "modelo") return { ok: false, model, kind: info.kind, text: gemErrorText(info, model), tried };
+          } catch (e) {
+            const msg = e && e.name === "AbortError" ? "Tiempo de espera agotado (20 s)." : "Sin conexión con Google: " + (e && e.message ? e.message : "error de red") + ".";
+            return { ok: false, model, kind: "red", text: msg, tried };
+          } finally {
+            clearTimeout(timer);
+          }
+          model = gemNextModel(tried);
+        }
+        return { ok: false, kind: "modelo", text: "Google no aceptó con tu clave ninguno de los modelos de TyO (" + tried.join(", ") + ").", tried };
+      }
+
+      function initGeminiV61() {
+        // Si quedó guardado un modelo retirado (p. ej. gemini-2.5-flash), se pasa al vigente.
+        try {
+          const saved = localStorage.getItem("tyo_model");
+          if (saved && !gemModelOk(saved)) localStorage.setItem("tyo_model", gemDefs().def);
+        } catch (_) {}
+        const btn = $("btn-test-direct");
+        if (!btn) return;
+        btn.addEventListener("click", async () => {
+          const box = $("cfg-conn-status");
+          btn.disabled = true;
+          btn.textContent = "Probando…";
+          box.innerHTML = "";
+          try {
+            const r = await gemTestDirectKey($("cfg-apikey").value, $("cfg-model").value);
+            if (r.ok) {
+              $("cfg-model").value = r.model;
+              box.innerHTML = '<div class="alert ok"><strong>✅ Tu clave funciona</strong> con ' + escapeHtml(gemLabel(r.model)) + "." + (r.changed ? " Google ya no ofrece el modelo que tenías elegido, así que lo cambié." : "") + " Toca <strong>Guardar</strong>.</div>";
+            } else {
+              box.innerHTML = '<div class="alert danger"><strong>No funcionó:</strong> ' + escapeHtml(r.text) + "</div>";
+            }
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Probar clave";
+          }
+        });
+      }
+
       function renderProtocol() {
         const proto = $("rx-protocol").value;
         const peso = parseFloat($("rx-peso").value);
@@ -13790,12 +13967,12 @@
         };
       }
 
-      async function callGemini(parts, options) {
+      async function callGeminiOnce(parts, options) {
         const opts = options || {};
         const netCheck = evaluateOfflineActionGuard(navigator.onLine, "ai");
         if (!netCheck.allowed) throw new Error(netCheck.message);
 
-        const model = localStorage.getItem("tyo_model") || "gemini-2.5-flash";
+        const model = opts._model || gemCurrentModel();
 
         let fichaActual = [];
         try { fichaActual = listFichas().map((r) => r.data); } catch (_) { fichaActual = []; }
@@ -13842,6 +14019,7 @@
           });
           if (!resp.ok) {
             const errTxt = await resp.text();
+            if (/^https:\/\/generativelanguage\.googleapis\.com\//.test(reqSpec.url)) throw gemDirectError(resp.status, errTxt, model);
             throw new Error("Error API (" + resp.status + "): " + errTxt.slice(0, 160));
           }
           const data = await resp.json();
@@ -17158,6 +17336,42 @@
           det75 = "tipos " + tipos + " · fechas " + fechas + " · rotación " + rot + " · días " + dias + " · conteo " + cuenta + " · próxima " + prox + " · mes " + grid + " · fines libres " + fin + " · limpieza " + norm + " · pestaña " + ui;
         } catch (e) { det75 = "Error: " + e.message; }
         addTest("75. v60: rol de guardias", ok75, det75);
+        let ok76 = false, det76 = "";
+        try {
+          const ids = gemIds();
+          const sel = Array.from(document.querySelectorAll("#cfg-model option")).map((o) => o.value);
+          const lista = ids.length === 4 && ids[0] === "gemini-3.8-flash" && gemDefs().def === "gemini-3.8-flash" && sel.join() === ids.join() && !ids.includes("gemini-2.5-flash");
+          let antes = null;
+          try { antes = localStorage.getItem("tyo_model"); } catch (_) {}
+          let migra = false;
+          try {
+            localStorage.setItem("tyo_model", "gemini-2.5-flash");
+            const a = gemCurrentModel();
+            localStorage.setItem("tyo_model", "gemini-3.5-flash-lite");
+            const b = gemCurrentModel();
+            localStorage.removeItem("tyo_model");
+            const c = gemCurrentModel();
+            migra = a === "gemini-3.8-flash" && b === "gemini-3.5-flash-lite" && c === "gemini-3.8-flash";
+          } finally {
+            if (antes === null) localStorage.removeItem("tyo_model"); else localStorage.setItem("tyo_model", antes);
+          }
+          const sig = gemNextModel(["gemini-3.8-flash"]) === "gemini-3.6-flash" && gemNextModel(["gemini-3.8-flash", "gemini-3.6-flash"]) === "gemini-3.5-flash-lite" && gemNextModel(ids) === "";
+          const e404 = gemParseError(404, '{"error":{"code":404,"message":"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash.","status":"NOT_FOUND"}}');
+          const e400 = gemParseError(400, '{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT"}}');
+          const e401 = gemParseError(401, '{"error":{"code":401,"message":"Request had invalid authentication credentials.","status":"UNAUTHENTICATED"}}');
+          const e429 = gemParseError(429, '{"error":{"code":429,"message":"You exceeded your current quota.","status":"RESOURCE_EXHAUSTED"}}');
+          const e500 = gemParseError(500, "fallo interno");
+          const clas = e404.kind === "modelo" && e400.kind === "clave" && e401.kind === "clave" && e429.kind === "cuota" && e500.kind === "otro" && e500.message === "fallo interno";
+          const err = gemDirectError(404, '{"error":{"message":"no longer available","status":"NOT_FOUND"}}', "gemini-2.5-flash");
+          const textos = err.gemKind === "modelo" && /Ajustes/.test(err.message) && /gemini-2\.5-flash/.test(err.message) && /AQ\./.test(gemErrorText(e400, "x")) && /cuota/.test(gemErrorText(e429, "x")) && gemLabel("gemini-3.8-flash") === "Gemini 3.8 Flash";
+          const aq = "AQ.Ab8_prueba_no_real_123";
+          const rq = resolveGeminiRequest({ mode: "direct", apiKey: " " + aq + " " }, gemCurrentModel(), { contents: [] });
+          const clave = rq.ok && rq.headers["x-goog-api-key"] === aq && !rq.url.includes(aq) && /models\/gemini-[\w.-]+:generateContent$/.test(rq.url);
+          const ui = typeof callGemini === "function" && typeof callGeminiOnce === "function" && typeof gemTestDirectKey === "function" && !!$("btn-test-direct") && /AQ\./.test($("cfg-apikey").getAttribute("placeholder") || "");
+          ok76 = lista && migra && sig && clas && textos && clave && ui;
+          det76 = "modelos " + lista + " · migración " + migra + " · siguiente " + sig + " · errores " + clas + " · mensajes " + textos + " · clave AQ " + clave + " · ajustes " + ui;
+        } catch (e) { det76 = "Error: " + e.message; }
+        addTest("76. v61: Gemini al día", ok76, det76);
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
@@ -17905,6 +18119,7 @@
         ["Luxaciones v57", initLuxV57],
         ["Detalles v58", initDetallesV58],
         ["Rol de guardias v60", initRolV60],
+        ["Gemini al día v61", initGeminiV61],
         ["Registros por paciente v45", initPxStoresV45],
         ["Respaldo cifrado v46", initRespaldoV46],
         ["Urgencias v48", initUrgenciasV48],
