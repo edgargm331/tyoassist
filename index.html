@@ -16,7 +16,7 @@
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v61 · Tema "Base44" (oscuro + claro)
+       TyO Assist v62 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -3141,7 +3141,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v61 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v62 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3176,7 +3176,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v61</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v62</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3303,9 +3303,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (76 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (77 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (76)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (77)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3480,15 +3480,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v61 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v62 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "61",
-      versionLabel: "v61 Intuitiva",
+      version: "62",
+      versionLabel: "v62 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -12022,6 +12022,8 @@
         const err = new Error(gemErrorText(info, model));
         err.gemKind = info.kind;
         err.gemModel = model;
+        err.gemStatus = info.status;
+        err.gemMsg = info.message;
         return err;
       }
 
@@ -12035,7 +12037,14 @@
         while (model) {
           tried.push(model);
           try {
-            const text = await callGeminiOnce(parts, Object.assign({}, opts, { _model: model }));
+            let text;
+            try {
+              text = await callGeminiOnce(parts, Object.assign({}, opts, { _model: model }));
+            } catch (e1) {
+              // v62: si Google no acepta el nivel de razonamiento, se repite una vez sin él.
+              if (!gemIsThinkError(e1)) throw e1;
+              text = await callGeminiOnce(parts, Object.assign({}, opts, { _model: model, _noThink: true }));
+            }
             if (model !== first) {
               try { localStorage.setItem("tyo_model", model); } catch (_) {}
               try { showToast("Google retiró " + first + " para cuentas nuevas; TyO cambió a " + gemLabel(model) + "."); } catch (_) {}
@@ -12065,7 +12074,7 @@
             const resp = await f("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
               method: "POST",
               headers: { "Content-Type": "application/json", "x-goog-api-key": k },
-              body: JSON.stringify({ contents: [{ parts: [{ text: gemDefs().probe }] }], generationConfig: { temperature: 0 } }),
+              body: JSON.stringify(gemDirectBody({ contents: [{ parts: [{ text: gemDefs().probe }] }] }, model, true)),
               signal: controller.signal
             });
             if (resp.ok) return { ok: true, model, changed: model !== first, tried };
@@ -12108,6 +12117,55 @@
             btn.textContent = "Probar clave";
           }
         });
+      }
+
+      /* =======================================================
+         v62: GEMINI MÁS RÁPIDO (modo directo de pruebas)
+         Los modelos Gemini 3.x y 4 «piensan» antes de responder
+         (3.8 Flash: nivel medio de fábrica). Con foto y esquema JSON
+         podía pasar de 45 s. Se pide razonamiento bajo, se quitan los
+         parámetros que Google ya ignora (temperature, topP, topK) y el
+         modo directo espera hasta 90 s.
+      ======================================================= */
+      function gemSpeedDefs() {
+        return {
+          timeoutMs: 90000,
+          think: {
+            "gemini-3.8-flash": "low",
+            "gemini-3.6-flash": "low",
+            "gemini-3.5-flash-lite": "minimal",
+            "gemini-4-argon": "low"
+          }
+        };
+      }
+
+      function gemThinkLevel(model) {
+        return gemSpeedDefs().think[String(model || "")] || "";
+      }
+
+      // Cuerpo para Google en modo directo: sin parámetros obsoletos y con razonamiento bajo.
+      function gemDirectBody(body, model, noThink) {
+        const src = body && typeof body === "object" ? body : {};
+        const out = Object.assign({}, src);
+        const gc = Object.assign({}, src.generationConfig || {});
+        delete gc.temperature;
+        delete gc.topP;
+        delete gc.topK;
+        delete gc.top_p;
+        delete gc.top_k;
+        delete gc.thinkingConfig;
+        const lvl = noThink ? "" : gemThinkLevel(model);
+        if (lvl) gc.thinkingConfig = { thinkingLevel: lvl };
+        out.generationConfig = gc;
+        return out;
+      }
+
+      function gemIsThinkError(err) {
+        return !!err && err.gemKind === "otro" && err.gemStatus === 400 && /thinking/i.test(String(err.gemMsg || ""));
+      }
+
+      function gemTimeoutText() {
+        return "Google tardó más de " + Math.round(gemSpeedDefs().timeoutMs / 1000) + " s en responder. Intenta de nuevo; si se repite, en ⚙️ Ajustes → Modelo elige Gemini 3.5 Flash-Lite (el más rápido) o usa el Puente.";
       }
 
       function renderProtocol() {
@@ -14008,13 +14066,14 @@
           throw new Error(reqSpec.error);
         }
 
+        const gemDirect = /^https:\/\/generativelanguage\.googleapis\.com\//.test(reqSpec.url);
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 45000);
+        const timer = setTimeout(() => controller.abort(), gemDirect ? gemSpeedDefs().timeoutMs : 45000);
         try {
           const resp = await fetch(reqSpec.url, {
             method: "POST",
             headers: reqSpec.headers,
-            body: JSON.stringify(reqSpec.body),
+            body: JSON.stringify(gemDirect ? gemDirectBody(reqSpec.body, model, !!opts._noThink) : reqSpec.body),
             signal: controller.signal
           });
           if (!resp.ok) {
@@ -14032,7 +14091,7 @@
           return text;
         } catch (e) {
           if (e && e.name === "AbortError") {
-            throw new Error("Tiempo de espera agotado (45 s). Revisa tu señal/Wi-Fi e intenta nuevamente.");
+            throw new Error(gemDirect ? gemTimeoutText() : "Tiempo de espera agotado (45 s). Revisa tu señal/Wi-Fi e intenta nuevamente.");
           }
           throw e;
         } finally {
@@ -17372,6 +17431,24 @@
           det76 = "modelos " + lista + " · migración " + migra + " · siguiente " + sig + " · errores " + clas + " · mensajes " + textos + " · clave AQ " + clave + " · ajustes " + ui;
         } catch (e) { det76 = "Error: " + e.message; }
         addTest("76. v61: Gemini al día", ok76, det76);
+        let ok77 = false, det77 = "";
+        try {
+          const niveles = gemThinkLevel("gemini-3.8-flash") === "low" && gemThinkLevel("gemini-3.5-flash-lite") === "minimal" && gemThinkLevel("gemini-4-argon") === "low" && gemThinkLevel("otro") === "" && gemIds().every((id) => !!gemThinkLevel(id));
+          const orig = { contents: [{ parts: [{ text: "x" }] }], generationConfig: { temperature: 0.1, topK: 3, topP: 0.9, responseMimeType: "application/json", responseSchema: { type: "OBJECT" } } };
+          const b1 = gemDirectBody(orig, "gemini-3.8-flash", false);
+          const b2 = gemDirectBody(orig, "gemini-3.8-flash", true);
+          const b3 = gemDirectBody({ contents: [] }, "gemini-3.5-flash-lite", false);
+          const cuerpo = !("temperature" in b1.generationConfig) && !("topK" in b1.generationConfig) && !("topP" in b1.generationConfig) && b1.generationConfig.responseMimeType === "application/json" && !!b1.generationConfig.responseSchema && b1.generationConfig.thinkingConfig.thinkingLevel === "low" && !b2.generationConfig.thinkingConfig && b3.generationConfig.thinkingConfig.thinkingLevel === "minimal" && orig.generationConfig.temperature === 0.1 && !orig.generationConfig.thinkingConfig && b1.contents === orig.contents;
+          const eT = gemDirectError(400, '{"error":{"code":400,"message":"Thinking level is not supported for this model.","status":"INVALID_ARGUMENT"}}', "gemini-3.8-flash");
+          const eK = gemDirectError(400, '{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT"}}', "gemini-3.8-flash");
+          const think = gemIsThinkError(eT) && !gemIsThinkError(eK) && eT.gemStatus === 400 && !gemIsThinkError(null);
+          const espera = gemSpeedDefs().timeoutMs === 90000 && /90 s/.test(gemTimeoutText()) && /Flash-Lite/.test(gemTimeoutText());
+          const rq = resolveGeminiRequest({ mode: "proxy", proxyUrl: "https://tyo-assist-proxy.usuario.workers.dev", proxyToken: "tok_demo_123" }, "gemini-3.8-flash", { generationConfig: { temperature: 0.1 } });
+          const puente = rq.ok && rq.body.generationConfig.temperature === 0.1 && !rq.body.generationConfig.thinkingConfig;
+          ok77 = niveles && cuerpo && think && espera && puente;
+          det77 = "niveles " + niveles + " · cuerpo directo " + cuerpo + " · reintento sin razonamiento " + think + " · espera 90 s " + espera + " · puente intacto " + puente;
+        } catch (e) { det77 = "Error: " + e.message; }
+        addTest("77. v62: Gemini más rápido", ok77, det77);
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
