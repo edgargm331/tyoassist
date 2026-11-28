@@ -16,7 +16,7 @@
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v58 · Tema "Base44" (oscuro + claro)
+       TyO Assist v59 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -1200,6 +1200,13 @@
     @media (max-width: 400px) { .btn-duo .btn { font-size: 15px; } .btn-duo .btn .ic { width: 17px; height: 17px; } }
     @media (max-width: 380px) { .btn-duo .btn { padding-left: 8px; padding-right: 8px; font-size: 14.5px; gap: 5px; } }
 
+    /* ---------- v59: Caprini al día ---------- */
+    .cap-hint { margin: 2px 0 12px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .acc .cap-sub { margin: 4px 0 8px; }
+    .cap-sang { margin: 14px 0 12px; }
+    .cap-sang small { color: var(--muted); font-weight: 500; }
+    #cap-orto p + p { margin-top: 8px; }
+
     /* ---------- Impresión ---------- */
     #print-sheet { display: none; }
     @media print {
@@ -1481,8 +1488,8 @@
             <details class="acc" open>
               <summary><span>+5 puntos <small>Alto riesgo ortopédico</small></span><svg class="ic chev"><use href="#i-chevron"/></svg></summary>
               <div class="checks">
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="5" value="Artroplastia cadera/rodilla" /> Artroplastia cadera/rodilla</label>
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="5" value="Fx cadera/pelvis/pierna" /> Fx cadera, pelvis o pierna</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="5" value="Artroplastia cadera/rodilla" /> Artroplastia electiva de cadera o rodilla</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="5" value="Fx cadera/pelvis/pierna" /> Fx cadera, pelvis o pierna (&lt;1 mes)</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="5" value="Politrauma (<1m)" /> Politrauma (&lt;1 mes)</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="5" value="EVC (<1m)" /> EVC (&lt;1 mes)</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="5" value="Lesión medular aguda (<1m)" /> Lesión medular aguda (&lt;1 mes)</label>
@@ -1491,36 +1498,51 @@
             <details class="acc">
               <summary><span>+3 puntos <small>Antecedentes trombóticos</small></span><svg class="ic chev"><use href="#i-chevron"/></svg></summary>
               <div class="checks">
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="3" value="Antecedente TVP/TEP" /> Antecedente TVP/TEP</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="3" value="Antecedente TVP/TEP" /> Antecedente de TVP o TEP</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="3" value="Familiar con trombosis" /> Antecedente familiar de trombosis</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="3" value="Trombofilia/HIT" /> Trombofilia conocida o HIT</label>
               </div>
+              <p class="cap-hint">Trombofilia: factor V Leiden, protrombina 20210A, anticoagulante lúpico, anticardiolipinas, homocisteína alta u otra.</p>
             </details>
             <details class="acc">
               <summary><span>+2 puntos <small>Cirugía e inmovilización</small></span><svg class="ic chev"><use href="#i-chevron"/></svg></summary>
               <div class="checks">
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="2" value="Cirugía artroscópica" /> Cirugía artroscópica</label>
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="2" value="Cirugía mayor >45 min" /> Cirugía mayor &gt;45 min</label>
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="2" value="Cáncer activo" /> Cáncer activo</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="2" value="Cirugía mayor >45 min" /> Cirugía mayor &gt;45 min (abierta o laparoscópica)</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="2" value="Cáncer actual o previo" /> Cáncer actual o previo</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="2" value="Cama >72h" /> En cama &gt;72 h</label>
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="2" value="Yeso/Férula" /> Yeso / férula</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="2" value="Yeso/Férula" /> Yeso o férula que inmoviliza (&lt;1 mes)</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="2" value="Catéter venoso central" /> Catéter venoso central</label>
               </div>
             </details>
             <details class="acc">
               <summary><span>+1 punto <small>Factores menores</small></span><svg class="ic chev"><use href="#i-chevron"/></svg></summary>
               <div class="checks">
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Cirugía menor" /> Cirugía menor planeada</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Cirugía mayor previa (<1m)" /> Cirugía mayor en el último mes</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="IMC > 25" /> IMC &gt; 25</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Edema MI" /> Edema de MI</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Várices" /> Várices</label>
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Embarazo/Posparto" /> Embarazo / posparto</label>
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="ACO/TRH" /> ACO / TRH</label>
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Sepsis/Neumonía (<1m)" /> Sepsis / neumonía</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="EII" /> Enfermedad inflamatoria intestinal</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Sepsis (<1m)" /> Sepsis (&lt;1 mes)</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Neumonía o enf. pulmonar grave (<1m)" /> Neumonía u otra enfermedad pulmonar grave (&lt;1 mes)</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="EPOC" /> EPOC</label>
-                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="IAM/ICC (<1m)" /> IAM / ICC</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="IAM" /> Infarto agudo</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="ICC (<1m)" /> Insuficiencia cardiaca (&lt;1 mes)</label>
                 <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Reposo médico en cama" /> Reposo en cama</label>
               </div>
+              <div class="mini-label cap-sub">Solo mujeres</div>
+              <div class="checks">
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="ACO/TRH" /> Anticonceptivos o terapia hormonal</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Embarazo/Posparto" /> Embarazo o posparto (&lt;1 mes)</label>
+                <label class="check-pill"><input type="checkbox" class="cap-item" data-pts="1" value="Antecedente obstétrico" /> Óbito sin causa, 3 o más abortos, o parto prematuro con preeclampsia o restricción del crecimiento</label>
+              </div>
             </details>
+            <div class="checks cap-sang">
+              <label class="check-pill"><input type="checkbox" id="cap-sangrado" /> Riesgo alto de sangrado <small>(no suma puntos)</small></label>
+            </div>
             <div id="cap-result" class="alert ok"></div>
+            <div id="cap-orto" class="alert info hidden" role="note"></div>
             <div class="btn-stack">
               <button type="button" class="btn btn-primary btn-lg" id="btn-cap-open-rx" data-mod="tab-rx rx-trombo"><svg class="ic"><use href="#i-syringe"/></svg>Abrir Tromboprofilaxis</button>
               <div class="btn-duo">
@@ -1528,7 +1550,7 @@
                 <button type="button" class="btn btn-secondary btn-lg" id="btn-cap-reset"><svg class="ic"><use href="#i-eraser"/></svg>Limpiar</button>
               </div>
             </div>
-            <div class="ref-text" data-fuente="caprini">Modelo de Caprini modificado (ACCP / AAOS / GPC CENETEC).</div>
+            <div class="ref-text" data-fuente="caprini">Caprini, Dis Mon 2005; cortes del ACCP 2012 (cirugía no ortopédica) y profilaxis en cirugía ortopédica del ACCP 2012; POT-CAST y POT-KAST (NEJM 2017); NICE NG89; GPC IMSS-425-11.</div>
           </div>
         </div>
 
@@ -2908,7 +2930,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v58 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v59 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -2942,7 +2964,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v58</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v59</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3064,9 +3086,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (73 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (74 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (73)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3241,15 +3263,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v58 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v59 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "58",
-      versionLabel: "v58 Intuitiva",
+      version: "59",
+      versionLabel: "v59 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist
       defaultTab: "tab-calc",
@@ -3974,7 +3996,7 @@
       /* =======================================================
          PASO 2.2: ESCALA DE CAPRINI (ETV)
       ======================================================= */
-      let lastCaprini = { pts: 0, risk: "", rec: "", factors: [] };
+      let lastCaprini = { pts: 0, risk: "", rec: "", factors: [], sangrado: false, orto: [] };
 
       function calcCaprini() {
         let pts = parseInt($("cap-age").value, 10) || 0;
@@ -3987,23 +4009,9 @@
           factors.push(el.value);
         });
 
-        let risk = "Muy bajo";
-        let cls = "ok";
-        let rec = "Deambulación temprana. No requiere tromboprofilaxis farmacológica de rutina.";
-
-        if (pts >= 5) {
-          risk = "ALTO";
-          cls = "danger";
-          rec = "Indicada tromboprofilaxis farmacológica (Enoxaparina / DOAC según función renal) + profilaxis mecánica.";
-        } else if (pts >= 3) {
-          risk = "MODERADO";
-          cls = "warn";
-          rec = "Indicada tromboprofilaxis farmacológica o mecánica según riesgo hemorrágico individual.";
-        } else if (pts >= 1) {
-          risk = "BAJO";
-          cls = "ok";
-          rec = "Profilaxis mecánica (compresión neumática intermitente o medias de compresión graduada) y movilización precoz.";
-        }
+        const flags = capFlags();
+        const ev = capEvaluate(pts, flags);
+        const risk = ev.risk, cls = ev.cls, rec = ev.rec;
 
         const badge = $("cap-badge");
         badge.textContent = nPts(pts) + " · " + risk;
@@ -4015,15 +4023,19 @@
 
         if ($("tile-cap-val")) $("tile-cap-val").textContent = nPts(pts);
         if ($("dot-cap")) $("dot-cap").className = "tile-dot " + cls;
-        lastCaprini = { pts, risk, rec, factors };
+        const orto = $("cap-orto");
+        if (orto) { orto.innerHTML = ev.orto.map((t) => "<p>" + escapeHtml(t) + "</p>").join(""); orto.classList.toggle("hidden", !ev.orto.length); }
+        lastCaprini = { pts, risk, rec, factors, sangrado: flags.sangrado, orto: ev.orto };
       }
 
       $("cap-age").addEventListener("change", calcCaprini);
       document.querySelectorAll(".cap-item").forEach((el) => el.addEventListener("change", calcCaprini));
+      if ($("cap-sangrado")) $("cap-sangrado").addEventListener("change", calcCaprini);
 
       $("btn-cap-reset").addEventListener("click", () => {
         $("cap-age").value = "0";
         document.querySelectorAll(".cap-item").forEach((el) => (el.checked = false));
+        if ($("cap-sangrado")) $("cap-sangrado").checked = false;
         calcCaprini();
       });
 
@@ -4035,8 +4047,7 @@
       });
 
       $("btn-cap-note").addEventListener("click", () => {
-        const fac = lastCaprini.factors.length ? " Factores: " + lastCaprini.factors.join(", ") + "." : "";
-        appendToNota("Escala de Caprini: " + nPts(lastCaprini.pts) + " (Riesgo " + lastCaprini.risk + " de ETV)." + fac + " Conducta: " + lastCaprini.rec);
+        appendToNota(capNoteText(lastCaprini));
       });
 
       /* =======================================================
@@ -9521,9 +9532,9 @@
             { id: "renal", nombre: "Función renal", donde: "Inicio", next: "2027-11-27",
               fuentes: ["Cockcroft-Gault, Nephron 1976", "CKD-EPI 2021 sin factor racial (Inker, NEJM 2021)", "Categorías de filtrado de la guía KDIGO 2024 de enfermedad renal crónica"],
               nota: "KDIGO 2024 sigue recomendando CKD-EPI con creatinina. En 2026, la Fundación Nacional del Riñón y farmacéuticos de EUA propusieron dosificar con CKD-EPI 2021 en lugar de Cockcroft-Gault; la app muestra las dos y las etiquetas de los fármacos siguen usando Cockcroft-Gault." },
-            { id: "caprini", nombre: "Escala de Caprini", donde: "Inicio", next: "2027-11-27", precisar: true,
-              fuentes: ["Modelo de Caprini modificado", "ACCP, AAOS y GPC de CENETEC (citas sin año)"],
-              nota: "Falta anotar la versión exacta de Caprini y de las guías citadas." },
+            { id: "caprini", nombre: "Escala de Caprini", donde: "Inicio", rev: "2026-11-28", next: "2027-11-28",
+              fuentes: ["Caprini, Dis Mon 2005 (versión de 2005, la más validada)", "Cortes y conducta: ACCP 2012, cirugía no ortopédica (Gould, Chest 2012)", "Cirugía ortopédica mayor, yeso y artroscopia: ACCP 2012 (Falck-Ytter, Chest 2012)", "POT-CAST y POT-KAST: van Adrichem, NEJM 2017", "NICE NG89 (inmovilización de la pierna)", "AAOS 2011 (artroplastia electiva)", "GPC IMSS-425-11, Secretaría de Salud 2010"],
+              nota: "Escala de 2005 completa (se agregaron antecedente familiar, cirugía menor y reciente, enfermedad inflamatoria intestinal, antecedente obstétrico; sepsis, neumonía, infarto e insuficiencia cardiaca por separado). Con riesgo alto de sangrado: profilaxis mecánica. En artroplastia y fractura de cadera la profilaxis va por la cirugía (mínimo 10–14 días, hasta 35). Yeso de la pierna o artroscopia de rodilla sin antecedente de trombosis: el ACCP sugiere no dar heparina de rutina; NICE la considera según el riesgo." },
             { id: "tad", nombre: "TAD (distancia punta-ápex)", donde: "Inicio", next: "2027-11-27",
               fuentes: ["Baumgaertner y cols., JBJS Am 1995"], nota: "" },
             { id: "mess", nombre: "Escala MESS", donde: "Urgencias", next: "2027-11-27",
@@ -11113,6 +11124,73 @@
         };
         window.addEventListener("error", (e) => warn(e && e.error));
         window.addEventListener("unhandledrejection", (e) => warn(e && e.reason));
+      }
+
+      /* =======================================================
+         v59: CAPRINI AL DÍA — escala de 2005 completa, riesgo de sangrado y línea ortopédica
+         Fuentes: Caprini, Dis Mon 2005; ACCP 2012 (Gould: cortes en cirugía no ortopédica;
+         Falck-Ytter: cirugía ortopédica); van Adrichem NEJM 2017 (POT-CAST y POT-KAST);
+         NICE NG89; AAOS 2011; GPC IMSS-425-11.
+      ======================================================= */
+      // Valores de las casillas que cambian la línea ortopédica (no se traducen: son claves).
+      function capDefs() {
+        return {
+          arto: "Artroplastia cadera/rodilla",
+          fx: "Fx cadera/pelvis/pierna",
+          yeso: "Yeso/Férula",
+          artro: "Cirugía artroscópica",
+          tvp: "Antecedente TVP/TEP"
+        };
+      }
+
+      // Pura: conducta por puntaje (cortes del ACCP 2012) + riesgo de sangrado + línea ortopédica.
+      // f = { sangrado, arto, fx, yeso, artro, tvp } (booleanos)
+      function capEvaluate(pts, f) {
+        const x = f || {};
+        let risk = "Muy bajo", cls = "ok";
+        let rec = "Deambulación temprana. No requiere tromboprofilaxis farmacológica de rutina.";
+        if (pts >= 5) {
+          risk = "ALTO"; cls = "danger";
+          rec = "Indicada tromboprofilaxis farmacológica (enoxaparina o anticoagulante oral directo, según función renal) más profilaxis mecánica.";
+        } else if (pts >= 3) {
+          risk = "MODERADO"; cls = "warn";
+          rec = "Indicada tromboprofilaxis farmacológica o mecánica según riesgo hemorrágico individual.";
+        } else if (pts >= 1) {
+          risk = "BAJO"; cls = "ok";
+          rec = "Profilaxis mecánica (compresión neumática intermitente o medias de compresión graduada) y movilización precoz.";
+        }
+        if (x.sangrado && pts >= 3) {
+          rec = "Riesgo alto de sangrado: profilaxis mecánica (compresión neumática intermitente) en lugar de heparina hasta que baje el riesgo; después, valorar la farmacológica.";
+        }
+        const orto = [];
+        if (x.arto || x.fx) {
+          const quien = x.arto && x.fx ? "Artroplastia de cadera o rodilla, o cirugía de fractura de cadera"
+            : x.arto ? "Artroplastia de cadera o rodilla" : "Si es fractura de cadera operada";
+          orto.push(quien + ": la profilaxis la indica la cirugía, no el puntaje. Mínimo 10 a 14 días y se sugiere extenderla hasta 35 días; en el hospital, sumar compresión neumática intermitente (ACCP 2012). Dosis en el protocolo de Tromboprofilaxis de Recetas.");
+          if (x.sangrado) orto.push("Con riesgo alto de sangrado, el ACCP sugiere compresión neumática intermitente o ninguna profilaxis en lugar de la farmacológica.");
+        } else if (x.yeso || x.artro) {
+          if (x.tvp) {
+            orto.push("Yeso o férula en la pierna o artroscopia de rodilla con antecedente de trombosis: los estudios que no mostraron beneficio de la heparina excluyeron a estos pacientes; valora la profilaxis farmacológica.");
+          } else {
+            orto.push("Yeso o férula en la pierna o artroscopia de rodilla, sin antecedente de trombosis: el ACCP 2012 sugiere no dar heparina de rutina y en los estudios POT-CAST y POT-KAST (NEJM 2017) no previno la trombosis sintomática; NICE la considera solo si el riesgo supera al de sangrado. Decide con los demás factores.");
+          }
+        }
+        return { risk, cls, rec, orto };
+      }
+
+      // Lee las casillas que cambian la conducta.
+      function capFlags() {
+        const d = capDefs();
+        const on = (v) => Array.from(document.querySelectorAll(".cap-item")).some((el) => el.value === v && el.checked);
+        return { sangrado: !!($("cap-sangrado") && $("cap-sangrado").checked), arto: on(d.arto), fx: on(d.fx), yeso: on(d.yeso), artro: on(d.artro), tvp: on(d.tvp) };
+      }
+
+      // Pura: renglón para la nota (empieza con «Escala de Caprini:» para que el reparto la mande a riesgo).
+      function capNoteText(c) {
+        const fac = c.factors && c.factors.length ? " Factores: " + c.factors.join(", ") + "." : "";
+        const sang = c.sangrado ? " Riesgo alto de sangrado." : "";
+        const orto = c.orto && c.orto.length ? " " + c.orto.join(" ") : "";
+        return "Escala de Caprini: " + nPts(c.pts) + " (Riesgo " + c.risk + " de ETV)." + fac + sang + " Conducta: " + c.rec + orto;
       }
 
       function renderProtocol() {
@@ -15241,6 +15319,7 @@
 
         $("cap-age").value = "0";
         document.querySelectorAll(".cap-item").forEach((el) => (el.checked = false));
+        if ($("cap-sangrado")) $("cap-sangrado").checked = false;
         calcCaprini();
 
         $("tad-calibrated").checked = false;
@@ -16294,6 +16373,26 @@
           addTest("73. v58: optimización, concordancia y logo", ok73, ok73 ? "Puntos en singular, logo en encabezado y barra, ícono de pestaña, sin IDs repetidos, iPhone sin zoom y aviso de memoria llena" : JSON.stringify({ a, logo, fav, sinDup, vp, q }));
         } catch (e) { addTest("73. v58: optimización, concordancia y logo", false, String(e && e.message || e)); }
 
+        // 74. v59: Caprini al día
+        let ok74 = false, det74 = "";
+        try {
+          const E = capEvaluate;
+          const cortes = E(0).risk === "Muy bajo" && E(2).risk === "BAJO" && E(3).risk === "MODERADO" && E(4).cls === "warn" && E(5).risk === "ALTO" && E(5).cls === "danger" && !/DOAC/.test(E(5).rec);
+          const sang = /mecánica/.test(E(5, { sangrado: true }).rec) && /heparina/.test(E(5, { sangrado: true }).rec) && E(2, { sangrado: true }).rec === E(2).rec && E(0, { sangrado: true }).rec === E(0).rec;
+          const arto = E(7, { arto: true }).orto.length === 1 && /no el puntaje/.test(E(7, { arto: true }).orto[0]) && /10 a 14 días/.test(E(7, { arto: true }).orto[0]) && /35 días/.test(E(7, { arto: true }).orto[0]) && /^Si es fractura de cadera/.test(E(6, { fx: true }).orto[0]) && E(8, { arto: true, sangrado: true }).orto.length === 2;
+          const yeso = /POT-CAST/.test(E(3, { yeso: true }).orto[0]) && /NICE/.test(E(3, { artro: true }).orto[0]) && /con antecedente de trombosis/.test(E(6, { yeso: true, tvp: true }).orto[0]) && E(4, {}).orto.length === 0 && E(7, { arto: true, yeso: true }).orto.length === 1;
+          // la escala de 2005 completa en la pantalla
+          const pts = {}; document.querySelectorAll(".cap-item").forEach((el) => { pts[el.value] = Number(el.dataset.pts); });
+          const esc = pts["Familiar con trombosis"] === 3 && pts["Cirugía menor"] === 1 && pts["Cirugía mayor previa (<1m)"] === 1 && pts["EII"] === 1 && pts["Sepsis (<1m)"] === 1 && pts["Neumonía o enf. pulmonar grave (<1m)"] === 1 && pts["IAM"] === 1 && pts["ICC (<1m)"] === 1 && pts["Antecedente obstétrico"] === 1 && pts["Cáncer actual o previo"] === 2 && pts["IMC > 25"] === 1 && pts["Embarazo/Posparto"] === 1 && pts["EPOC"] === 1 && Object.keys(pts).length === 29 && !!$("cap-sangrado") && !$("cap-sangrado").classList.contains("cap-item");
+          const nota = capNoteText({ pts: 5, risk: "ALTO", rec: "X.", factors: ["Artroplastia cadera/rodilla"], sangrado: true, orto: ["Y."] });
+          const notaOk = /^Escala de Caprini: 5 pts \(Riesgo ALTO de ETV\)\. Factores: Artroplastia cadera\/rodilla\. Riesgo alto de sangrado\. Conducta: X\. Y\.$/.test(nota) && /^Escala de Caprini:/.test(String(parseCapturedBlocks(nota, "Preoperatoria").risk || "").trim()) && !/Escala de Caprini/.test(String(parseCapturedBlocks(nota, "Preoperatoria").narrative || ""));
+          const fu = fuentesDefs().items.find((it) => it.id === "caprini");
+          const fuOk = !!fu && !fu.precisar && fu.rev === "2026-11-28" && fu.fuentes.some((s) => /Dis Mon 2005/.test(s)) && fu.fuentes.some((s) => /Falck-Ytter/.test(s)) && fu.fuentes.some((s) => /NEJM 2017/.test(s)) && fuentesDefs().items.every((it) => !it.precisar);
+          ok74 = cortes && sang && arto && yeso && esc && notaOk && fuOk;
+          det74 = "cortes " + cortes + " · sangrado " + sang + " · artroplastia y cadera " + arto + " · yeso y artroscopia " + yeso + " · escala 2005 " + esc + " · nota " + notaOk + " · fuentes " + fuOk;
+        } catch (e) { det74 = "Error: " + e.message; }
+        addTest("74. v59: Caprini al día", ok74, det74);
+
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
         const rows = tests.map((t) => (t.ok ? "✅ " : "❌ ") + "<strong>" + escapeHtml(t.name) + "</strong>: " + escapeHtml(t.detail)).join("<br>");
@@ -16402,7 +16501,7 @@
 
         const shortcuts = [
           { title: "Función Renal (Cockcroft-Gault / CKD-EPI)", mod: "calc-renal", cat: "Calculadora", keys: "renal creatinina tfg crcl kdigo cockcroft ckd", run: () => { switchTab("tab-calc"); switchCalcPanel("renal"); } },
-          { title: "Escala de Caprini (Riesgo ETV)", mod: "calc-caprini", cat: "Calculadora", keys: "caprini etv tvp tep trombosis", run: () => { switchTab("tab-calc"); switchCalcPanel("caprini"); } },
+          { title: "Escala de Caprini (Riesgo ETV)", mod: "calc-caprini", cat: "Calculadora", keys: "caprini etv tvp tep trombosis tromboprofilaxis profilaxis sangrado heparina", run: () => { switchTab("tab-calc"); switchCalcPanel("caprini"); } },
           { title: "Índice Punta-Ápice (TAD — Cadera)", mod: "calc-tad", cat: "Calculadora", keys: "tad cadera dhs pfn clavo cut out baumgaertner", run: () => { switchTab("tab-calc"); switchCalcPanel("tad"); } },
           { title: "Síndrome compartimental (vigilancia · ΔP)", mod: "calc-compart", cat: "Urgencias", keys: "sindrome compartimental fasciotomia presion compartimental delta perfusion pierna antebrazo vigilancia horaria", run: () => { switchTab("tab-urg"); switchCalcPanel("compart"); scRender(); } },
           { title: "Entrega de guardia (todos tus pacientes)", mod: "tab-urg", cat: "Urgencias", keys: "entrega de guardia turno pendientes pacientes whatsapp relevo pase de visita", run: () => { switchTab("tab-urg"); openEntrega(); } },
