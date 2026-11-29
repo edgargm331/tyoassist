@@ -1,10 +1,17 @@
-// sw.js — Service Worker Offline-First para TyO Assist (v63)
+// sw.js — Service Worker Offline-First para TyO Assist (v64)
 // Candado LFPDPPP: solo cachea archivos estáticos del mismo origen; CERO caché de API o POST.
-// build.py inserta la versión desde config.js: al subir de versión, el caché se renueva solo.
+// Al subir de versión (CACHE_NAME), el caché se renueva solo.
+//
+// v64:
+// - La página solo se guarda si de verdad es HTML, y un JSON solo si el archivo es .json.
+//   Si por error el servidor publica otra cosa (como pasó el 29 nov 2026 con el puente de
+//   Gemini), la app guardada no se reemplaza y la instalación nueva no procede.
+// - Solo "./" es obligatorio al instalar; manifest e íconos van como opcionales.
+// - No se guardan respuestas redirigidas (Cloudflare redirige /index.html a /).
 
-const CACHE_NAME = "tyo-assist-v63";
-const CORE_ASSETS = ["./", "./manifest.json", "./icon.svg"];
-const OPTIONAL_ASSETS = ["./index.html", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-192.png", "./icon-maskable-512.png", "./jspdf.umd.min.js", "./receta-escudo.jpg", "./receta-marca.jpg", "./receta-esquina.jpg"];
+const CACHE_NAME = "tyo-assist-v64";
+const CORE_ASSETS = ["./"];
+const OPTIONAL_ASSETS = ["./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-192.png", "./icon-maskable-512.png", "./jspdf.umd.min.js", "./receta-escudo.jpg", "./receta-marca.jpg", "./receta-esquina.jpg"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;
@@ -20,14 +27,29 @@ function shouldCacheRequest(request) {
   return true;
 }
 
+// ¿Se puede guardar esta respuesta? isPage = navegación o dirección de página ("/" o .html).
+function isCacheable(urlLike, resp, isPage) {
+  if (!resp || resp.status !== 200 || resp.type !== "basic" || resp.redirected) return false;
+  let path = "";
+  try { path = new URL(urlLike, self.location.href).pathname; } catch (_) { return false; }
+  const type = String((resp.headers && resp.headers.get("Content-Type")) || "").toLowerCase();
+  if (isPage || path.endsWith("/") || path.endsWith(".html")) return type.includes("text/html");
+  if (type.includes("application/json") && !path.endsWith(".json")) return false;
+  return true;
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);
+      for (const asset of CORE_ASSETS) {
+        const resp = await fetch(asset, { cache: "no-cache" });
+        if (!isCacheable(asset, resp, true)) throw new Error("La página principal no es la app: se conserva la versión guardada.");
+        await cache.put(asset, resp);
+      }
       await Promise.allSettled(
         OPTIONAL_ASSETS.map(async (asset) => {
           const resp = await fetch(asset, { cache: "no-cache" });
-          if (resp && resp.ok && resp.type === "basic") {
+          if (isCacheable(asset, resp, false)) {
             await cache.put(asset, resp);
           }
         })
@@ -57,6 +79,7 @@ self.addEventListener("message", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (!shouldCacheRequest(req)) return;
+  const isPage = req.mode === "navigate";
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
@@ -64,7 +87,7 @@ self.addEventListener("fetch", (event) => {
 
       const networkPromise = fetch(req)
         .then((resp) => {
-          if (resp && resp.status === 200 && resp.type === "basic") {
+          if (isCacheable(req.url, resp, isPage)) {
             cache.put(req, resp.clone());
           }
           return resp;
@@ -77,9 +100,9 @@ self.addEventListener("fetch", (event) => {
       }
 
       const netResp = await networkPromise;
-      if (netResp) return netResp;
+      if (netResp && !(isPage && !isCacheable(req.url, netResp, true) && (await cache.match("./")))) return netResp;
 
-      if (req.mode === "navigate") {
+      if (isPage) {
         return (
           (await cache.match("./")) ||
           (await cache.match("./index.html")) ||

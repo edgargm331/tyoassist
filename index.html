@@ -16,7 +16,7 @@
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v63 · Tema "Base44" (oscuro + claro)
+       TyO Assist v64 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -1261,7 +1261,7 @@
     .rol-num { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .rol-bars { display: flex; gap: 2px; width: 70%; }
     .rol-bar { flex: 1; height: 5px; border-radius: 3px; background: var(--c); }
-    .rol-d.con { background: color-mix(in srgb, var(--inset) 82%, var(--gold) 0%); }
+    .rol-d.con { background: color-mix(in srgb, var(--inset) 82%, var(--gold) 18%); }
     .rol-d.libre { background: rgba(79, 143, 214, 0.14); }
     .rol-d.vac { background: rgba(63, 168, 116, 0.16); }
     .rol-d.hoy { border-color: var(--gold-line); }
@@ -2984,7 +2984,7 @@
         <div id="est-panel-vision" class="card hidden" data-mod="ia-vision">
           <div class="card-head">
             <h3><svg class="ic gold"><use href="#i-scan"/></svg>Análisis de imagen</h3>
-            <span class="tag tag-gold" id="vision-mode-badge">Lab JSON → Alertas JS</span>
+            <span class="tag tag-gold" id="vision-mode-badge">Laboratorio · con alertas</span>
           </div>
           <div class="hint-box"><svg class="ic gold"><use href="#i-shield"/></svg><span>Recorta nombre, expediente o CURP <strong>antes</strong> de subir la foto. En las radiografías suelen ir en la franja de abajo.</span></div>
           <div class="step-hdr step-hdr-sm"><span class="step-num">1</span><h3>Elige estudio y sube la foto</h3></div>
@@ -3141,7 +3141,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v63 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v64 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3176,7 +3176,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v63</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v64</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3306,9 +3306,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (78 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (79 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (78)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (79)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3483,15 +3483,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v63 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v64 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "63",
-      versionLabel: "v63 Intuitiva",
+      version: "64",
+      versionLabel: "v64 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -3599,6 +3599,7 @@
         const box = $("nota-input");
         const prefix = box.value.trim() ? "\n" : "";
         box.value = box.value.trim() + prefix + snippet;
+        box.dispatchEvent(new Event("input", { bubbles: true })); // v64: contador, filtro y resumen al momento
         if (typeof scheduleNotaDraftSave === "function") scheduleNotaDraftSave();
         showToast("Agregado a Nota Clínica.");
       }
@@ -4312,15 +4313,15 @@
         let status = "";
         if (total >= 25) {
           status = "ALTO RIESGO";
-          $("tad-status").style.color = "var(--danger-text)";
+          $("tad-status").style.color = "var(--danger-ink)";
           alertBox.innerHTML = '<div class="alert danger"><strong>ALERTA ROJA (TAD &ge; 25 mm):</strong> Alto riesgo de falla mecánica (cut-out del tornillo cefálico). Revalorar colocación del implante.</div>';
         } else if (total >= 20) {
           status = "ACEPTABLE";
-          $("tad-status").style.color = "var(--warn-text)";
+          $("tad-status").style.color = "var(--warn-ink)";
           alertBox.innerHTML = '<div class="alert warn"><strong>Posición aceptable (20 – 24.9 mm):</strong> Bajo riesgo general de cut-out; en hueso severamente osteoporótico se prefiere &lt; 20 mm.</div>';
         } else {
           status = "ÓPTIMO";
-          $("tad-status").style.color = "var(--ok-text)";
+          $("tad-status").style.color = "var(--ok-ink)";
           alertBox.innerHTML = '<div class="alert ok"><strong>Posición óptima (TAD &lt; 20 mm):</strong> Mínimo riesgo biomecánico de cut-out.</div>';
         }
         $("tad-status").textContent = status;
@@ -12225,6 +12226,165 @@
         gemModelNoteRender();
       }
 
+      /* =======================================================
+         v64: RADIOGRAFÍAS MÁS FINAS
+         - Gas: el gástrico, intestinal o pulmonar no es «gas en partes
+           blandas»; una negación solo cuenta en su propia frase.
+         - Columna: sin lateralidad, con calidad de la lateral y conteo.
+         - Retropulsión al canal y elementos posteriores.
+         - Candado de fractura también en modo directo (el puente ya lo hace;
+           aplicarlo dos veces no cambia nada).
+         - Nota limpia para «Copiar a Nota», conservando [NO VALORABLE].
+      ======================================================= */
+      function rxState() {
+        if (!rxState.s) rxState.s = { note: "", screen: "" };
+        return rxState.s;
+      }
+
+      function rxRegionDefs() {
+        return ["columna", "extremidad", "pelvis", "torax", "otra"];
+      }
+
+      function rxTexts() {
+        return {
+          lock: "[NO IDENTIFICADA POR LA IA — ESTO NO DESCARTA FRACTURA. Revisar la placa directamente.]",
+          lockNv: "[NO VALORABLE POR LA IA — revisar en la placa.]",
+          limitNeg: "La IA puede pasar por alto fracturas evidentes: un resultado negativo nunca descarta lesión.",
+          limitProy: "La proyección indicada por la IA puede ser incorrecta: verifíquela en la placa.",
+          spineQuality: "Calidad: verificar proyección lateral estricta (superposición de pedículos y platillos) y conteo vertebral completo desde S1 o C2.",
+          lat: "Lateralidad: confirmar con la solicitud y el marcador radiopaco.",
+          gas: "Gas en tejidos blandos: descartar fractura expuesta o infección necrotizante; correlacionar clínicamente.",
+          gasCheck: "La descripción menciona gas en partes blandas, pero la IA lo marcó como ausente: revisa la imagen.",
+          retro: "Retropulsión hacia el canal: exploración neurológica completa (ASIA) y TC o RM.",
+          post: "Disrupción de elementos posteriores: probable lesión inestable; restringir movilidad hasta valorar.",
+          noteEnd: "Interpretación preliminar del médico tratante; pendiente reporte oficial de Radiología."
+        };
+      }
+
+      // ¿La mención en «idx» está negada dentro de su misma frase?
+      function rxNegatedAt(text, idx) {
+        let before = String(text).slice(Math.max(0, idx - 60), idx);
+        const cut = Math.max(before.lastIndexOf("."), before.lastIndexOf(";"), before.lastIndexOf(","), before.lastIndexOf(":"), before.lastIndexOf("\n"));
+        if (cut >= 0) before = before.slice(cut + 1);
+        return /(?:^|[^a-záéíóúñü])(?:sin|ni|no\s+se\s+(?:observa|identifica|aprecia|evidencia|visualiza|detecta)n?|no\s+hay|no\s+existen?|no\s+presentan?|ausencia\s+de|negativ[oa]\s+para|se\s+descarta|descartad[oa]s?|libre\s+de)(?:[^a-záéíóúñü][^.;,:\n]{0,45})?$/i.test(before);
+      }
+
+      function rxAffirmed(text, re) {
+        const t = String(text || "");
+        re.lastIndex = 0;
+        let m;
+        while ((m = re.exec(t))) {
+          if (!rxNegatedAt(t, m.index)) return true;
+          if (m[0] === "") re.lastIndex++;
+        }
+        return false;
+      }
+
+      // Gas fisiológico (estómago, intestino, pulmón, enfisema pulmonar): se quita antes de buscar el patológico.
+      function rxNeutralizeGas(text) {
+        return String(text || "").replace(/(?:burbuja|c[aá]mara)\s+g[aá]stric[ao]|(?:gas|aire)\s+(?:intestinal(?:es)?|col[oó]nico|g[aá]strico|fisiol[oó]gico|en\s+(?:las\s+|el\s+|la\s+)?(?:asas|colon|est[oó]mago|intestino|marco\s+c[oó]lico|ampolla\s+rectal))|asas\s+(?:intestinales\s+)?con\s+(?:gas|aire)|aire\s+pulmonar|enfisema\s+(?:pulmonar|bulloso|centrolobulillar|panlobulillar|paraseptal)|bulas?\s+de\s+enfisema/gi, " [fisiológico] ");
+      }
+
+      function rxGasNivel(text, banderas) {
+        const b = banderas && typeof banderas === "object" ? banderas.gas_partes_blandas_patologico : undefined;
+        const re = /enfisema|neumoartrosis|(?:gas|aire|burbujas?\s+de\s+(?:gas|aire))\s+(?:en|dentro\s+de|a\s+lo\s+largo\s+de)\s+(?:los\s+|las\s+|el\s+|la\s+)?(?:tejidos?|partes|planos?|fascias?|m[uú]sculos?)|(?:gas|aire)\s+(?:intra|peri)?(?:articular|muscular)|(?:gas|aire)\s+subcut[aá]neo|(?:gas|aire)\s+disecando/gi;
+        const porTexto = rxAffirmed(rxNeutralizeGas(text), re);
+        if (b === true) return "critica";
+        if (porTexto) return b === false ? "verificar" : "critica";
+        return "ninguna";
+      }
+
+      function rxSpineFlags(text, banderas) {
+        const b = banderas && typeof banderas === "object" ? banderas : {};
+        const retro = b.retropulsion_canal === true || rxAffirmed(text, /retropulsi[oó]n|(?:invasi[oó]n|ocupaci[oó]n|compromiso)\s+(?:del\s+)?canal|fragmento\s+(?:[oó]seo\s+)?(?:hacia|en|dentro\s+de)\s+(?:el\s+)?canal/gi);
+        const post = b.disrupcion_elementos_posteriores === true || rxAffirmed(text, /(?:disrupci[oó]n|lesi[oó]n|fractura|ruptura|rotura|distracci[oó]n|separaci[oó]n|afectaci[oó]n)\s+(?:de\s+)?(?:los\s+|las\s+|del\s+)?(?:elementos\s+posteriores|l[aá]minas|ped[ií]culos|facetas|ap[oó]fisis\s+espinosas?|complejo\s+ligamentario\s+posterior)|ensanchamiento\s+(?:del\s+espacio\s+)?interespinoso|luxaci[oó]n\s+facetaria|facetas?\s+(?:luxadas?|saltadas?|bloqueadas?)/gi);
+        return { retro, post };
+      }
+
+      function rxRegion(parsed) {
+        const p = parsed || {};
+        const r = String(p.region_tipo || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+        if (rxRegionDefs().includes(r)) return r;
+        const t = [p.hueso_y_segmento, p.proyeccion].map((x) => String(x || "")).join(" ");
+        if (/\b(?:columna|v[eé]rtebras?|vertebral(?:es)?|lumbar(?:es)?|toracolumbar|lumbosacra|cervical(?:es)?|sacro|c[oó]ccix|ped[ií]culos?|ap[oó]fisis\s+espinosas?)\b/i.test(t)) return "columna";
+        if (/\b(?:pelvis|hemipelvis|acet[aá]bulo|sacroil[ií]aca|isquion|pubis|il[ií]aco|ramas?\s+p[uú]bicas?)\b/i.test(t)) return "pelvis";
+        if (/\b(?:t[oó]rax|costillas?|estern[oó]n)\b/i.test(t)) return "torax";
+        if (/\b(?:f[eé]mur|tibia|peron[eé]|h[uú]mero|radio|c[uú]bito|rodilla|tobillo|codo|mu[nñ]eca|mano|pie|hombro|cadera|r[oó]tula|clav[ií]cula|esc[aá]pula|calc[aá]neo|astr[aá]galo|falanges?|metacarpianos?|metatarsianos?|carpo|tarso|olecranon|escafoides)\b/i.test(t)) return "extremidad";
+        return "otra";
+      }
+
+      function rxStripLateralidad(s) {
+        let t = String(s || "");
+        t = t.replace(/[^.;\n]*lateralidad[^.;\n]*[.;]?/gi, " ");
+        t = t.replace(/\[?\s*NO\s+VALORABLE\s+SIN\s+MARCADOR\s*\]?/gi, " ");
+        t = t.replace(/\s+([,.;])/g, "$1").replace(/\s{2,}/g, " ").replace(/^[\s,;.]+|[\s,;]+$/g, "").trim();
+        return t || "[NO VALORABLE]";
+      }
+
+      function rxDedupKey(s) {
+        return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+      }
+
+      function rxLimitations(list, region) {
+        const T = rxTexts();
+        let base = (Array.isArray(list) ? list : []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim());
+        if (region === "columna") {
+          base = base.filter((l) => !/lateralidad|marcador/i.test(l));
+          base.push(T.spineQuality);
+        } else if (region === "extremidad" || region === "pelvis" || region === "torax") {
+          if (!base.some((l) => /lateralidad/i.test(l))) base.push(T.lat);
+        }
+        const seen = {};
+        const out = [];
+        base.forEach((l) => {
+          const k = rxDedupKey(l);
+          if (k && !seen[k]) { seen[k] = true; out.push(l); }
+        });
+        return out;
+      }
+
+      // Candado de fractura (mismo criterio que el puente v29.2): si ninguna parte describe fractura,
+      // «sin fractura» nunca queda como conclusión.
+      function rxLockNegatives(raw) {
+        const T = rxTexts();
+        const obj = Object.assign({}, raw && typeof raw === "object" ? raw : {});
+        const negPhrase = /(\bno\s+se\s+(?:observa|observan|identifica|identifican|aprecia|aprecian|evidencia|evidencian|visualiza|visualizan|detecta|detectan)\b[^.;\n]*|\bsin\s+(?:evidencia\s+de\s+|datos\s+de\s+|signos\s+de\s+)?(?:trazo|fractura|fragment|discontinu|lesi[oó]n\s+[oó]sea)[^.;\n]*|\bausencia\s+de\b[^.;\n]*|\bno\s+hay\b[^.;\n]*|\bno\s+(?:existe|existen|presenta|presentan)\b[^.;\n]*|(?:trazo|fractura)[^.;\n]*\bno\s+(?:es\s+)?(?:evidente|visible|identificable|valorable)[^.;\n]*)/gi;
+        const positive = /(fractur|trazo|fragment|discontinu|conminu|avulsi|separaci[oó]n\s+de|l[ií]nea\s+radiol[uú]cida)/i;
+        const keep = /(luxaci|subluxaci|escal[oó]n|hundimiento|depresi[oó]n|intraarticular|derrame|gas|fragment|fractur|desplazad[oa]\s+\d|angulaci[oó]n\s+de\s+\d)/i;
+        const negWords = /\b(no|sin|ausencia|normal(?:es)?|conservad[oa]s?|[ií]ntegr[oa]s?|congruente[s]?|adecuad[oa]s?)\b/i;
+        const rest = String(obj.patron_y_trazo || "").replace(negPhrase, " ");
+        if (positive.test(rest)) return { obj, locked: false };
+        obj.patron_y_trazo = T.lock;
+        ["desplazamiento_y_angulacion", "compromiso_articular"].forEach((k) => {
+          const v = String(obj[k] || "").trim();
+          if (!v || (negWords.test(v) && !keep.test(v))) obj[k] = T.lockNv;
+        });
+        const lim = Array.isArray(obj.limitaciones_o_no_valorable) ? obj.limitaciones_o_no_valorable.slice() : [];
+        [T.limitNeg, T.limitProy].forEach((x) => { if (!lim.some((y) => String(y).trim() === x)) lim.push(x); });
+        obj.limitaciones_o_no_valorable = lim;
+        return { obj, locked: true };
+      }
+
+      function rxNoteText(f) {
+        const T = rxTexts();
+        const fin = (s) => String(s || "").replace(/[\s.;,]+$/, "").trim() + ".";
+        const lines = [];
+        const add = (label, v) => { const s = String(v || "").trim(); if (s) lines.push(label + ": " + fin(s)); };
+        add("Radiografía", f.proy);
+        if (f.calidad && f.calidad !== "[NO VALORABLE]") add("Calidad técnica", f.calidad);
+        add("Segmento", f.segmento);
+        add("Trazo", f.patron);
+        add("Desplazamiento y angulación", f.despl);
+        add("Compromiso articular", f.artic);
+        add("Partes blandas y material", f.blandos);
+        add("Clasificación orientativa", f.clasif);
+        if (f.flags && f.flags.length) add("A corroborar", f.flags.map((x) => String(x).replace(/[\s.;,]+$/, "")).join("; "));
+        if (f.estudios && f.estudios.length) add("Estudios sugeridos", f.estudios.map((x) => String(x).replace(/[\s.;,]+$/, "")).join("; "));
+        if (f.limitaciones && f.limitaciones.length) add("Limitaciones", f.limitaciones.map((x) => String(x).replace(/[\s.;,]+$/, "")).join("; "));
+        lines.push(T.noteEnd);
+        return lines.join("\n").replace(/\.{2,}/g, ".").replace(/\.\s*;/g, ";").replace(/[ \t]{2,}/g, " ");
+      }
+
       function renderProtocol() {
         const proto = $("rx-protocol").value;
         const peso = parseFloat($("rx-peso").value);
@@ -14540,7 +14700,7 @@
       function updateVisionModeUI() {
         const isRx = $("vision-mode").value === "rx";
         $("vision-rx-context-wrap").classList.toggle("hidden", !isRx);
-        $("vision-mode-badge").textContent = isRx ? "Rx JSON → Candados JS" : "Lab JSON → Alertas JS";
+        $("vision-mode-badge").textContent = isRx ? "Rx · con candados" : "Laboratorio · con alertas";
       }
       $("vision-mode").addEventListener("change", updateVisionModeUI);
 
@@ -14629,13 +14789,25 @@
             clasificacion_orientativa: { type: "STRING", description: "Clasificación ortopédica orientativa o [NO APLICA]/[NO VALORABLE]." },
             banderas_rojas_rx: { type: "ARRAY", description: "Hallazgos radiográficos de alarma.", items: { type: "STRING" } },
             proyecciones_o_estudios_sugeridos: { type: "ARRAY", description: "Proyecciones o estudios complementarios sugeridos.", items: { type: "STRING" } },
-            limitaciones_o_no_valorable: { type: "ARRAY", description: "Limitaciones explícitas de la imagen.", items: { type: "STRING" } }
+            limitaciones_o_no_valorable: { type: "ARRAY", description: "Limitaciones explícitas de la imagen, cada una una sola vez.", items: { type: "STRING" } },
+            region_tipo: { type: "STRING", enum: ["columna", "extremidad", "pelvis", "torax", "otra"], description: "Región radiografiada." },
+            banderas: {
+              type: "OBJECT",
+              description: "Marcar true solo si se ve en la imagen.",
+              properties: {
+                gas_partes_blandas_patologico: { type: "BOOLEAN", description: "Enfisema subcutáneo, gas intramuscular o intraarticular. El gas gástrico, intestinal o pulmonar es fisiológico: false." },
+                retropulsion_canal: { type: "BOOLEAN", description: "Fragmento del muro posterior hacia el canal." },
+                disrupcion_elementos_posteriores: { type: "BOOLEAN", description: "Lesión de láminas, pedículos, facetas, espinosas o complejo ligamentario posterior." },
+                compromiso_articular: { type: "BOOLEAN", description: "Trazo intraarticular, escalón o incongruencia." }
+              },
+              required: ["gas_partes_blandas_patologico", "retropulsion_canal", "disrupcion_elementos_posteriores", "compromiso_articular"]
+            }
           },
           required: [
             "proyeccion", "calidad_tecnica", "calidad_inadecuada", "hueso_y_segmento",
             "patron_y_trazo", "desplazamiento_y_angulacion", "compromiso_articular",
             "tejidos_blandos_y_material", "clasificacion_orientativa", "banderas_rojas_rx",
-            "proyecciones_o_estudios_sugeridos", "limitaciones_o_no_valorable"
+            "proyecciones_o_estudios_sugeridos", "limitaciones_o_no_valorable", "region_tipo", "banderas"
           ]
         };
       }
@@ -14707,7 +14879,7 @@
         });
 
         const report = [
-          "EXTRACCIÓN DE LABORATORIOS (JSON → AUDITORÍA DETERMINÍSTICA JS)",
+          "EXTRACCIÓN DE LABORATORIOS (valores revisados automáticamente)",
           "------------------------------------------------------------",
           "Parámetros principales: " + (coreParts.length ? coreParts.join(" | ") : "[SIN VALORES LEGIBLES]"),
           secondaryLines.length ? "Parámetros complementarios: " + secondaryLines.join(" | ") : null,
@@ -14725,36 +14897,56 @@
         showToast(critical.length > 0 ? ("🚨 " + critical.length + " alerta(s) crítica(s) disparadas por código fijo.") : ("Laboratorios extraídos y auditados (" + extractedCount + " campos)."));
       }
 
-      function processRxVisionJson(parsed) {
+      function processRxVisionJson(raw) {
+        const T = rxTexts();
+        // v64: candado de fractura también en modo directo (si el puente ya lo puso, no cambia nada)
+        const lockRes = rxLockNegatives(raw);
+        const parsed = lockRes.obj;
+        const banderas = parsed.banderas && typeof parsed.banderas === "object" ? parsed.banderas : {};
+        const region = rxRegion(parsed);
+        const spine = region === "columna";
+        const clean = (v) => (spine ? rxStripLateralidad(valOrNV(v)) : valOrNV(v));
+
         const proy = valOrNV(parsed.proyeccion);
         const calidad = valOrNV(parsed.calidad_tecnica);
         const calidadInadecuada = parsed.calidad_inadecuada === true || /\b(inadecuada|limitada|subexpuesta|sobreexpuesta|borrosa|cortada|no diagn[oó]stica)\b/i.test(calidad);
-        const segmento = valOrNV(parsed.hueso_y_segmento);
-        const patron = valOrNV(parsed.patron_y_trazo);
-        const despl = valOrNV(parsed.desplazamiento_y_angulacion);
-        const artic = valOrNV(parsed.compromiso_articular);
-        const blandos = valOrNV(parsed.tejidos_blandos_y_material);
-        const clasif = valOrNV(parsed.clasificacion_orientativa);
+        const segmento = clean(parsed.hueso_y_segmento);
+        const patron = clean(parsed.patron_y_trazo);
+        const despl = clean(parsed.desplazamiento_y_angulacion);
+        const artic = clean(parsed.compromiso_articular);
+        const blandos = clean(parsed.tejidos_blandos_y_material);
+        const clasif = clean(parsed.clasificacion_orientativa);
 
-        const aiRedFlags = Array.isArray(parsed.banderas_rojas_rx) ? parsed.banderas_rojas_rx.filter((x) => typeof x === "string" && x.trim()) : [];
+        let aiRedFlags = Array.isArray(parsed.banderas_rojas_rx) ? parsed.banderas_rojas_rx.filter((x) => typeof x === "string" && x.trim()) : [];
         const estudiosSug = Array.isArray(parsed.proyecciones_o_estudios_sugeridos) ? parsed.proyecciones_o_estudios_sugeridos.filter((x) => typeof x === "string" && x.trim()) : [];
-        const limitaciones = Array.isArray(parsed.limitaciones_o_no_valorable) ? parsed.limitaciones_o_no_valorable.filter((x) => typeof x === "string" && x.trim()) : [];
+        const limitaciones = rxLimitations(parsed.limitaciones_o_no_valorable, region);
+        if (spine) aiRedFlags = aiRedFlags.filter((f) => !/lateralidad/i.test(f));
 
-        const combinedText = [segmento, patron, despl, artic, blandos, clasif, aiRedFlags.join(" ")].join(" ");
+        // Campos separados por punto: una negación no cruza de un campo a otro.
+        const combinedText = [segmento, patron, despl, artic, blandos, clasif, aiRedFlags.join(". ")].join(". ");
         const jsRedFlags = [];
+        const checkFlags = [];
         let suggestTad = false;
         let suggestOpenFx = false;
 
         if (/\b(?:luxaci[oó]n|subluxaci[oó]n|incongruencia\s+articular)\b/i.test(combinedText) && !/\b(?:sin|no\s+(?:se\s+observa|hay|presenta))\s+(?:datos\s+de\s+)?(?:luxaci[oó]n|subluxaci[oó]n)/i.test(combinedText)) {
           jsRedFlags.push("Sospecha de luxación/subluxación: priorizar exploración neurovascular distal (NVD) y reducción urgente.");
         }
-        if (/\b(?:gas|enfisema\s+subcut[aá]neo|aire\s+en\s+partes\s+blandas|burbujas?\s+de\s+aire)\b/i.test(combinedText) && !/\b(?:sin|no\s+(?:se\s+observa|hay))\s+(?:gas|enfisema|aire)/i.test(combinedText)) {
-          jsRedFlags.push("Gas en tejidos blandos: descartar fractura expuesta o infección necrotizante; correlacionar clínicamente.");
+        const gas = rxGasNivel(combinedText, banderas);
+        if (gas === "critica") {
+          jsRedFlags.push(T.gas);
           suggestOpenFx = true;
+        } else {
+          // Si no hay gas patológico, se quitan las banderas de la IA que hablaban de gas (era fisiológico o estaba negado).
+          aiRedFlags = aiRedFlags.filter((f) => !/\b(?:gas|enfisema|aire)\b/i.test(f));
+          if (gas === "verificar") checkFlags.push(T.gasCheck);
         }
-        if (/\b(?:intraarticular|escal[oó]n\s+articular|depresi[oó]n\s+articular|hundimiento\s+articular)\b/i.test(combinedText) && !/\b(?:sin|no\s+(?:se\s+observa|hay))\s+(?:compromiso|extensi[oó]n|escal[oó]n)\s+(?:intra)?articular/i.test(combinedText)) {
+        if (banderas.compromiso_articular === true || (/\b(?:intraarticular|escal[oó]n\s+articular|depresi[oó]n\s+articular|hundimiento\s+articular)\b/i.test(combinedText) && !/\b(?:sin|no\s+(?:se\s+observa|hay))\s+(?:compromiso|extensi[oó]n|escal[oó]n)\s+(?:intra)?articular/i.test(combinedText))) {
           jsRedFlags.push("Compromiso intraarticular: considerar tomografía computarizada (TC) para planeación preoperatoria.");
         }
+        const sf = rxSpineFlags(combinedText, banderas);
+        if (sf.retro) jsRedFlags.push(T.retro);
+        if (sf.post) jsRedFlags.push(T.post);
         if (/\b(?:cut[- ]?out|aflojamiento|falla\s+(?:de\s+)?(?:implante|material|osteos[ií]ntesis)|ruptura\s+de\s+(?:placa|tornillo|clavo)|migraci[oó]n\s+de)\b/i.test(combinedText) && !/\b(?:sin|no\s+(?:se\s+observa|hay))\s+(?:datos\s+de\s+)?(?:cut[- ]?out|aflojamiento|falla|migraci[oó]n)/i.test(combinedText)) {
           jsRedFlags.push("Posible falla/migración de material de osteosíntesis: confirmar en proyecciones ortogonales calibradas.");
         }
@@ -14771,7 +14963,8 @@
         const hasMultipleViews = /\b(y|ambas|dos|2|tres|3|ortogonales|ap\s*\/\s*lat|ap\s*-\s*lat)\b/i.test(proy);
 
         const vAlerts = [];
-        vAlerts.push('<div class="alert warn"><strong>🛡️ Candado Clínico Obligatorio (JS Puro):</strong> Descripción radiográfica orientativa en JSON estructurado. <strong>NO sustituye</strong> la interpretación directa en PACS/negatoscopio ni la exploración clínica del médico tratante.</div>');
+        vAlerts.push('<div class="alert warn"><strong>🛡️ Candado clínico:</strong> descripción radiográfica orientativa. <strong>No sustituye</strong> la interpretación directa en PACS o negatoscopio ni la exploración clínica del médico tratante.</div>');
+        if (lockRes.locked) vAlerts.push('<div class="alert danger"><strong>La IA no identificó fractura:</strong> esto no la descarta. Revisa la placa directamente.</div>');
         if (calidadInadecuada) vAlerts.push('<div class="alert danger"><strong>⚠️ Calidad Técnica Limitada:</strong> ' + escapeHtml(calidad) + ". Verificar toma original antes de decidir conducta quirúrgica.</div>");
         if (!hasMultipleViews) vAlerts.push('<div class="alert warn"><strong>📐 Regla de los Dos (Proyección única):</strong> Se identificó una sola proyección (' + escapeHtml(proy) + "). Confirmar siempre con al menos <strong>2 proyecciones ortogonales</strong> e incluir articulaciones proximal y distal.</div>");
 
@@ -14788,10 +14981,11 @@
         } else if (suggestTad) {
           vAlerts.push('<div class="alert ok"><strong>📐 Implante de cadera detectado:</strong> Puedes medir el riesgo biomecánico de cut-out directamente. <button type="button" class="btn btn-secondary btn-sm" data-vaction="open-tad" style="margin-left:6px;">Abrir Índice TAD</button></div>');
         }
+        if (checkFlags.length) vAlerts.push('<div class="alert warn" id="vision-rx-check"><strong>Revisa la imagen:</strong> ' + checkFlags.map(escapeHtml).join(" ") + "</div>");
         $("vision-alerts").innerHTML = vAlerts.join("");
 
         const reportLines = [
-          "DESCRIPCIÓN RADIOGRÁFICA SISTEMÁTICA ORIENTATIVA (JSON → CANDADOS JS)",
+          "DESCRIPCIÓN RADIOGRÁFICA SISTEMÁTICA ORIENTATIVA",
           "------------------------------------------------------------",
           "1. Proyección y calidad técnica: " + proy + " | Calidad: " + calidad,
           "2. Hueso y segmento anatómico: " + segmento,
@@ -14804,10 +14998,14 @@
           estudiosSug.length ? "9. Proyecciones / estudios complementarios sugeridos: " + estudiosSug.join("; ") : null,
           limitaciones.length ? "10. Limitaciones / no valorable: " + limitaciones.join("; ") : null,
           "",
-          "AVISO: Descripción orientativa generada como apoyo de redacción; requiere validación directa de la imagen por el médico tratante y correlación clínica."
+          "AVISO: Descripción orientativa generada como apoyo de redacción; requiere validación directa de la imagen por el médico tratante y correlación clínica. «Copiar a Nota» envía un resumen limpio, sin este aviso."
         ].filter((line) => line !== null);
 
-        $("vision-output").textContent = reportLines.join("\n");
+        const screen = reportLines.join("\n");
+        $("vision-output").textContent = screen;
+        const st = rxState();
+        st.screen = $("vision-output").textContent;
+        st.note = rxNoteText({ proy, calidad, segmento, patron, despl, artic, blandos, clasif, flags: allRedFlags, estudios: estudiosSug, limitaciones });
         showToast(allRedFlags.length > 0 ? ("🚨 Rx analizada: " + allRedFlags.length + " alerta(s) radiográfica(s) a corroborar.") : "Descripción radiográfica sistemática generada y auditada.");
       }
 
@@ -14911,7 +15109,12 @@
               "2. Si un aspecto no puede determinarse por proyección única, calidad técnica o recorte, escribe exactamente [NO VALORABLE] y regístralo en limitaciones_o_no_valorable.",
               "3. LATERALIDAD: Prohibido adivinar si es derecha o izquierda a menos que haya marcador radiográfico visible (R/L/D/I) o se indique en el contexto clínico proporcionado; si no consta, escribe [NO VALORABLE SIN MARCADOR].",
               "4. PROHIBIDO incluir nombres, fechas de nacimiento, CURP, NSS ni datos identificables visibles en la placa.",
-              "5. Clasificación (AO/OTA, Weber, Garden, Neer, Schatzker, Salter-Harris) solo si el patrón visible lo permite claramente y siempre como carácter orientativo; de lo contrario usa [NO VALORABLE] o [NO APLICA]."
+              "5. Clasificación (AO/OTA, Weber, Garden, Neer, Schatzker, Salter-Harris) solo si el patrón visible lo permite claramente y siempre como carácter orientativo; de lo contrario usa [NO VALORABLE] o [NO APLICA].",
+              "6. GAS: el gas gástrico, intestinal o colónico y el aire pulmonar son fisiológicos; no los describas como gas en partes blandas. banderas.gas_partes_blandas_patologico = true solo con enfisema subcutáneo, gas intramuscular o gas intraarticular.",
+              "7. COLUMNA: no aplica lateralidad. Valora la calidad de la lateral (superposición de pedículos y platillos) y, si el nivel no es seguro, escribe «probable Lx (confirmar conteo desde S1 o C2)». Toracolumbar: clasificación AO Spine orientativa (A0–A4, B1–B3, C) con modificador neurológico por exploración; no la mezcles con Denis.",
+              "8. No inventes ángulo de Cobb, porcentaje de ocupación del canal ni otras mediciones.",
+              "9. Flechas, letras o marcas de libro o de pantalla son anotaciones externas, no material de osteosíntesis.",
+              "10. region_tipo: columna, extremidad, pelvis, torax u otra. banderas: marca true solo lo que veas."
             ].join("\n");
 
             const rxUserPrompt = [
@@ -14942,7 +15145,10 @@
           showToast("No hay análisis válido para enviar.");
           return;
         }
-        appendToNota("--- INICIO AUXILIAR DE DIAGNÓSTICO ---\n" + txt + "\n--- FIN AUXILIAR DE DIAGNÓSTICO ---");
+        // v64: si lo que está en pantalla es la Rx recién analizada, va el resumen limpio (sin aviso ni etiquetas técnicas).
+        const rx = rxState();
+        const body = rx.note && rx.screen && $("vision-output").textContent === rx.screen ? rx.note : txt;
+        appendToNota("--- INICIO AUXILIAR DE DIAGNÓSTICO ---\n" + body + "\n--- FIN AUXILIAR DE DIAGNÓSTICO ---");
       });
 
       /* =======================================================
@@ -17534,6 +17740,52 @@
           det78 = "Hydrogen y Neon " + modelos + " · cambio automático sin modelos de pago " + auto + " · error de pago " + pago + " · razonamiento " + think + " · cuerpo " + cuerpo + " · ajustes " + ui;
         } catch (e) { det78 = "Error: " + e.message; }
         addTest("78. v63: Gemini 4 Hydrogen y Neon", ok78, det78);
+        let ok79 = false, det79 = "";
+        try {
+          const G = (t, b) => rxGasNivel(t, b);
+          const gas = G("Burbuja gástrica y gas en asas intestinales visibles.") === "ninguna"
+            && G("Enfisema subcutáneo en cara lateral del muslo.") === "critica"
+            && G("Sin enfisema subcutáneo ni cuerpos extraños.") === "ninguna"
+            && G("No se observa gas en partes blandas.") === "ninguna"
+            && G("No hay enfisema subcutáneo.") === "ninguna"
+            && G("Negativo para enfisema subcutáneo.") === "ninguna"
+            && G("Datos de enfisema pulmonar con hiperinsuflación.") === "ninguna"
+            && G("Gas intestinal normal; enfisema subcutáneo en flanco.") === "critica"
+            && G("Fractura sin desplazamiento, enfisema subcutáneo adyacente.") === "critica"
+            && G("Sin gas libre; enfisema subcutáneo en muslo.") === "critica"
+            && G("Fenómeno de vacío discal L4-L5.") === "ninguna"
+            && G("Gas intraarticular en rodilla.") === "critica"
+            && G("Normal.", { gas_partes_blandas_patologico: true }) === "critica"
+            && G("Enfisema subcutáneo.", { gas_partes_blandas_patologico: false }) === "verificar";
+          const s1 = rxSpineFlags("Disrupción del muro posterior con retropulsión hacia el canal. Disrupción de elementos posteriores.", {});
+          const s2 = rxSpineFlags("Sin retropulsión ni lesión de elementos posteriores.", {});
+          const s3 = rxSpineFlags("Normal.", { retropulsion_canal: true, disrupcion_elementos_posteriores: true });
+          const columna = s1.retro && s1.post && !s2.retro && !s2.post && s3.retro && s3.post;
+          const region = rxRegion({ region_tipo: "columna" }) === "columna"
+            && rxRegion({ region_tipo: "Contenido simulado", hueso_y_segmento: "Columna toracolumbar, probable L2" }) === "columna"
+            && rxRegion({ hueso_y_segmento: "Radio distal, AO 23-C3" }) === "extremidad"
+            && rxRegion({ hueso_y_segmento: "Hemipelvis, acetábulo" }) === "pelvis"
+            && rxRegion({}) === "otra";
+          const lc = rxLimitations(["Lateralidad [NO VALORABLE SIN MARCADOR]", "Proyección única", "proyección única."], "columna");
+          const le = rxLimitations(["Proyección única"], "extremidad");
+          const le2 = rxLimitations(["Lateralidad [NO VALORABLE SIN MARCADOR]"], "extremidad");
+          const lim = lc.length === 2 && !lc.some((x) => /lateralidad/i.test(x)) && lc.some((x) => /pedículos/.test(x)) && le.some((x) => /^Lateralidad: confirmar/.test(x)) && le2.length === 1
+            && rxStripLateralidad("Columna toracolumbar, probable L2. Lateralidad [NO VALORABLE SIN MARCADOR].") === "Columna toracolumbar, probable L2."
+            && rxStripLateralidad("Lateralidad [NO VALORABLE SIN MARCADOR]") === "[NO VALORABLE]";
+          const n1 = rxLockNegatives({ patron_y_trazo: "Sin trazo de fractura evidente.", desplazamiento_y_angulacion: "Sin desplazamiento.", compromiso_articular: "Luxación posterior de cadera.", limitaciones_o_no_valorable: [] });
+          const n2 = rxLockNegatives({ patron_y_trazo: "Fractura transversa de rótula." });
+          const n3 = rxLockNegatives(n1.obj);
+          const candado = n1.locked && /NO DESCARTA FRACTURA/.test(n1.obj.patron_y_trazo) && /NO VALORABLE POR LA IA/.test(n1.obj.desplazamiento_y_angulacion) && n1.obj.compromiso_articular === "Luxación posterior de cadera." && n1.obj.limitaciones_o_no_valorable.length === 2 && !n2.locked && n2.obj.patron_y_trazo === "Fractura transversa de rótula." && !n3.locked;
+          const nota = rxNoteText({ proy: "Lateral de columna toracolumbar", calidad: "Adecuada", segmento: rxStripLateralidad("Probable L2. Lateralidad [NO VALORABLE SIN MARCADOR]."), patron: "Fractura conminuta con colapso del cuerpo vertebral.", despl: "[NO VALORABLE]", artic: "No aplica.", blandos: "Burbuja gástrica y gas intestinal fisiológicos.", clasif: "AO Spine B2 orientativa.", flags: ["Retropulsión hacia el canal: exploración neurológica completa (ASIA) y TC o RM."], estudios: ["TC", "RM."], limitaciones: lc });
+          const notaOk = !/lateralidad|JSON|CANDADO|AVISO/i.test(nota) && !/\.;|\.\./.test(nota) && /\[NO VALORABLE\]/.test(nota) && /pendiente reporte oficial de Radiología/.test(nota) && /^Radiografía: Lateral de columna toracolumbar\.\nCalidad técnica: Adecuada\./.test(nota) && /A corroborar: Retropulsión/.test(nota);
+          const sc = buildRxVisionResponseSchema();
+          const esquema = !!sc.properties.patron_y_trazo && sc.properties.region_tipo.enum.length === 5 && sc.properties.banderas.required.length === 4 && sc.required.includes("banderas") && sc.required.includes("region_tipo");
+          const css = Array.from(document.querySelectorAll("style")).some((s) => s.textContent.includes(".rol-d.con { background: color-mix(in srgb, var(--inset) 82%, var(--gold) 18%)"));
+          const micro = /--danger-ink/.test(String(calcTad)) && !/--danger-text|--warn-text|--ok-text/.test(String(calcTad)) && /dispatchEvent\(new Event\("input"/.test(String(appendToNota)) && css;
+          ok79 = gas && columna && region && lim && candado && notaOk && esquema && micro;
+          det79 = "gas " + gas + " · columna " + columna + " · región " + region + " · limitaciones " + lim + " · candado " + candado + " · nota limpia " + notaOk + " · formato " + esquema + " · microparches " + micro;
+        } catch (e) { det79 = "Error: " + e.message; }
+        addTest("79. v64: radiografías y microparches", ok79, det79);
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
