@@ -16,7 +16,7 @@
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v62 · Tema "Base44" (oscuro + claro)
+       TyO Assist v63 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -3141,7 +3141,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v62 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v63 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3176,7 +3176,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v62</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v63</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3258,13 +3258,16 @@
         </div>
         <p class="cfg-help" id="cfg-model-proxy-note">El modelo de IA lo elige tu Puente. Toca «Probar conexión» para ver cuáles usa.</p>
         <label class="field hidden" id="cfg-model-field">Modelo (solo modo directo de pruebas)
-          <span class="select-wrap"><select id="cfg-model">
-            <option value="gemini-3.8-flash">Gemini 3.8 Flash · recomendado</option>
+          <span class="select-wrap"><select id="cfg-model" aria-describedby="cfg-model-note">
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen · recomendado</option>
+            <option value="gemini-4-neon">Gemini 4 Neon · de pago</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
             <option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
             <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite · el más rápido</option>
-            <option value="gemini-4-argon">Gemini 4 Argon · el más potente (puede pedir facturación)</option>
+            <option value="gemini-4-argon">Gemini 4 Argon · puede ser de pago</option>
           </select><svg class="ic"><use href="#i-chevron"/></svg></span>
         </label>
+        <p class="cfg-help hidden" id="cfg-model-note"></p>
         <div id="cfg-conn-status"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="btn-save-settings"><svg class="ic"><use href="#i-save"/></svg>Guardar</button>
@@ -3303,9 +3306,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (77 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (78 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (77)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (78)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3480,15 +3483,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v62 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v63 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "62",
-      versionLabel: "v62 Intuitiva",
+      version: "63",
+      versionLabel: "v63 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -3995,6 +3998,7 @@
         if ($("btn-test-direct")) $("btn-test-direct").classList.toggle("hidden", isProxy);
         // v30: en modo Puente el modelo lo decide el servidor; el selector solo aplica al modo directo de pruebas
         if ($("cfg-model-field")) $("cfg-model-field").classList.toggle("hidden", isProxy);
+        if ($("cfg-model-note")) $("cfg-model-note").classList.toggle("hidden", isProxy);
         if ($("cfg-model-proxy-note")) $("cfg-model-proxy-note").classList.toggle("hidden", !isProxy);
       }
 
@@ -4015,6 +4019,7 @@
         $("cfg-proxy-token").value = localStorage.getItem("tyo_proxy_token") || "";
         $("cfg-apikey").value = localStorage.getItem("tyo_apikey") || "";
         $("cfg-model").value = gemCurrentModel();
+        gemModelNoteRender();
         $("cfg-conn-status").innerHTML = "";
         updateSettingsModeUI();
         $("modal-settings").classList.add("open");
@@ -11947,12 +11952,15 @@
       ======================================================= */
       function gemDefs() {
         return {
-          def: "gemini-3.8-flash",
+          def: "gemini-4-hydrogen",
+          // free: entra al cambio automático; los de pago solo se usan si tú los eliges.
           models: [
-            { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash · recomendado" },
-            { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash" },
-            { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite · el más rápido" },
-            { id: "gemini-4-argon", label: "Gemini 4 Argon · el más potente (puede pedir facturación)" }
+            { id: "gemini-4-hydrogen", label: "Gemini 4 Hydrogen · recomendado", free: true, note: "Sucesor de 3.8 Flash y más rápido. Gratis con tu clave, con límites por minuto y por día. En el nivel gratuito Google puede usar lo que envías para mejorar sus productos." },
+            { id: "gemini-4-neon", label: "Gemini 4 Neon · de pago", free: false, note: "De pago: solo funciona si activas la facturación en Google AI Studio; tu suscripción Google AI Pro no lo cubre en la API. Cuesta 3 USD por millón de tokens de entrada y 15 USD por millón de salida (incluye el razonamiento). Con facturación, Google no usa tus envíos para mejorar sus productos." },
+            { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", free: true, note: "Gratis con tu clave, con límites por minuto y por día. En el nivel gratuito Google puede usar lo que envías para mejorar sus productos." },
+            { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash", free: true, note: "Gratis con tu clave, con límites por minuto y por día. En el nivel gratuito Google puede usar lo que envías para mejorar sus productos." },
+            { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite · el más rápido", free: true, note: "El más rápido y el que menos razona. Gratis con tu clave, con límites por minuto y por día. En el nivel gratuito Google puede usar lo que envías para mejorar sus productos." },
+            { id: "gemini-4-argon", label: "Gemini 4 Argon · puede ser de pago", free: false, note: "Modelo grande de Gemini 4; puede pedir facturación activa en Google AI Studio." }
           ],
           probe: "Responde únicamente con la palabra OK."
         };
@@ -11979,10 +11987,10 @@
 
       function gemNextModel(tried) {
         const used = Array.isArray(tried) ? tried : [];
-        return gemIds().find((id) => !used.includes(id)) || "";
+        return gemDefs().models.filter((m) => m.free).map((m) => m.id).find((id) => !used.includes(id)) || "";
       }
 
-      // Clasifica la respuesta de error de Google: modelo | clave | cuota | otro
+      // Clasifica la respuesta de error de Google: modelo | pago | cuota | clave | otro
       function gemParseError(status, rawText) {
         const raw = String(rawText || "");
         let msg = "";
@@ -11998,6 +12006,7 @@
         const all = msg + " " + st + " " + raw;
         let kind = "otro";
         if (status === 404 && /model|no longer available|not found/i.test(all)) kind = "modelo";
+        else if (/limit:\s*0\b|not available (?:on|in) the free tier|paid tier|enable billing|billing (?:is )?(?:not enabled|required)|requires billing/i.test(all)) kind = "pago";
         else if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(st + " " + msg)) kind = "cuota";
         else if (status === 401 || status === 403 || /API[_ ]?key|API_KEY_INVALID|UNAUTHENTICATED|ACCESS_TOKEN_TYPE_UNSUPPORTED|PERMISSION_DENIED|credential/i.test(all)) kind = "clave";
         return { kind, status: Number(status) || 0, message: msg.replace(/\s+/g, " ").trim().slice(0, 160) };
@@ -12007,6 +12016,9 @@
         const i = info || {};
         if (i.kind === "modelo") {
           return "Google ya no ofrece el modelo " + String(model || "") + " a cuentas nuevas. Elige otro en ⚙️ Ajustes → Modelo.";
+        }
+        if (i.kind === "pago") {
+          return gemLabel(model) + " no tiene nivel gratuito en la API (tu suscripción Google AI Pro no lo cubre). Activa la facturación en Google AI Studio o elige Gemini 4 Hydrogen, que es gratis.";
         }
         if (i.kind === "clave") {
           return "Google rechazó tu API Key (" + i.status + "). Revisa que esté completa y sin espacios, o crea una nueva en Google AI Studio. Las claves que empiezan con «AQ.» también sirven.";
@@ -12033,6 +12045,7 @@
         if (getSavedConnectionMode() !== "direct") return callGeminiOnce(parts, opts);
         const first = gemCurrentModel();
         const tried = [];
+        let why = "";
         let model = first;
         while (model) {
           tried.push(model);
@@ -12047,11 +12060,16 @@
             }
             if (model !== first) {
               try { localStorage.setItem("tyo_model", model); } catch (_) {}
-              try { showToast("Google retiró " + first + " para cuentas nuevas; TyO cambió a " + gemLabel(model) + "."); } catch (_) {}
+              try {
+                showToast(why === "pago"
+                  ? gemLabel(first) + " necesita facturación activa en Google AI Studio; TyO usó " + gemLabel(model) + " y lo dejó elegido."
+                  : "Google retiró " + first + " para cuentas nuevas; TyO cambió a " + gemLabel(model) + ".");
+              } catch (_) {}
             }
             return text;
           } catch (e) {
-            if (!e || e.gemKind !== "modelo") throw e;
+            if (!e || (e.gemKind !== "modelo" && e.gemKind !== "pago")) throw e;
+            if (!why) why = e.gemKind;
             model = gemNextModel(tried);
           }
         }
@@ -12065,6 +12083,7 @@
         if (!k) return { ok: false, text: "Escribe primero tu API Key." };
         const first = gemModelOk(startModel) ? startModel : gemDefs().def;
         const tried = [];
+        let why = "";
         let model = first;
         while (model) {
           tried.push(model);
@@ -12077,9 +12096,10 @@
               body: JSON.stringify(gemDirectBody({ contents: [{ parts: [{ text: gemDefs().probe }] }] }, model, true)),
               signal: controller.signal
             });
-            if (resp.ok) return { ok: true, model, changed: model !== first, tried };
+            if (resp.ok) return { ok: true, model, first, why, changed: model !== first, tried };
             const info = gemParseError(resp.status, await resp.text());
-            if (info.kind !== "modelo") return { ok: false, model, kind: info.kind, text: gemErrorText(info, model), tried };
+            if (info.kind !== "modelo" && info.kind !== "pago") return { ok: false, model, kind: info.kind, text: gemErrorText(info, model), tried };
+            if (!why) why = info.kind;
           } catch (e) {
             const msg = e && e.name === "AbortError" ? "Tiempo de espera agotado (20 s)." : "Sin conexión con Google: " + (e && e.message ? e.message : "error de red") + ".";
             return { ok: false, model, kind: "red", text: msg, tried };
@@ -12108,7 +12128,11 @@
             const r = await gemTestDirectKey($("cfg-apikey").value, $("cfg-model").value);
             if (r.ok) {
               $("cfg-model").value = r.model;
-              box.innerHTML = '<div class="alert ok"><strong>✅ Tu clave funciona</strong> con ' + escapeHtml(gemLabel(r.model)) + "." + (r.changed ? " Google ya no ofrece el modelo que tenías elegido, así que lo cambié." : "") + " Toca <strong>Guardar</strong>.</div>";
+              gemModelNoteRender();
+              const porQue = !r.changed ? "" : r.why === "pago"
+                ? " " + gemLabel(r.first) + " necesita facturación activa en Google AI Studio (tu Google AI Pro no lo cubre en la API), así que elegí este."
+                : " Google ya no ofrece el modelo que tenías elegido, así que lo cambié.";
+              box.innerHTML = '<div class="alert ok"><strong>✅ Tu clave funciona</strong> con ' + escapeHtml(gemLabel(r.model)) + "." + escapeHtml(porQue) + " Toca <strong>Guardar</strong>.</div>";
             } else {
               box.innerHTML = '<div class="alert danger"><strong>No funcionó:</strong> ' + escapeHtml(r.text) + "</div>";
             }
@@ -12131,20 +12155,29 @@
         return {
           timeoutMs: 90000,
           think: {
+            "gemini-4-hydrogen": "low",
+            "gemini-4-neon": "low",
             "gemini-3.8-flash": "low",
             "gemini-3.6-flash": "low",
             "gemini-3.5-flash-lite": "minimal",
             "gemini-4-argon": "low"
+          },
+          // Radiografías (deep): más razonamiento solo donde el modelo es rápido.
+          deep: {
+            "gemini-4-hydrogen": "medium",
+            "gemini-4-neon": "medium"
           }
         };
       }
 
-      function gemThinkLevel(model) {
-        return gemSpeedDefs().think[String(model || "")] || "";
+      function gemThinkLevel(model, deep) {
+        const d = gemSpeedDefs();
+        const m = String(model || "");
+        return (deep && d.deep[m]) || d.think[m] || "";
       }
 
       // Cuerpo para Google en modo directo: sin parámetros obsoletos y con razonamiento bajo.
-      function gemDirectBody(body, model, noThink) {
+      function gemDirectBody(body, model, noThink, deep) {
         const src = body && typeof body === "object" ? body : {};
         const out = Object.assign({}, src);
         const gc = Object.assign({}, src.generationConfig || {});
@@ -12154,7 +12187,7 @@
         delete gc.top_p;
         delete gc.top_k;
         delete gc.thinkingConfig;
-        const lvl = noThink ? "" : gemThinkLevel(model);
+        const lvl = noThink ? "" : gemThinkLevel(model, deep);
         if (lvl) gc.thinkingConfig = { thinkingLevel: lvl };
         out.generationConfig = gc;
         return out;
@@ -12166,6 +12199,30 @@
 
       function gemTimeoutText() {
         return "Google tardó más de " + Math.round(gemSpeedDefs().timeoutMs / 1000) + " s en responder. Intenta de nuevo; si se repite, en ⚙️ Ajustes → Modelo elige Gemini 3.5 Flash-Lite (el más rápido) o usa el Puente.";
+      }
+
+      /* =======================================================
+         v63: GEMINI 4 HYDROGEN Y NEON (modo directo de pruebas)
+         Hydrogen (12 nov 2026) es el sucesor de 3.8 Flash y tiene
+         nivel gratuito; Neon (18 nov 2026) es solo de pago en la API.
+         Ninguno de Gemini 4 acepta el razonamiento «minimal».
+      ======================================================= */
+      function gemModelNoteText(id) {
+        const m = gemDefs().models.find((x) => x.id === id);
+        return m && m.note ? m.note : "";
+      }
+
+      function gemModelNoteRender() {
+        const box = $("cfg-model-note");
+        const sel = $("cfg-model");
+        if (!box || !sel) return;
+        box.textContent = gemModelNoteText(sel.value);
+      }
+
+      function initGeminiV63() {
+        const sel = $("cfg-model");
+        if (sel) sel.addEventListener("change", gemModelNoteRender);
+        gemModelNoteRender();
       }
 
       function renderProtocol() {
@@ -14073,7 +14130,7 @@
           const resp = await fetch(reqSpec.url, {
             method: "POST",
             headers: reqSpec.headers,
-            body: JSON.stringify(gemDirect ? gemDirectBody(reqSpec.body, model, !!opts._noThink) : reqSpec.body),
+            body: JSON.stringify(gemDirect ? gemDirectBody(reqSpec.body, model, !!opts._noThink, !!opts.deep) : reqSpec.body),
             signal: controller.signal
           });
           if (!resp.ok) {
@@ -14864,7 +14921,7 @@
 
             const rawJson = await callGemini(
               [{ text: rxUserPrompt }, imgPart],
-              { systemInstruction, temperature: 0.05, responseMimeType: "application/json", responseSchema: buildRxVisionResponseSchema() }
+              { systemInstruction, temperature: 0.05, responseMimeType: "application/json", responseSchema: buildRxVisionResponseSchema(), deep: true }
             );
             const parsed = parseJsonSafe(rawJson);
             if (!parsed || typeof parsed !== "object") throw new Error("El modelo no devolvió un objeto JSON válido para la radiografía.");
@@ -17399,7 +17456,7 @@
         try {
           const ids = gemIds();
           const sel = Array.from(document.querySelectorAll("#cfg-model option")).map((o) => o.value);
-          const lista = ids.length === 4 && ids[0] === "gemini-3.8-flash" && gemDefs().def === "gemini-3.8-flash" && sel.join() === ids.join() && !ids.includes("gemini-2.5-flash");
+          const lista = ids.length === 6 && ids[0] === "gemini-4-hydrogen" && gemDefs().def === "gemini-4-hydrogen" && sel.join() === ids.join() && !ids.includes("gemini-2.5-flash");
           let antes = null;
           try { antes = localStorage.getItem("tyo_model"); } catch (_) {}
           let migra = false;
@@ -17410,11 +17467,11 @@
             const b = gemCurrentModel();
             localStorage.removeItem("tyo_model");
             const c = gemCurrentModel();
-            migra = a === "gemini-3.8-flash" && b === "gemini-3.5-flash-lite" && c === "gemini-3.8-flash";
+            migra = a === "gemini-4-hydrogen" && b === "gemini-3.5-flash-lite" && c === "gemini-4-hydrogen";
           } finally {
             if (antes === null) localStorage.removeItem("tyo_model"); else localStorage.setItem("tyo_model", antes);
           }
-          const sig = gemNextModel(["gemini-3.8-flash"]) === "gemini-3.6-flash" && gemNextModel(["gemini-3.8-flash", "gemini-3.6-flash"]) === "gemini-3.5-flash-lite" && gemNextModel(ids) === "";
+          const sig = gemNextModel(["gemini-3.8-flash"]) === "gemini-4-hydrogen" && gemNextModel(["gemini-4-hydrogen", "gemini-3.8-flash"]) === "gemini-3.6-flash" && gemNextModel(ids) === "";
           const e404 = gemParseError(404, '{"error":{"code":404,"message":"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash.","status":"NOT_FOUND"}}');
           const e400 = gemParseError(400, '{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT"}}');
           const e401 = gemParseError(401, '{"error":{"code":401,"message":"Request had invalid authentication credentials.","status":"UNAUTHENTICATED"}}');
@@ -17449,6 +17506,34 @@
           det77 = "niveles " + niveles + " · cuerpo directo " + cuerpo + " · reintento sin razonamiento " + think + " · espera 90 s " + espera + " · puente intacto " + puente;
         } catch (e) { det77 = "Error: " + e.message; }
         addTest("77. v62: Gemini más rápido", ok77, det77);
+        let ok78 = false, det78 = "";
+        try {
+          const ms = gemDefs().models;
+          const neon = ms.find((m) => m.id === "gemini-4-neon");
+          const hyd = ms.find((m) => m.id === "gemini-4-hydrogen");
+          const modelos = !!neon && !!hyd && hyd.free === true && neon.free === false && gemDefs().def === "gemini-4-hydrogen" && gemLabel("gemini-4-neon") === "Gemini 4 Neon" && gemLabel("gemini-4-hydrogen") === "Gemini 4 Hydrogen";
+          const cadena = [];
+          let nx = gemNextModel(cadena);
+          while (nx && cadena.length < 10) { cadena.push(nx); nx = gemNextModel(cadena); }
+          const auto = cadena.join() === "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite" && gemNextModel(["gemini-4-neon"]) === "gemini-4-hydrogen";
+          const p0 = gemParseError(429, '{"error":{"code":429,"message":"Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-4-neon","status":"RESOURCE_EXHAUSTED"}}');
+          const p1 = gemParseError(400, '{"error":{"code":400,"message":"Gemini 4 Neon is not available on the Free tier. Use a paid tier project.","status":"FAILED_PRECONDITION"}}');
+          const q15 = gemParseError(429, '{"error":{"code":429,"message":"Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-4-hydrogen","status":"RESOURCE_EXHAUSTED"}}');
+          const k400 = gemParseError(400, '{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT"}}');
+          const pt = gemErrorText(p0, "gemini-4-neon");
+          const pago = p0.kind === "pago" && p1.kind === "pago" && q15.kind === "cuota" && k400.kind === "clave" && /Gemini 4 Neon/.test(pt) && /facturación/.test(pt) && /Hydrogen/.test(pt);
+          const g4 = gemIds().filter((id) => /^gemini-4-/.test(id));
+          const think = gemThinkLevel("gemini-4-hydrogen") === "low" && gemThinkLevel("gemini-4-hydrogen", true) === "medium" && gemThinkLevel("gemini-4-neon", true) === "medium" && gemThinkLevel("gemini-3.8-flash", true) === "low" && gemThinkLevel("gemini-3.5-flash-lite", true) === "minimal" && g4.length === 3 && g4.every((id) => gemThinkLevel(id) !== "minimal" && gemThinkLevel(id, true) !== "minimal");
+          const orig = { contents: [], generationConfig: { temperature: 0.05, responseMimeType: "application/json" } };
+          const bD = gemDirectBody(orig, "gemini-4-hydrogen", false, true);
+          const bN = gemDirectBody(orig, "gemini-4-hydrogen", true, true);
+          const bF = gemDirectBody(orig, "gemini-4-neon", false, false);
+          const cuerpo = bD.generationConfig.thinkingConfig.thinkingLevel === "medium" && !bN.generationConfig.thinkingConfig && bF.generationConfig.thinkingConfig.thinkingLevel === "low" && !("temperature" in bD.generationConfig) && !("deep" in bD) && !("deep" in bD.generationConfig);
+          const ui = document.querySelectorAll("#cfg-model option").length === 6 && !!$("cfg-model-note") && /facturación/.test(gemModelNoteText("gemini-4-neon")) && /AI Pro/.test(gemModelNoteText("gemini-4-neon")) && /Gratis/.test(gemModelNoteText("gemini-4-hydrogen")) && typeof gemModelNoteRender === "function";
+          ok78 = modelos && auto && pago && think && cuerpo && ui;
+          det78 = "Hydrogen y Neon " + modelos + " · cambio automático sin modelos de pago " + auto + " · error de pago " + pago + " · razonamiento " + think + " · cuerpo " + cuerpo + " · ajustes " + ui;
+        } catch (e) { det78 = "Error: " + e.message; }
+        addTest("78. v63: Gemini 4 Hydrogen y Neon", ok78, det78);
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
@@ -18197,6 +18282,7 @@
         ["Detalles v58", initDetallesV58],
         ["Rol de guardias v60", initRolV60],
         ["Gemini al día v61", initGeminiV61],
+        ["Gemini 4 v63", initGeminiV63],
         ["Registros por paciente v45", initPxStoresV45],
         ["Respaldo cifrado v46", initRespaldoV46],
         ["Urgencias v48", initUrgenciasV48],
