@@ -16,7 +16,7 @@
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v64 · Tema "Base44" (oscuro + claro)
+       TyO Assist v65 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -1213,6 +1213,16 @@
     .seg.seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .rol-panel .card + .card, .rol-panel .card + .rol-dia, .rol-panel .rol-dia + .rol-opts, .rol-panel .card + .rol-opts { margin-top: 14px; }
     .rol-help { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .rol-cal fieldset { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
+    .rol-cal legend { padding: 0; margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .rol-cal .checks { margin-top: 0; }
+    .rol-cal .btn-row .btn { flex: 1 1 200px; }
+    a.btn { text-decoration: none; }
+    a.btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+    .rol-cal .rol-cal-help { margin-top: 12px; }
+    .rol-cal-pasos { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+    .rol-cal-pasos li + li { margin-top: 4px; }
+    .rol-cal .alert .rol-cal-pasos { font-size: 13px; }
     .rol-vacio { color: var(--muted); font-size: 14px; margin: 8px 0; }
     .rol-h { font-size: 17px; font-weight: 750; margin: 4px 0 10px; }
     #rol-wiz .rol-help + .field, #rol-wiz .ix-radios + .grid-2, #rol-wiz .ix-radios + .mini-label { margin-top: 16px; }
@@ -1405,7 +1415,7 @@
     <symbol id="i-square" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/></symbol>
     <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
     <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
@@ -3092,6 +3102,32 @@
             <div id="rol-anio" class="hidden"></div>
           </div>
           <div id="rol-dia" class="card rol-dia hidden" aria-live="polite"></div>
+          <div id="rol-cal" class="card rol-cal hidden">
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-bell"/></svg>Avisos en el Calendario del iPhone</h3></div>
+            <div id="rol-cal-estado" aria-live="polite"></div>
+            <fieldset class="rol-cal-al">
+              <legend>Avisarme</legend>
+              <div class="checks" id="rol-cal-alertas">
+                <label class="check-pill"><input type="checkbox" value="n" /> La noche anterior (8:00 p. m.)</label>
+                <label class="check-pill"><input type="checkbox" value="180" /> 3 horas antes</label>
+                <label class="check-pill"><input type="checkbox" value="60" /> 1 hora antes</label>
+              </div>
+            </fieldset>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-lg" id="rol-cal-sub" href="#" aria-disabled="true"><svg class="ic"><use href="#i-calendar"/></svg><span>Suscribirme en el Calendario</span></a>
+              <button type="button" class="btn btn-secondary btn-lg" id="rol-cal-copy" disabled><svg class="ic"><use href="#i-copy"/></svg>Copiar dirección</button>
+            </div>
+            <details class="acc rol-cal-help">
+              <summary><span>Cómo funciona</span><svg class="ic chev"><use href="#i-chevron"/></svg></summary>
+              <ol class="rol-cal-pasos">
+                <li>Toca «Suscribirme en el Calendario».</li>
+                <li>En la ventana del Calendario deja las alertas activadas (si aparece «Quitar alertas», apágalo) y toca «Añadir». Si te pregunta la cuenta, «En mi iPhone» se actualiza más seguido.</li>
+                <li>Listo: tus guardias aparecen con aviso y el rol se repite solo, sin fecha de fin.</li>
+              </ol>
+              <p class="rol-help">Si después cambias guardias, cambios o vacaciones, aquí te aviso para volver a suscribirte. Nada se guarda en internet: el rol viaja dentro del enlace (sin datos de pacientes ni tus notas).</p>
+              <p class="rol-help">Si no se abre el Calendario: «Copiar dirección» → Calendario → Calendarios → Añadir calendario → Añadir calendario suscrito → pega la dirección. En PC o Android pégala en «Agregar calendario desde URL» (Google Calendar u Outlook).</p>
+            </details>
+          </div>
           <details class="acc rol-opts" id="rol-opts">
             <summary><span>Opciones del calendario</span><svg class="ic chev"><use href="#i-chevron"/></svg></summary>
             <label class="field">Primer día de la semana
@@ -3141,7 +3177,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v64 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v65 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3176,7 +3212,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v64</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v65</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3306,9 +3342,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (79 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (80 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (79)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (80)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3483,15 +3519,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v64 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v65 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "64",
-      versionLabel: "v64 Intuitiva",
+      version: "65",
+      versionLabel: "v65 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -12385,6 +12421,204 @@
         return lines.join("\n").replace(/\.{2,}/g, ".").replace(/\.\s*;/g, ";").replace(/[ \t]{2,}/g, " ");
       }
 
+      /* =======================================================
+         v65 — Avisos del rol en el Calendario del iPhone
+         Suscripción webcal al puente (/rol.ics, v31): el rol viaja dentro del enlace
+         (nombre, cada cuántos días, horario, vacaciones y cambios; sin pacientes ni notas)
+         y el Calendario lo vuelve a leer solo. Nada se guarda en internet.
+         Puras: rolCalNormalize, rolCalPayload, rolCalEncode, rolCalDecode, rolCalBase,
+         rolCalUrls, rolCalHash, rolCalStatus.
+      ======================================================= */
+      function rolCalDefs() {
+        return {
+          key: "tyo_rolcal_v65",
+          alertas: [["n", "La noche anterior (8:00 p. m.)"], ["180", "3 horas antes"], ["60", "1 hora antes"]],
+          defAlertas: ["n", "60"],
+          pasado: 31,
+          maxLen: 6000,
+          calNombre: "Guardias TyO"
+        };
+      }
+      function rolCalState() { if (!rolCalState.s) rolCalState.s = { check: null, checking: "" }; return rolCalState.s; }
+      // Pura: limpia lo guardado (también si viene de un respaldo).
+      function rolCalNormalize(raw) {
+        const defs = rolCalDefs();
+        const ids = defs.alertas.map((a) => a[0]);
+        const o = raw && typeof raw === "object" ? raw : {};
+        const al = Array.isArray(o.alertas) ? ids.filter((id) => o.alertas.map(String).includes(id)) : defs.defAlertas.slice();
+        const sub = o.sub && typeof o.sub === "object" && rolIsYmd(o.sub.fecha) && typeof o.sub.hash === "string" && /^[0-9a-f]{1,16}$/.test(o.sub.hash)
+          ? { fecha: o.sub.fecha, hash: o.sub.hash } : null;
+        return { alertas: al, sub };
+      }
+      function rolCalLoad() { try { return rolCalNormalize(JSON.parse(localStorage.getItem(rolCalDefs().key) || "null")); } catch (_) { return rolCalNormalize(null); } }
+      function rolCalSave(c) { try { localStorage.setItem(rolCalDefs().key, JSON.stringify(rolCalNormalize(c))); return true; } catch (_) { return false; } }
+
+      // Pura: el rol en el formato del puente v31 (fechas AAAAMMDD, horas HHMM, cambios por índice de guardia).
+      function rolCalPayload(d, alertas, desde) {
+        const C = (ymd) => String(ymd).replace(/-/g, "");
+        const gs = d.guardias.slice(0, 12);
+        const idx = {};
+        gs.forEach((g, i) => { idx[g.id] = i; });
+        return {
+          v: 1,
+          a: (alertas || []).map((a) => (a === "n" ? "n" : Number(a))),
+          g: gs.map((g) => [String(g.nombre).slice(0, 60), g.n, C(g.inicio), g.ent.replace(":", ""), g.sal.replace(":", "")]),
+          x: d.vacaciones.filter((v) => v.hasta >= desde).slice().sort((a, b) => (a.desde < b.desde ? -1 : a.desde > b.desde ? 1 : 0)).slice(0, 60).map((v) => [C(v.desde), C(v.hasta)]),
+          c: d.cambios.filter((c) => c.fecha >= desde && Object.prototype.hasOwnProperty.call(idx, c.gid))
+            .slice().sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : idx[a.gid] - idx[b.gid])).slice(0, 300)
+            .map((c) => [C(c.fecha), idx[c.gid], c.tipo === "agregar" ? 1 : 0])
+        };
+      }
+      function rolCalEncode(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+      function rolCalDecode(s) {
+        try {
+          const b64 = String(s).replace(/-/g, "+").replace(/_/g, "/") + "===".slice((String(s).length + 3) % 4);
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return JSON.parse(new TextDecoder().decode(bytes));
+        } catch (_) { return null; }
+      }
+      // Pura: origen del puente (el calendario vive en la raíz: /rol.ics).
+      function rolCalBase(proxyUrl) {
+        const v = validateProxyUrl(proxyUrl);
+        if (!v.ok) return "";
+        try { return new URL(v.url).origin; } catch (_) { return ""; }
+      }
+      function rolCalUrls(d, alertas, base, desde) {
+        const https = base + "/rol.ics?d=" + rolCalEncode(rolCalPayload(d, alertas, desde));
+        return { https, webcal: https.replace(/^https?:/, "webcal:"), largo: https.length };
+      }
+      // Pura: FNV-1a de 32 bits (solo para saber si el enlace cambió).
+      function rolCalHash(s) {
+        let h = 0x811c9dc5;
+        const t = String(s);
+        for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+        return h.toString(16);
+      }
+      // Pura: qué mostrar. «cambios» = el rol (o los avisos) cambió después de suscribirse.
+      function rolCalStatus(d, cfg, proxyUrl, hoy) {
+        if (!d.guardias.length) return { estado: "singuardias" };
+        const base = rolCalBase(proxyUrl);
+        if (!base) return { estado: "sinpuente" };
+        const defs = rolCalDefs();
+        const urls = rolCalUrls(d, cfg.alertas, base, rolAddDays(hoy, -defs.pasado));
+        if (urls.largo > defs.maxLen) return { estado: "largo", base };
+        if (!cfg.sub) return { estado: "nuevo", base, urls };
+        const antes = rolCalUrls(d, cfg.alertas, base, rolAddDays(cfg.sub.fecha, -defs.pasado));
+        return { estado: rolCalHash(antes.https) === cfg.sub.hash ? "aldia" : "cambios", base, urls };
+      }
+      function rolCalEstadoActual() {
+        try { return rolCalStatus(rolLoad(), rolCalLoad(), localStorage.getItem("tyo_proxy_url") || "", rolToday(Date.now())).estado; } catch (_) { return ""; }
+      }
+
+      // ¿El puente ya tiene el calendario? (una vez por puente en cada sesión)
+      async function rolCalCheck(base) {
+        const st = rolCalState();
+        if (!base || (st.check && st.check.base === base) || st.checking === base) return;
+        if (!navigator.onLine) return;
+        st.checking = base;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        let res = "error";
+        try {
+          const prueba = rolCalEncode({ v: 1, a: [], g: [["Prueba", 7, "20260101", "0700", "0800"]], x: [], c: [] });
+          const r = await fetch(base + "/rol.ics?d=" + prueba, { method: "GET", signal: ctrl.signal, cache: "no-store" });
+          res = r.ok && /text\/calendar/i.test(r.headers.get("Content-Type") || "") ? "ok" : "viejo";
+        } catch (_) {
+          res = "error";
+        } finally {
+          clearTimeout(timer);
+          st.checking = "";
+        }
+        st.check = { base, res };
+        rolCalRender();
+      }
+
+      function rolCalRender() {
+        const box = $("rol-cal");
+        if (!box) return;
+        const d = rolLoad();
+        const cfg = rolCalLoad();
+        const hoy = rolToday(Date.now());
+        const st = rolCalStatus(d, cfg, localStorage.getItem("tyo_proxy_url") || "", hoy);
+        box.classList.toggle("hidden", st.estado === "singuardias");
+        if (st.estado === "singuardias") return;
+        document.querySelectorAll("#rol-cal-alertas input").forEach((i) => { i.checked = cfg.alertas.includes(i.value); });
+        const chk = rolCalState().check;
+        const viejo = chk && st.base && chk.base === st.base && chk.res === "viejo";
+        const T = rolCalDefs();
+        let html = "";
+        if (st.estado === "sinpuente") {
+          html = '<div class="alert warn">Para verlo en el Calendario necesitas el <strong>Puente</strong>: configúralo en ⚙️ Ajustes → Conexión de IA (la misma dirección que usas para la IA).</div>';
+        } else if (st.estado === "largo") {
+          html = '<div class="alert warn">Tu rol tiene demasiados cambios para un solo enlace. Borra cambios viejos en la agenda e intenta de nuevo.</div>';
+        } else if (viejo) {
+          html = '<div class="alert warn"><strong>Tu puente aún no tiene el calendario.</strong> Sube el puente v31 al repositorio <code>tyoassist-v29</code> y vuelve a abrir esta pestaña.</div>';
+        } else if (st.estado === "nuevo") {
+          html = '<div class="alert info">Tus guardias aparecerán en el Calendario del iPhone con aviso. El rol se repite solo, sin fecha de fin.</div>';
+        } else if (st.estado === "aldia") {
+          html = '<div class="alert ok"><strong>Suscrito desde el ' + escapeHtml(rolFechaCorta(cfg.sub.fecha)) + ' · al día.</strong> Si borraste el calendario «' + T.calNombre + '», vuelve a tocar «Suscribirme».</div>';
+        } else {
+          html = '<div class="alert warn"><strong>Cambiaste el rol o los avisos después de suscribirte:</strong> el Calendario no los tiene.<ol class="rol-cal-pasos"><li>En el Calendario: Calendarios → ⓘ junto a «' + T.calNombre + '» → Eliminar calendario.</li><li>Toca «Volver a suscribirme».</li></ol></div>';
+        }
+        $("rol-cal-estado").innerHTML = html;
+        const a = $("rol-cal-sub");
+        const usable = !!st.urls && !viejo;
+        a.setAttribute("href", usable ? st.urls.webcal : "#");
+        a.setAttribute("aria-disabled", usable ? "false" : "true");
+        a.querySelector("span").textContent = st.estado === "cambios" ? "Volver a suscribirme" : st.estado === "aldia" ? "Suscribirme otra vez" : "Suscribirme en el Calendario";
+        $("rol-cal-copy").disabled = !usable;
+        if (st.base && !chk) rolCalCheck(st.base);
+      }
+
+      function initRolCalV65() {
+        if (!$("rol-cal")) return;
+        $("rol-cal-alertas").addEventListener("change", () => {
+          const c = rolCalLoad();
+          c.alertas = Array.from(document.querySelectorAll("#rol-cal-alertas input")).filter((i) => i.checked).map((i) => i.value);
+          rolCalSave(c);
+          rolCalRender();
+        });
+        $("rol-cal-sub").addEventListener("click", (e) => {
+          const st = rolCalStatus(rolLoad(), rolCalLoad(), localStorage.getItem("tyo_proxy_url") || "", rolToday(Date.now()));
+          const a = $("rol-cal-sub");
+          if (!st.urls || a.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+          a.setAttribute("href", st.urls.webcal);
+          const c = rolCalLoad();
+          c.sub = { fecha: rolToday(Date.now()), hash: rolCalHash(st.urls.https) };
+          rolCalSave(c);
+          showToast("Abriendo el Calendario: deja las alertas activadas y toca «Añadir».");
+          setTimeout(rolCalRender, 300);
+        });
+        $("rol-cal-copy").addEventListener("click", () => {
+          const st = rolCalStatus(rolLoad(), rolCalLoad(), localStorage.getItem("tyo_proxy_url") || "", rolToday(Date.now()));
+          if (st.urls) copyText(st.urls.https);
+        });
+        // Al guardar el rol: si deja de estar al día, se avisa una vez (después del aviso propio de la acción).
+        const rolSaveOrig = rolSave;
+        rolSave = function (d) {
+          const antes = rolCalEstadoActual();
+          const ok = rolSaveOrig(d);
+          if (ok && antes === "aldia" && rolCalEstadoActual() === "cambios") {
+            setTimeout(() => showToast("Tu Calendario del iPhone no tiene este cambio: actualízalo en Rol → Avisos en el Calendario."), 2700);
+          }
+          return ok;
+        };
+        const agendaOrig = rolRenderAgenda;
+        rolRenderAgenda = function (d, s, hoy) {
+          agendaOrig(d, s, hoy);
+          rolCalRender();
+        };
+        window.addEventListener("online", () => { const st = rolCalState(); if (st.check && st.check.res === "error") { st.check = null; rolCalRender(); } });
+        rolCalRender();
+      }
+
       function renderProtocol() {
         const proto = $("rx-protocol").value;
         const peso = parseFloat($("rx-peso").value);
@@ -17786,6 +18020,48 @@
           det79 = "gas " + gas + " · columna " + columna + " · región " + region + " · limitaciones " + lim + " · candado " + candado + " · nota limpia " + notaOk + " · formato " + esquema + " · microparches " + micro;
         } catch (e) { det79 = "Error: " + e.message; }
         addTest("79. v64: radiografías y microparches", ok79, det79);
+        let ok80 = false, det80 = "";
+        try {
+          const d80 = rolNormalize({
+            guardias: [
+              { id: "ga", nombre: "Guardia A-D", n: 4, inicio: "2026-12-01", ent: "07:00", sal: "07:00" },
+              { id: "gb", nombre: "Nocturna ñ, piso; 3", n: 3, inicio: "2026-12-02", ent: "19:00", sal: "07:00" }
+            ],
+            vacaciones: [{ desde: "2026-12-20", hasta: "2026-12-26" }, { desde: "2026-09-01", hasta: "2026-09-05" }],
+            cambios: [{ fecha: "2026-12-06", gid: "ga", tipo: "agregar" }, { fecha: "2026-12-05", gid: "ga", tipo: "quitar" }, { fecha: "2026-10-01", gid: "gb", tipo: "quitar" }],
+            notas: [{ titulo: "Privada", fecha: "2026-12-01", texto: "no debe viajar" }]
+          });
+          const p = rolCalPayload(d80, ["n", "60"], "2026-10-31");
+          const payload = JSON.stringify(p) === JSON.stringify({ v: 1, a: ["n", 60], g: [["Guardia A-D", 4, "20261201", "0700", "0700"], ["Nocturna ñ, piso; 3", 3, "20261202", "1900", "0700"]], x: [["20261220", "20261226"]], c: [["20261205", 0, 0], ["20261206", 0, 1]] })
+            && !/Privada|no debe viajar/.test(JSON.stringify(p));
+          const e = rolCalEncode(p);
+          const ida = /^[A-Za-z0-9_-]+$/.test(e) && JSON.stringify(rolCalDecode(e)) === JSON.stringify(p);
+          const base = rolCalBase("https://tyoassist-v29.edgargm331.workers.dev/");
+          const u = rolCalUrls(d80, ["n"], base, "2026-10-31");
+          const urls = base === "https://tyoassist-v29.edgargm331.workers.dev" && u.https.startsWith("https://tyoassist-v29.edgargm331.workers.dev/rol.ics?d=") && u.webcal.startsWith("webcal://tyoassist-v29.edgargm331.workers.dev/rol.ics?d=")
+            && rolCalBase("http://ejemplo.com/") === "" && rolCalBase("") === "" && rolCalBase("http://localhost:8787/x") === "http://localhost:8787";
+          const nrm = rolCalNormalize({ alertas: ["60", "x", "n", "n"], sub: { fecha: "2026-13-40", hash: "zz" } });
+          const norm = JSON.stringify(nrm) === JSON.stringify({ alertas: ["n", "60"], sub: null }) && JSON.stringify(rolCalNormalize(null).alertas) === JSON.stringify(["n", "60"]) && rolCalNormalize({ alertas: [] }).alertas.length === 0;
+          const px = "https://p.workers.dev/";
+          const c0 = { alertas: ["n", "60"], sub: null };
+          const s1 = rolCalStatus(rolNormalize({}), c0, px, "2026-12-01").estado === "singuardias" && rolCalStatus(d80, c0, "", "2026-12-01").estado === "sinpuente";
+          const sN = rolCalStatus(d80, c0, px, "2026-12-01");
+          const c1 = { alertas: c0.alertas, sub: { fecha: "2026-12-01", hash: rolCalHash(sN.urls.https) } };
+          const al = rolCalStatus(d80, c1, px, "2026-12-01").estado === "aldia" && rolCalStatus(d80, c1, px, "2027-02-15").estado === "aldia";
+          const d81 = rolNormalize(JSON.parse(JSON.stringify(d80)));
+          d81.cambios.push({ id: "x", fecha: "2026-12-14", gid: "gb", tipo: "agregar" });
+          const camb = rolCalStatus(d81, c1, px, "2026-12-01").estado === "cambios" && rolCalStatus(d80, { alertas: ["180"], sub: c1.sub }, px, "2026-12-01").estado === "cambios";
+          const d82 = rolNormalize(JSON.parse(JSON.stringify(d80)));
+          d82.notas = [];
+          d82.ajustes.primerDia = 0;
+          const neutro = rolCalStatus(d82, c1, px, "2026-12-01").estado === "aldia";
+          const estados = sN.estado === "nuevo" && s1 && al && camb && neutro;
+          const hash = rolCalHash("abc") === rolCalHash("abc") && rolCalHash("abc") !== rolCalHash("abd") && /^[0-9a-f]+$/.test(rolCalHash("x"));
+          const ui = !!$("rol-cal") && document.querySelectorAll("#rol-cal-alertas input").length === 3 && !!$("rol-cal-sub") && !!$("rol-cal-copy") && !!document.getElementById("i-bell");
+          ok80 = payload && ida && urls && norm && estados && hash && ui;
+          det80 = "formato " + payload + " · ida y vuelta " + ida + " · direcciones " + urls + " · ajustes " + norm + " · estados " + estados + " · huella " + hash + " · tarjeta " + ui;
+        } catch (e) { det80 = "Error: " + e.message; }
+        addTest("80. v65: avisos del rol en el Calendario", ok80, det80);
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
@@ -18535,6 +18811,7 @@
         ["Rol de guardias v60", initRolV60],
         ["Gemini al día v61", initGeminiV61],
         ["Gemini 4 v63", initGeminiV63],
+        ["Calendario del rol v65", initRolCalV65],
         ["Registros por paciente v45", initPxStoresV45],
         ["Respaldo cifrado v46", initRespaldoV46],
         ["Urgencias v48", initUrgenciasV48],
