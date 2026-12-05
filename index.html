@@ -16,7 +16,7 @@
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v65 · Tema "Base44" (oscuro + claro)
+       TyO Assist v66 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -3177,7 +3177,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v65 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v66 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3212,7 +3212,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v65</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v66</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3342,9 +3342,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (80 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (81 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (80)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (81)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3519,15 +3519,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v65 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v66 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "65",
-      versionLabel: "v65 Intuitiva",
+      version: "66",
+      versionLabel: "v66 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -4477,9 +4477,9 @@
           meloxicam: { generico: "Meloxicam", pres: [tab("7.5 mg", 7.5), tab("15 mg", 15)], via: "oral", max: 15, aine: true },
           ketorolaco: { generico: "Ketorolaco", pres: [tab("10 mg", 10)], via: "oral", max: 40, maxDias: 5, aine: true },
           diclofenacogel: { generico: "Diclofenaco", pres: [{ forma: "gel al 1 %", conc: "tubo de 60 g", presTxt: "gel al 1 %, tubo de 60 g", mg: null, unidad: "aplicación", topico: true, surtir: "1 tubo de 60 g", gAplic: 2, tuboG: 60 }], via: "tópica" },
-          // Controlado desde el 14 jul 2026 (art. 245 fr. III LGS): receta simple con cédula; la farmacia la sella y la registra (COFEPRIS).
-          tramadol: { generico: "Tramadol", pres: [cap("50 mg", 50)], via: "oral", max: 400, controlado: "Grupo III" },
-          tramadolparacetamol: { generico: "Tramadol con paracetamol", pres: [tab("37.5 mg/325 mg", 37.5)], via: "oral", max: 300, controlado: "Grupo III", conParacetamol: true },
+          // Grupo II desde el 14 jul 2026 (art. 226 LGS; psicotrópico art. 245 fr. III, DOF 15 ene 2026): receta retenida, vigencia 30 días, máx. 2 presentaciones.
+          tramadol: { generico: "Tramadol", pres: [cap("50 mg", 50)], via: "oral", max: 400, controlado: "Grupo II" },
+          tramadolparacetamol: { generico: "Tramadol con paracetamol", pres: [tab("37.5 mg/325 mg", 37.5)], via: "oral", max: 300, controlado: "Grupo II", conParacetamol: true },
           omeprazol: { generico: "Omeprazol", pres: [cap("20 mg", 20)], via: "oral" },
           metocarbamol: { generico: "Metocarbamol", pres: [tab("500 mg", 500), tab("750 mg", 750)], via: "oral" },
           pregabalina: { generico: "Pregabalina", pres: [cap("75 mg", 75)], via: "oral", max: 600 },
@@ -9826,7 +9826,7 @@
               fuentes: ["Profilaxis quirúrgica: ASHP/IDSA/SIS/SHEA 2013; CDC 2017", "Fractura expuesta: AAOS 2022 (trauma mayor de extremidades); JAAOS 2020", "Tromboprofilaxis: ACCP 2012; fichas técnicas; ASRA 2018", "Analgesia: AAOS 2021; etiquetas de paracetamol IV, ketorolaco y tramadol", "Esguince de tobillo: Vuurberg y cols., BJSM 2018; PEACE & LOVE (BJSM 2020)", "Lumbalgia: NICE NG59 (act. 2020); ACP 2017; NEJM 2017"],
               nota: "Revisadas dosis y citas el 27 nov 2026. Corregido: cefazolina 2 g cada 8 h en fractura expuesta (3 g con 120 kg o más) y en el postoperatorio; rivaroxabán 6 a 10 h después de la cirugía; diclofenaco máximo 150 mg/día; la radiculopatía ya no agrega pregabalina. Enoxaparina 20 mg con depuración menor de 30 según su ficha técnica (EUA: 30 mg)." },
             { id: "casa", nombre: "Receta para casa (afecciones)", donde: "Recetas", next: "2027-11-27",
-              fuentes: ["Analgésicos y AINE: etiquetas (paracetamol, ibuprofeno, naproxeno, celecoxib, diclofenaco tópico)", "Celulitis y mordeduras: IDSA 2014 (infecciones de piel y partes blandas)", "Tramadol: grupo III (art. 245 LGS) desde el 14 jul 2026; receta simple sellada y registrada (COFEPRIS)", "Rivaroxabán: ficha técnica"],
+              fuentes: ["Analgésicos y AINE: etiquetas (paracetamol, ibuprofeno, naproxeno, celecoxib, diclofenaco tópico)", "Celulitis y mordeduras: IDSA 2014 (infecciones de piel y partes blandas)", "Tramadol: Grupo II (arts. 226 y 245 LGS) desde el 14 jul 2026; receta retenida, vigencia 30 días, máx. 2 presentaciones", "Rivaroxabán: ficha técnica"],
               nota: "Revisadas el 27 nov 2026. Corregido: clindamicina 300 mg cada 6 h en celulitis, diclofenaco en gel 4 veces al día (se surten 2 tubos de 60 g para 14 días, a 2 g por aplicación) y lumbalgia con radiculopatía sin pregabalina." },
             { id: "nom004", nombre: "Notas y expediente", donde: "Notas", next: "2027-11-27",
               fuentes: ["NOM-004-SSA3-2012, del expediente clínico (DOF 15/10/2012)"],
@@ -17229,7 +17229,7 @@
         addTest("48. v36: la fecha de nacimiento nunca viaja a la IA", ok48, r48.slice(0, 110));
         const g49 = recetaGrupos([rxItem("paracetamol", 0, 2, 8, 5, false, ""), rxItem("tramadol", 0, 1, 8, 3, true, ""), rxItem("ibuprofeno", 0, 1, 8, 5, false, "")]);
         const t49 = formatRxItem(rxItem("tramadol", 0, 1, 8, 3, true, ""));
-        const ok49 = g49.normales.map((x) => x.key).join() === "paracetamol,ibuprofeno" && g49.controlados.map((x) => x.key).join() === "tramadol" && t49.controlado === "Grupo III" && /Surtir: 9 \(nueve\) cápsulas \(máximo\)\./.test(t49.total) && numeroEnLetras(30) === "treinta" && numeroEnLetras(21) === "veintiuno" && numeroEnLetras(100) === "cien" && numeroEnLetras(115) === "ciento quince" && numeroEnLetras(14) === "catorce";
+        const ok49 = g49.normales.map((x) => x.key).join() === "paracetamol,ibuprofeno" && g49.controlados.map((x) => x.key).join() === "tramadol" && t49.controlado === "Grupo II" && /Surtir: 9 \(nueve\) cápsulas \(máximo\)\./.test(t49.total) && numeroEnLetras(30) === "treinta" && numeroEnLetras(21) === "veintiuno" && numeroEnLetras(100) === "cien" && numeroEnLetras(115) === "ciento quince" && numeroEnLetras(14) === "catorce";
         addTest("49. v36: el tramadol (controlado) va en receta aparte, con la cantidad también con letra", ok49, t49.total);
         const base50 = { peso: 70, edad: 45, tfg: 100, hepato: false, gastritis: false, radiculo: false, redflags: 0, alergiaBL: false, anticoag: false };
         const cat50 = rxCatalog();
@@ -18062,6 +18062,16 @@
           det80 = "formato " + payload + " · ida y vuelta " + ida + " · direcciones " + urls + " · ajustes " + norm + " · estados " + estados + " · huella " + hash + " · tarjeta " + ui;
         } catch (e) { det80 = "Error: " + e.message; }
         addTest("80. v65: avisos del rol en el Calendario", ok80, det80);
+
+        // 81. v66: tramadol y tramadol con paracetamol son Grupo II (LGS art. 226/245; DOF 15 ene 2026)
+        let ok81 = false, det81 = "";
+        try {
+          const c81 = rxCatalog();
+          const grupos81 = Object.keys(c81).filter((k) => c81[k].controlado).map((k) => k + "=" + c81[k].controlado);
+          ok81 = !!c81.tramadol && !!c81.tramadolparacetamol && c81.tramadol.controlado === "Grupo II" && c81.tramadolparacetamol.controlado === "Grupo II";
+          det81 = grupos81.join(", ");
+        } catch (e) { det81 = "Error: " + e.message; }
+        addTest("81. v66: tramadol y tramadol con paracetamol en Grupo II (ninguno en Grupo III)", ok81, det81);
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
