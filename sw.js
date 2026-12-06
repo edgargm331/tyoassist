@@ -9,7 +9,7 @@
 // - Solo "./" es obligatorio al instalar; manifest e íconos van como opcionales.
 // - No se guardan respuestas redirigidas (Cloudflare redirige /index.html a /).
 
-const CACHE_NAME = "tyo-assist-v68";
+const CACHE_NAME = "tyo-assist-v69";
 const CORE_ASSETS = ["./"];
 const OPTIONAL_ASSETS = ["./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-192.png", "./icon-maskable-512.png", "./jspdf.umd.min.js", "./receta-escudo.jpg", "./receta-marca.jpg", "./receta-esquina.jpg"];
 
