@@ -16,7 +16,7 @@
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
-       TyO Assist v69 · Tema "Base44" (oscuro + claro)
+       TyO Assist v70 · Tema "Base44" (oscuro + claro)
        Tokens → base → estructura. Componentes en 02-componentes-base44.css
     ======================================================= */
     body {
@@ -1691,6 +1691,11 @@
             <button type="button" id="quick-jump-clear" class="hidden" aria-label="Limpiar búsqueda"><svg class="ic"><use href="#i-x"/></svg></button>
           </div>
           <div id="quick-jump-menu" class="quick-jump-menu hidden"></div>
+        </div>
+
+        <!-- v70: acceso directo grande al atlas de clasificación de fracturas -->
+        <div class="no-print" style="margin:0 0 12px" data-mod="calc-clasif">
+          <button type="button" class="btn btn-primary btn-xl btn-block" id="btn-home-clasif" aria-label="Abrir clasificación de fracturas, 24 escalas"><svg class="ic"><use href="#i-bone"/></svg> Clasificación de fracturas · 24 escalas</button>
         </div>
 
         <!-- Tarjetas resumen -->
@@ -3477,7 +3482,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v69 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v70 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3512,7 +3517,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v69</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v70</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3642,9 +3647,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (87 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (88 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (87)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (88)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3845,7 +3850,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     /* =======================================================
-       TyO Assist — CONFIGURACIÓN CENTRAL (v69 · Interfaz Base44)
+       TyO Assist — CONFIGURACIÓN CENTRAL (v70 · Interfaz Base44)
        Edita este archivo para personalizar la app sin tocar la lógica clínica.
        Después de editar: python3 build.py  →  publica la carpeta dist/.
        Lo que el usuario cambie en ⚙️ Ajustes → Módulos tiene prioridad sobre
@@ -3853,7 +3858,7 @@
     ======================================================= */
     window.TYO_CONFIG = {
       version: "69",
-      versionLabel: "v69 Intuitiva",
+      versionLabel: "v70 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -18482,6 +18487,23 @@
         } catch (e) { det87 = "Error: " + e.message; }
         addTest("87. v69: modal interactivo de ampliación anatómica y comparación de subtipos", ok87, det87);
 
+        // 88. v70: botón grande de Inicio abre el atlas de Clasificación de fracturas
+        let ok88 = false, det88 = "";
+        try {
+          const b88 = $("btn-home-clasif");
+          if (b88 && b88.closest("#tab-calc") && b88.tagName === "BUTTON" && b88.getAttribute("aria-label")) {
+            switchCalcPanel("renal");
+            b88.click();
+            const panel88 = $("calc-clasif");
+            const vis88 = !!panel88 && panel88.classList.contains("active") && $("tab-calc").classList.contains("active");
+            ok88 = vis88;
+            det88 = "botón en Inicio · atlas visible " + vis88;
+          } else {
+            det88 = "Falta el botón #btn-home-clasif en Inicio";
+          }
+        } catch (e) { det88 = "Error: " + e.message; }
+        addTest("88. v70: botón grande de Inicio abre la Clasificación de fracturas", ok88, det88);
+
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
         const rows = tests.map((t) => (t.ok ? "✅ " : "❌ ") + "<strong>" + escapeHtml(t.name) + "</strong>: " + escapeHtml(t.detail)).join("<br>");
@@ -20152,6 +20174,16 @@
             }
           });
         });
+
+        // v70: botón grande de Inicio -> atlas de Clasificación de fracturas (igual que el atajo)
+        if ($("btn-home-clasif")) {
+          $("btn-home-clasif").addEventListener("click", () => {
+            switchCalcPanel("clasif");
+            switchTab("tab-calc");
+            clfRender();
+            quickGoTo($("calc-clasif"));
+          });
+        }
 
         // 3. Botón "Traer Edad/Peso/TFG de Función Renal" dentro de Recetas
         if ($("btn-rx-pull-renal")) {
